@@ -1,0 +1,31 @@
+//Content based filtering
+---//http://facweb.cs.depaul.edu/mobasher/classes/ect584/Papers/ContentBasedRS.pdf
+
+---Content-based recommenders exploit solely ratings
+provided by the active user to build her own profile.
+
+---Explanations on how the recommender system works can be
+provided by explicitly listing content features or descriptions that caused an item
+to occur in the list of recommendations. Those features are indicators to consult
+in order to decide whether to trust a recommendation.
+
+---Content-based recommenders are capable of recommending items
+not yet rated by any user. As a consequence, they do not suffer from the first-rater
+problem.
+
+---As the name implies, content-based filtering exploits the content of data items to
+predict its relevance based on the user’s profile. Research on content-based recommender
+systems takes place at the intersection of many computer science topics,
+especially Information Retrieval [6] and Artificial Intelligence.
+
+---------------------------------------
+http://ls13-www.cs.tu-dortmund.de/homepage/ITWP2010/slides/semeraro.pdf
+
+http://www.diva-portal.org/smash/get/diva2:935353/FULLTEXT02.pdf   ----best
+https://beta.vu.nl/nl/Images/werkstuk-fernandez_tcm235-874624.pdf
+https://www.fi.muni.cz/~xpelanek/PV254/slides/other-techniques.pdf
+
+http://facweb.cs.depaul.edu/mobasher/classes/ect584/Papers/ContentBasedRS.pdf
+
+https://pdfs.semanticscholar.org/3444/6adc7d701a2c3a89c2fc5f6d3479eef407b0.pdf
+

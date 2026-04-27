@@ -1,0 +1,103 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractBhuktaniViewModel
+<style>
+    h4 {
+        color: blue;
+        font-weight: bold;
+    }
+
+    table {
+        font-size: 15px;
+        text-align: center;
+        width: 100%
+    }
+
+    h3 {
+        color: indianred;
+        font-weight: bold;
+    }
+</style>
+
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <h3> </h3>
+                <h4><strong style="color:red">  @Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId ?? 0)</strong> को भुक्तानि विवरण</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <table border="1">
+                            @*<thead>
+                        <tr>
+                            <th>
+                                <h5><strong style="color:red">  @Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId ?? 0)</strong> को भुक्तानि विवरण</h5>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>*@
+                            <tbody>
+                                <tr>
+
+                                    <td>@Html.DisplayNameFor(model => model.FiscalYearId) :@Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle() </td>
+                                    <td>@Html.DisplayNameFor(model => model.ContractId) :@Model.ContractId </td>
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Bhuktani_Type):@Model.Bhuktani_TypeName </td>
+                                    <td>@Html.DisplayNameFor(model => model.KulLagat):@Model.KulLagat </td>
+
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.PalikaBiniyojit):@Model.PalikaBiniyojit </td>
+                                    <td>@Html.DisplayNameFor(model => model.OtherSource):@Model.OtherSource </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+
+                        <h4>कर कट्टि</h4>
+                        <table border="1" width="50%">
+                            <tbody>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Contingency):@Model.Contingency </td>
+                                    <td>@Html.DisplayNameFor(model => model.AgrimSulka):@Model.AgrimSulka </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.BahalKar):@Model.BahalKar </td>
+                                    <td>@Html.DisplayNameFor(model => model.Parishramik):@Model.Parishramik </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.MarmatShmar):@Model.MarmatShmar </td>
+                                    <td>@Html.DisplayNameFor(model => model.VAT):@Model.VAT </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Dhuwani):@Model.Dhuwani </td>
+                                    <td>@Html.DisplayNameFor(model => model.Royality):@Model.Royality </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Katti_Rakam):@Model.Katti_Rakam </td>
+                                    <td>@Html.DisplayNameFor(model => model.RemainingAmt):@Model.RemainingAmt </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

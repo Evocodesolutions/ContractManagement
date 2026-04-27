@@ -1,0 +1,46 @@
+﻿@model  Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+
+@using Planning.Helpers
+@using (Html.BeginCollectionItem("BhuktaniBankDetailList"))
+{
+    <div id="Add_BankDiv">
+       
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>बैंकको नाम:</label>
+                    @Html.DropDownListFor(model => model.BankName, Planning.Utility.CommonUtility.GetBankList(), "छान्नुहोस्", new { @class = "form-control bankName"})
+                    @Html.ValidationMessageFor(model => model.BankName, "", new { @class = "text-danger" })
+               </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>चेक नं:</label>
+                    @Html.TextBoxFor(model => model.ChequeNumber, new { @class = "form-control chequeNumber"})
+                    @Html.ValidationMessageFor(model => model.ChequeNumber, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        @*<div class="col-lg-3 col-md-4">
+            <div class="form-group">
+                <label>बुझिलिने व्यक्तिको नाम/विवरण:</label>
+                @Html.TextBoxFor(model => model.ReceivedBy, new { @class = "form-control chequeNumber" })
+                @Html.ValidationMessageFor(model => model.ReceivedBy, "", new { @class = "text-danger" })
+            </div>
+        </div>*@  
+            <div class="btn-delete col-md-1">
+                <div><a href='javascript:;' class="btn btn-danger btn-sm removeBankDiv"><span class='fa fa-minus fa-1x'></span></a></div>
+             </div>
+            <div class="clearfix"></div>
+      
+    </div>
+}
+<script>
+    //function removeSource() {
+    //    $("#SourceFormgroup").remove();
+    //}
+
+    $(".removeBankDiv").click(function () {
+        $(this).parents("#Add_BankDiv").remove();
+    });
+</script>
+
+

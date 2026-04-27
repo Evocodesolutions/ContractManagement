@@ -1,0 +1,619 @@
+﻿
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+
+
+<fieldset>
+    <div class="form-group hidden">
+        @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+    </div>
+    <div id="OrganizationDetails"></div>
+    <div class="clearfix">
+
+    </div>
+    <div class="row">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>बोलपत्र दाता</label>
+                @Html.HiddenFor(x => x.Project_Contract_BasicInfo_Id)
+                @if (Model.Organization_Detail_Id != null)
+                {
+                    <div class="selectContainer input-group control-group">
+                        @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.Organization_Detail_Id, "", new { @class = "text-danger" })
+
+                        <div class="input-group-btn">
+                            <span data-toggle="modal" data-target="#setModalKaryakram">
+                                <button type="button" class="btn btn-success" data-placement="top" title="नयाँ संगठन थप्नुहोस्" data-toggle="tooltip" onclick="getNewWorkArea()"><i class="glyphicon glyphicon-plus"></i></button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="myModal" role="dialog">
+                        <div class="modal-dialog">
+
+                            <!-- Modal content-->
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                    <h4 class="modal-title">Modal Header</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Some text in the modal.</p>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @*<div class="selectContainer input-group control-group">
+                        @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Organization_Detail_Id, "", new { @class = "text-danger" })
+                        <div class="input-group-btn">
+                            <span data-toggle="modal" data-target="#setModalKaryakram">
+                                <button type="button" class="btn btn-success" data-placement="top" title="नयाँ संगठन थप्नुहोस्" data-toggle="tooltip" onclick="getNewWorkArea()"><i class="glyphicon glyphicon-plus"></i></button>
+                            </span>
+                        </div>
+                    </div>*@
+                    <div class="selectContainer input-group control-group">
+                        @Html.DropDownListFor(model => model.Consultant_Id, Planning.Utility.CommonUtility.GetConsultantDetail(), "-- छान्नुहोस --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Consultant_Id, "", new { @class = "text-danger" })
+                        <div class="input-group-btn">
+                            @*<span data-toggle="modal" data-target="#setModalKaryakram">
+                                <button type="button" class="btn btn-success" data-placement="top" title="नयाँ संगठन थप्नुहोस्" data-toggle="tooltip" onclick="getNewWorkArea()"><i class="glyphicon glyphicon-plus"></i></button>
+                            </span>*@
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-12">
+            <div class="form-group">
+                <label>योजनाको नाम</label>
+                @if (Model.Contract_Name_Nepali != null)
+                {
+                    @Html.EditorFor(model => model.Contract_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Contract_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Contract_Name_Nepali, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-12">
+            <div class="form-group">
+                <label>ठेक्काको प्रकार</label>
+                @if (Model.Contract_Type_Id != null)
+                {
+                    @Html.DropDownListFor(model => model.Contract_Type_Id, Planning.Utility.CommonUtility.GetContractType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.Contract_Type_Id, Planning.Utility.CommonUtility.GetContractType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Contract_Type_Id, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-12">
+            <div class="form-group">
+                <label>सम्झौता मिति</label>
+                @if (Model.Start_Date != null)
+                {
+
+
+                    @Html.EditorFor(model => model.Start_Date, new { htmlAttributes = new { @class = "form-control", id = "start-date-form" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Start_Date, new { htmlAttributes = new { @class = "form-control", id = "start-date-form" } })
+                    @Html.ValidationMessageFor(model => model.Start_Date, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+
+        <div class="clearfix">
+
+        </div>
+
+        <div class="col-lg-3 col-md-12">
+            <div class="form-group">
+                <label>सम्झौता अन्त्य मिति</label>
+                @if (Model.End_Date != null)
+                {
+                    @Html.EditorFor(model => model.End_Date, new { htmlAttributes = new { @class = "form-control", id = "end-date-form" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.End_Date, new { htmlAttributes = new { @class = "form-control", id = "end-date-form" } })
+                    @Html.ValidationMessageFor(model => model.End_Date, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+
+
+        @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>अनुबंध संख्या</label>
+                @if (Model.Contract_Number != null)
+                {
+                    @Html.EditorFor(model => model.Contract_Number, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Contract_Number, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Contract_Number, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>*@
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>संगठन प्रतिनिधि नाम</label>
+                @if (Model.Organization_representative_Name != null)
+                {
+                    @Html.EditorFor(model => model.Organization_representative_Name, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Organization_representative_Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Organization_representative_Name, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>संगठन प्रतिनिधि पद</label>
+                @if (Model.Organization_Repesentative_Post != null)
+                {
+                    @Html.EditorFor(model => model.Organization_Repesentative_Post, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Organization_Repesentative_Post, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Organization_Repesentative_Post, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>संगठन प्रतिनिधि ठेगाना</label>
+                @if (Model.Organization_representative_address != null)
+                {
+                    @Html.EditorFor(model => model.Organization_representative_address, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Organization_representative_address, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Organization_representative_address, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            @*<div class="form-group">
+                <label>Bank Gurantee</label>
+                @if (Model.Organization_representative_address != null)
+                {
+                    @Html.EditorFor(model => model.Organization_representative_address, new { htmlAttributes = new { @class = "form-control" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Organization_representative_address, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Organization_representative_address, "", new { @class = "text-danger" })
+                }
+            </div>*@
+            <span data-toggle="modal" data-target="#setModalKaryakram">
+
+                @if (Model.Bank_guarantee_List.Count > 0)
+                {
+                    foreach (var item in Model.Bank_guarantee_List)
+                    {
+                        <partial name="~/Views/ProjectRequirement/_bankguarantee.cshtml" model="@item" />
+                    }
+                }
+                else
+                {
+                    <partial name="~/Areas/Admin/Views/BankGuarantee/_BankGuarantee.cshtml" model="BankGuaranteeViewModel()" />
+                }
+
+            </span>
+        </div>
+        @*<div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>आयोजना स्वीकृत गर्ने निकायः</label>
+                    @if (Model.Contract_Name_English != null)
+                    {
+                        @Html.EditorFor(model => model.Contract_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                    }
+                    else
+                    {
+                        @Html.EditorFor(model => model.Contract_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Contract_Name_English, "", new { @class = "text-danger" })
+                    }
+                </div>
+            </div>
+            <div class="col-lg-8 col-md-8">
+                <div class="form-group">
+                    <label>आयोजना संचालन सम्बन्धि आनुभव </label>
+                    @if (Model.Organization_ProjectExperience != null)
+                    {
+                        @Html.TextAreaFor(model => model.Organization_ProjectExperience, 6, 70, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Organization_ProjectExperience, "", new { @class = "text-danger" }) }
+                    else
+                    {
+                        @Html.TextAreaFor(model => model.Organization_ProjectExperience, 6, 70, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Organization_ProjectExperience, "", new { @class = "text-danger" })
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>स्थिति</label>
+                    @if (Model.Status == true)
+                    {
+                        @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                    }
+                    else
+                    {
+                        @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                    }
+                </div>
+            </div>
+
+        </div>
+        <div>
+                <input type="text" class="form-control Ar" />
+            </div>*@
+
+
+
+
+
+
+        @*<div class="form-group hidden">
+            @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"><span>संगठन</span></label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @if (Model.Organization_Detail_Id != null)
+                {
+                    @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetOrganizationDetailsById()" })
+                    @Html.ValidationMessageFor(model => model.Organization_Detail_Id, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div id="OrganizationDetails"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Contract_Type_Id)</label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @if (Model.Contract_Type_Id != null)
+                {
+                    @Html.DropDownListFor(model => model.Contract_Type_Id, Planning.Utility.CommonUtility.GetContractType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.Contract_Type_Id, Planning.Utility.CommonUtility.GetContractType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Contract_Type_Id, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Start_Date)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                @if (Model.Start_Date != null)
+                {
+                    @Html.EditorFor(model => model.Start_Date, new { htmlAttributes = new { @class = "form-control", id = "start-date-form", @placeholder = "____/__/__", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Start_Date, new { htmlAttributes = new { @class = "form-control", id = "start-date-form", @placeholder = "____/__/__" } })
+                    @Html.ValidationMessageFor(model => model.Start_Date, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.End_Date)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                @if (Model.End_Date != null)
+                {
+                    @Html.EditorFor(model => model.End_Date, new { htmlAttributes = new { @class = "form-control", id = "end-date-form", @placeholder = "____/__/__", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.End_Date, new { htmlAttributes = new { @class = "form-control", id = "end-date-form", @placeholder = "____/__/__" } })
+                    @Html.ValidationMessageFor(model => model.End_Date, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Contract_Name_Nepali)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                @if (Model.Contract_Name_Nepali != null)
+                {
+                    @Html.EditorFor(model => model.Contract_Name_Nepali, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Contract_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Contract_Name_Nepali, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Contract_Name_English)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                @if (Model.Contract_Name_English != null)
+                {
+                    @Html.EditorFor(model => model.Contract_Name_English, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Contract_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Contract_Name_English, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Contract_Number)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                @if (Model.Contract_Number != null)
+                {
+                    @Html.EditorFor(model => model.Contract_Number, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                }
+                else
+                {
+                    @Html.EditorFor(model => model.Contract_Number, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Contract_Number, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Status)</label>
+            <div class="col-lg-7 col-md-7">
+                @if (Model.Status == true)
+                {
+                    @Html.CheckBoxFor(model => model.Status, new { @readonly = "readonly" })
+                }
+                else
+                {
+                    @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                }
+            </div>
+        </div>*@
+
+        <div class="clearfix"></div>
+        @Html.Partial("_BankGuarantee1", new Planning.Areas.Admin.Models.SetupViewModel.BankGuaranteeViewModel())
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("PlaningEntrySamjauthaIndex", "PlanningEntry")'">मुख्य मेनु</button>
+            </div>
+        </div>
+
+</fieldset>
+<div class="modal fade" id="setModalKaryakram" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">नयाँ संगठन थप्नुहोस्</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getkaryakram"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="reset" class="btn btn-info">Clear</button>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <button type="button" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@*<div class="col-md-6 form-group">@Html.TextBoxFor(model => model.Contract_Name_Nepali, new { @class = "form-control nepali-calendar"})</div>*@
+<script>
+
+    $('#end-date-form').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#start-date-form').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+
+@*<script type="text/javascript">
+        var $ = jQuery.noConflict();
+        function GetOrganizationDetailsById() {
+            debugger;
+            $.ajax({
+                url: '@Url.Action("GetOrganizationDetailsById", "Projects")',
+                type: 'GET',
+                data: {
+                    id: $('#Organization_Detail_Id').val(),
+                },
+                success: function (result) {
+                    $('#OrganizationDetails').empty();
+                    $('#OrganizationDetails').html(result);
+                },
+                error: function () {
+                }
+            });
+        };
+    </script>*@
+
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewWorkArea() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetOrganigationView", "Organization_Detail_SetUp")',
+            type: 'GET',
+            data: {
+
+            },
+            success: function (result) {
+                $('#getkaryakram').empty();
+                $('#getkaryakram').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+
+<script>
+    $('#setModalKaryakram').on('click', '#AddNewWorkArea', function () {
+        $('#setModalKaryakram').modal('hide');
+       //values = {
+       //    'Organization_Name_Nepali': $('#Organization_Name_Nepali').val(),
+        //};
+        debugger;
+       // alert("sadasdad")
+    $.ajax({
+        type: "POST",
+        data: $('#FormName').serializeArray(),
+    url: '@Url.Action("ajaxCreateOrganization_Detail", "Organization_Detail_SetUp")',
+    //data: $('#myForm').serialize(),
+    //datatype: "html",
+        success: function (data) {
+            alert("नयाँ संगठन सफलतापूर्वक थपियो");
+        location.reload();
+    }
+});
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+
+
+
+<script>
+    $('#Organization_Detail_Id').change(function () {
+            debugger;
+            var id = $(this).val();
+            if (id==null ||id=="")
+            {
+                $('#OrganizationDetails').empty();
+                return;
+                }
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("DetailOrganizationDetail", "Organization_Detail_SetUp", new { @area="Admin"})",
+                data: { 'id': id }
+
+            }).done(function (result) {
+                $('#OrganizationDetails').empty();
+                $('#OrganizationDetails').html(result);
+            });
+        });
+
+
+    var Organization_Detail_Id = $("#Organization_Detail_Id").val();
+    if (Organization_Detail_Id!="") {
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("DetailOrganizationDetail", "Organization_Detail_SetUp", new { @area="Admin"})",
+            data: { 'id': Organization_Detail_Id }
+
+    }).done(function (result) {
+        $('#OrganizationDetails').empty();
+        $('#OrganizationDetails').html(result);
+    });
+    }
+
+</script>
+
+<script>
+    $(document).on('change', '#PrarambhikDate,#AntimDate', showDays);
+
+            function showDays() {
+                debugger;
+
+                var start = $('#PrarambhikDate').val();
+
+                var end = $('#AntimDate').val();
+
+                if (start != "" && end != "") {
+                    $.ajax({
+                        url: '@Url.Content("~/CommonAjax/CallDateDays")',
+                        type: 'Get',
+                        data: { start: start, end: end },
+                        success: function (data) {
+                            debugger;
+                            $('#JammaDays').val(data);
+                        }
+                    });
+                }
+
+            }
+</script>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function Bankguarantee() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("_BankGuarantee", "BankGuarantee")',
+            type: 'GET',
+            data: {
+
+            },
+            success: function (result) {
+                $('#getkaryakram').empty();
+                $('#getkaryakram').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>

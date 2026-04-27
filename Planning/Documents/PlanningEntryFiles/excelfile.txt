@@ -1,0 +1,8 @@
+https://www.aspsnippets.com/Articles/Import-data-from-Excel-file-to-SQL-Server-in-ASPNet-MVC.aspx
+
+
+http://www.dotnetfox.com/articles/import-records-from-excel-sheet-to-sql-server-with-validations-in-Asp-Net-using-C-Sharp-1052.aspx
+
+
+https://www.c-sharpcorner.com/UploadFile/dbb82e/read-data-from-excel-filexlsxlsxcsv-in-Asp-Net-mvc/
+

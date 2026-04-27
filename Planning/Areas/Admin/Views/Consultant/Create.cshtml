@@ -1,0 +1,208 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ConsultantViewModel
+@{
+    ViewBag.Title = "Consultant";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">Consultant</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;"></strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">बोलपत्र दाता राख्नुहोस</h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.Name)
+                                                @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.NameEng)
+                                                @Html.TextBoxFor(model => model.NameEng, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.NameEng, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.ContactNumber)
+                                                @Html.TextBoxFor(model => model.ContactNumber, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.ContactNumber, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.Email)
+                                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.MainPerson)
+                                                @Html.TextBoxFor(model => model.MainPerson, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.MainPerson, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.MainPersonPhoneNumber)
+                                                @Html.TextBoxFor(model => model.MainPersonPhoneNumber, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.MainPersonPhoneNumber, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.MainPersonEmail)
+                                                @Html.TextBoxFor(model => model.MainPersonEmail, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.MainPersonEmail, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Address)
+                                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Office_Pan_Number)
+                                                @Html.TextBoxFor(model => model.Office_Pan_Number, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Office_Pan_Number, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Registration_Number)
+                                                @Html.TextBoxFor(model => model.Registration_Number, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Registration_Number, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Registration_Date)
+                                                @Html.TextBoxFor(model => model.Registration_Date, new { @class = "form-control", @placeHolder = "____/__/__" })
+                                                @Html.ValidationMessageFor(model => model.Registration_Date, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Office_Phone)
+                                                @Html.TextBoxFor(model => model.Office_Phone, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Office_Phone, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.VatEndDate)
+                                                @Html.TextBoxFor(model => model.VatEndDate, new { @class = "form-control", @placeHolder = "____/__/__" })
+                                                @Html.ValidationMessageFor(model => model.VatEndDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.EjajatNumber)
+                                                @Html.TextBoxFor(model => model.EjajatNumber, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.EjajatNumber, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.EjajatType)
+                                                @Html.TextBoxFor(model => model.EjajatType, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.EjajatType, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                      
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script type="text/javascript">
+    jQuery(focusin, function ($) {
+        $("#NepaliEndOn").mask("9999/99/99");
+        $("#VatEndDate").mask("9999/99/99");
+    });
+</script>
+
+<script>
+
+    $('#VatEndDate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#Registration_Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>

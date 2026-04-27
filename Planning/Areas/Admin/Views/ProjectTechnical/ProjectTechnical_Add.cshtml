@@ -1,0 +1,90 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.ProjectTechnicalViewModel
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<link href="~/css/NepaliDatePicker.css" rel="stylesheet" />
+<script src="~/Scripts/NepaliDatePicker.js"></script>
+
+<style>
+    .hidden {
+        display: none !important;
+    }
+</style>
+<div class="panel panel-default">
+    <div class="panel-heading"><h4>@(ViewBag.edit != null ? "परियोजना प्राविधिक सच्याउनुहोस्" : "परियोजना प्राविधिक राख्नुहोस")</h4></div>
+    <div class="panel-body">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Entry_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Planning_Entry_ID, Planning.Utility.CommonUtility.GetPlanningEntry(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Planning_Entry_ID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.EndDate, htmlAttributes: new { @class = "control-label col-md-2 " })
+            <div class="col-md-10">
+
+                @Html.EditorFor(model => model.DatePick, new { htmlAttributes = new { @class = "form-control date-picker" } })
+                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "form-control  hidden", id = "end-date-form" }})
+                @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Weightage, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Weightage, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Weightage, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Quantity, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <button type="submit" class="btn btn-success btn-sm">सुरक्षित गर्नुहोस</button>&nbsp;@Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-sm btn-warning" })
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+    $(".date-picker").nepaliDatePicker({
+        //dateFormat: "%D, %M %d, %y",
+        dateFormat: "%M %d, %y",
+        closeOnDateSelect: true,
+        //minDate: "सोम, जेठ १०, २०७०",
+        //maxDate: "मंगल, जेठ ३२, २०७९"
+    });
+
+    $(".date-picker").on("dateSelect", function (event) {
+        eventLog(event);
+    });
+    function eventLog(event) {
+        var datePickerData = event.datePickerData;
+        var outputData = {
+            "type": event.type,
+            "message": event.message,
+            "datePickerData": datePickerData
+        };
+
+        var output = '<p><code>▸ ' + JSON.stringify(outputData) + '</code></p>';
+        console.log(output);
+
+        var endDateValue = calendarFunctions.getAdDateByBsDate(datePickerData.bsYear, datePickerData.bsMonth, datePickerData.bsDate);
+        var day = ("0" + endDateValue.getDate()).slice(-2);
+        var month = ("0" + (endDateValue.getMonth() + 1)).slice(-2);
+
+        var exactDate = endDateValue.getFullYear() + "-" + (month) + "-" + (day);
+        $('#end-date-form').val(exactDate);
+        
+    }
+
+});</script>

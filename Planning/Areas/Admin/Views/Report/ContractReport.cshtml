@@ -1,0 +1,271 @@
+﻿
+@model Planning.Areas.Admin.Models.ContractManagementViewModel.ReportViewModel
+@{
+
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+<style>
+    .table {
+        color: blue;
+        font-weight: bold;
+    }
+
+    h2 {
+        font-style: italic;
+        color: red;
+        text-align: center;
+        font-weight: bold;
+    }  
+    h5 {
+        font-style: italic;
+        color: red;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+
+
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h3><strong style="color:blue">  @Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId)</strong> को सम्पुर्ण विवरण</h3>
+
+                </div>
+                <hr />
+                <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-md-12">
+            <div>
+                <table class="table table-bordered table-condensed table-hover table-success">
+                    <thead>
+                        <tr class="danger">
+                            <th>क्र.स.</th>
+                            <th>आर्थिक वर्ष</th>
+                            <th>@Html.DisplayNameFor(model => model.EstimatedAmount)</th>
+                            <th>@Html.DisplayNameFor(model => model.ConsultantName)</th>
+                            <th>@Html.DisplayNameFor(model => model.ThekkaNumber)</th>
+                            <th>@Html.DisplayNameFor(model => model.BolpatraDate)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractDate)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractAmt)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractPerson)</th>
+                            <th>@Html.DisplayNameFor(model => model.StateName)</th>
+                            <th>@Html.DisplayNameFor(model => model.DistrictName)</th>
+                            <th>@Html.DisplayNameFor(model => model.PalikaName)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@i</td>
+                            <td>@Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle() </td>
+                            <td>@Model.EstimatedAmount</td>
+                            <td>@Model.ConsultantName </td>
+                            <td>@Model.ThekkaNumber</td>
+                            <td>@Model.BolpatraDate</td>
+                            <td>@Model.ContractDate</td>
+                            <td>@Model.ContractAmt</td>
+                            <td>@Model.ContractPerson</td>
+                            <td>@Model.StateName</td>
+                            <td>@Model.DistrictName</td>
+                            <td>@Model.PalikaName</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+        <div class="col-6 col-md-6">
+            <h5>माइलस्टोन</h5>
+            <table class="table table-bordered table-condensed table-hover table-striped">
+                <thead>
+                    <tr class="danger">
+                        <th>क्र.स.</th>
+                        <th>@Html.DisplayNameFor(m => m.MilestoneList.First().Name)</th>
+                        <th>@Html.DisplayNameFor(m => m.MilestoneList.First().Discription)</th>
+                        <th>@Html.DisplayNameFor(m => m.MilestoneList.First().DeliveryDate)</th>
+                        <th>@Html.DisplayNameFor(m => m.MilestoneList.First().Remarks)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MilestoneList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.Name </td>
+                            <td>@item.Discription</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.DeliveryDate)</td>
+                            <td>@item.Remarks </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-6 col-md-6">
+            <h5> बैंक ग्यारेन्टी</h5>
+            <table class="table table-bordered table-condensed table-hover table-striped">
+                <thead>
+                    <tr class="danger">
+                        <th>क्र.स.</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().BankName)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().BGType)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().Bank_guarantee_Name)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().Amount)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().FromDate)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().Todate)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().IssueDate)</th>
+                        <th>@Html.DisplayNameFor(m => m.BankGauranteeList.First().BGNumber)</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model.BankGauranteeList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.BankName</td>
+                            <td>@item.BGTypeName</td>
+                            <td>@item.Bank_guarantee_Name</td>
+                            <td>@item.Amount </td>
+                            <td>@item.FromDate</td>
+                            <td>@item.Todate</td>
+                            <td>@item.IssueDate</td>
+                            <td>@item.BGNumber</td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+        <div class="col-6 col-md-6">
+            <h5> बिमा</h5>
+            <table class="table table-bordered table-condensed table-hover table-striped">
+                <thead>
+                    <tr class="danger">
+                        <th>क्र.स.</th>
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().InsuranceName)</th>
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().InsuranceAmount)</th>
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().ValidFrom)</th>
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().ValidTo)</th>
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().CompanyName)</th>*                     
+                        <th>@Html.DisplayNameFor(m => m.InsuranceList.First().IssueDate)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.InsuranceList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.InsuranceName </td>
+                            <td>@item.InsuranceAmount</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ValidFrom)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ValidTo) </td>                           
+                            <td>@item.CompanyName </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.IssueDate) </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-6 col-md-6">
+            <h5>भेरीएसन विवरण</h5>
+            <table class="table table-bordered table-condensed table-hover table-striped">
+                <thead>
+                    <tr class="danger">
+                        <th>क्र.स.</th>
+                        <th>@Html.DisplayNameFor(m => m.VariationList .First().VariationPercent)</th>
+                        <th>@Html.DisplayNameFor(m => m.VariationList.First().Amount)</th>
+                        <th>@Html.DisplayNameFor(m => m.VariationList.First().VariationDate)</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.VariationList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.VariationPercent </td>                            
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Amount)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.VariationDate) </td>                           
+                            
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="col-12 col-md-6">
+            <h5> भुक्तानि</h5>
+            <table class="table table-bordered table-condensed table-hover table-striped">
+                <thead>
+                    <tr class="danger">
+                        <th>क्र.स.</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Bhuktani_Type)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().PalikaBiniyojit)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().OtherSource)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Contingency)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().AgrimSulka)</th>                  
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().BahalKar)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().MarmatShmar)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Katti_Rakam)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Dhuwani)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Royality)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Parishramik)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().VAT)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().Peski)</th>
+                        <th>@Html.DisplayNameFor(m => m.ContractBhuktaniList.First().RemainingAmt)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.ContractBhuktaniList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.Bhuktani_TypeName </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.PalikaBiniyojit)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.OtherSource)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Contingency) </td>                           
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.AgrimSulka) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BahalKar) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.MarmatShmar) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Katti_Rakam) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Dhuwani) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Royality) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Parishramik) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.VAT) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Peski) </td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.RemainingAmt) </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+

@@ -1,0 +1,90 @@
+﻿@model List<Planning.Areas.Admin.Models.ForChartVM>
+@{
+    ViewBag.Title = "MasterSetupMenu";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+    int i = 255, j = 0;
+}
+
+
+
+
+
+<script src="~/js/Chart.min.js"></script>
+@*<script src="~/js/charts-home.js"></script>
+<script src="~/js/charts-custom.js"></script>*@
+
+@if (TempData["PasswordResetMsg"] != null)
+{
+    <div class="alert alert-success" role="alert" id="success-alert">
+        @TempData["PasswordResetMsg"]
+    </div>
+}
+
+<div>
+    <!-- Pie Chart-->
+    <div class="col-lg-4 col-md-6 dash-center">
+        <div class="card project-progress">
+            <h2 class="display h4">अनुमानित आयको विवरण</h2>
+            <div class="pie-chart">
+                @*<canvas id="pieChart" width="300" height="300"> </canvas>*@
+                <canvas id="pieChartWithVariable" width="300" height="300"> </canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Line Chart -->
+    <div>
+        @Html.Action("bardigranforward", "Home")
+        @*@Html.Partial("_bardigranforward")*@
+    </div>
+
+</div>
+
+<script src="~/js/modular-chart.js"></script>
+<script>
+    $(document).ready(function () {
+
+        'use strict';
+
+        // Main Template Color
+        $("#success-alert").fadeTo(5000, 500).slideUp(500, function () {
+            $("#success-alert").slideUp(500);
+        });
+        var inputLabel=[];
+        var inputData = [];
+        var colors = [];
+        var border = [];
+
+        var arrayindexcounter=0;
+       // var arraylenget=colorarray.length();
+        var count=@Model.Count;
+        @{
+            var arrayindexcounter = 0;
+            //var arraylenget = colorarray.length();
+        }
+        @foreach (var item in Model)
+        {
+            @:inputLabel.push("@item.FieldName");
+            @:inputData.push("@item.FieldValue");
+                          //  @:colors.push("rgba(@(i), @(j), @(i+40), @(j+50))");
+            string[] colorse = new string[] { "rgba(255, 99, 132, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(255, 206, 86, 0.2)" };
+            var arraylenget = colorse.Length;
+            if (arrayindexcounter>=arraylenget)
+            {
+                arrayindexcounter = 0;
+            }
+            @:colors.push("@colorse[arrayindexcounter]")
+            arrayindexcounter++;
+            @:border.push(2);
+            i =i + 20;
+            j = j + 12;
+        }
+
+        drawDoughnut('pieChartWithVariable', inputLabel, inputData, colors, border);
+
+
+
+    });
+</script>
+
+

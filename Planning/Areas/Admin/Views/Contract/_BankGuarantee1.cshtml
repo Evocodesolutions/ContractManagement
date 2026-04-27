@@ -1,0 +1,138 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BankGuaranteeViewModel
+@using Planning.Helpers
+
+<link href="~/NepaliDatePicker/nepali.datepicker.v3.7.min.css" rel="stylesheet" />
+<script src="~/NepaliDatePicker/nepali.datepicker.v3.7.min.js"></script>
+
+<div class="bankRow">
+    @using (Html.BeginCollectionItem("Bank_guarantee_List"))
+    {
+        <div class="row deletebank">
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.HiddenFor(model => model.Id, new { @class = "form-control", @id = "PlaningKarkati_id" })
+                    @Html.LabelFor(model => Model.Bank_Id)
+                    @Html.DropDownListFor(model => model.Bank_Id, Planning.Utility.CommonUtility.GetBankList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.BGType)
+                    @Html.DropDownListFor(model => model.BGType, Planning.Utility.CommonUtility.GetBGList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.HiddenFor(m => m.Id)
+
+                    @Html.LabelFor(model => Model.Bank_guarantee_Name)
+                    @Html.TextBoxFor(model => model.Bank_guarantee_Name, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Bank_guarantee_Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.Currency)
+                    @Html.TextBoxFor(model => model.Currency, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Currency, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.Amount)
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-2">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.FromDate)
+                    @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.ToDate)
+                    @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.IssueDate)
+                    @Html.TextBoxFor(model => model.IssueDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.IssueDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.BGNumber)
+                    @Html.TextBoxFor(model => model.BGNumber, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.BGNumber, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.FukwaDate)
+                    @Html.TextBoxFor(model => model.FukwaDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.FukwaDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.FukwaAmount)
+                    @Html.TextBoxFor(model => model.FukwaAmount, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.FukwaAmount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.Remarks)
+                    @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.MyadThapStartDate)
+                    @Html.TextBoxFor(model => model.MyadThapStartDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__" })
+                    @Html.ValidationMessageFor(model => model.MyadThapStartDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.MyadThapEndDate)
+                    @Html.TextBoxFor(model => model.MyadThapEndDate, new { @class = "form-control nepaliDate", @placeHolder = "____/__/__" })
+                    @Html.ValidationMessageFor(model => model.MyadThapEndDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.FileUpload)
+                    @Html.TextBoxFor(m => m.BankFile, new { type = "file", @class = "form-control", @placeholder = "बैंक ग्यारेन्टी छान्नुहोस", accept = ".jpg, .jpeg, .png" })
+                    @Html.ValidationMessageFor(model => model.FileUpload, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="btn-delete col-lg-1 col-md-3">
+                <button type="button" onclick="RemoveRow(this)" class="btn btn-danger btn-sm"><span class='fa fa-trash-o fa-1x'></span></button>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+
+    }
+
+</div>
+
+<script type="text/javascript">
+    $('.nepaliDate').nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10,
+    });
+
+    $('.nepaliDate').prop("readonly", true);
+</script>

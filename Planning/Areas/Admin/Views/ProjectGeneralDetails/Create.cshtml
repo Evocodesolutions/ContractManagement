@@ -1,0 +1,375 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ProjectGeneralDetailsViewModel
+@{
+    ViewBag.Title = "Consultant";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+@*<style>
+    .vertical-nav-menu li a {
+        font-size: .94rem;
+        text-decoration: none;
+    }
+</style>*@
+<div class="main-card mb-2 card">
+    <div class="card-body">
+    </div>
+</div>
+
+<div class="main-card mb-3 card" style="font-size: 2rem;">
+    <div class="card-body">
+            <div class="col-lg-12 col-sm-12 col-12">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input asp-for="Id" type="hidden" />
+            </div>
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs" style="display:block; font-size:2rem;">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#home">Project General Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#menu1">Project Construction Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#menu2">Project History</a>
+                </li>
+            </ul>
+            @using (Html.BeginForm("Create", "ProjectGeneralDetails", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+            @Html.ValidationSummary()
+            <!-- Tab panes -->
+            <div class="tab-content">
+                <div class="tab-pane container active" id="home">
+                    <div class="row">
+
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.HiddenFor(model => model.ProjectGendetailId)
+                                @Html.DisplayNameFor(model => model.FiscalYearId)
+                                @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                <label>योजनाको प्रकार</label>
+                                @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetProjectTypes(), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectName)
+                                @Html.TextBoxFor(model => model.ProjectName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                <label>प्रदेश</label>
+                                @Html.DropDownListFor(model => model.StateId, Planning.Utility.CommonUtility.GetProvinceList(), "--Select--", new { Onchange = "GetDistrict(this)", @class = "form-control state1", @id = "state" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                <label>जिल्ला</label>
+                                @Html.DropDownListFor(model => model.DistrictId, Planning.Utility.CommonUtility.GetDistrict(), "--Select--", new { Onchange = "GetPalika(this)", @class = "form-control district1", @id = "district" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                <label>पालिका</label>
+                                @Html.DropDownListFor(model => model.PalikaId, Planning.Utility.CommonUtility.GetVDC(Model.DistrictId), "--Select--", new { @class = "form-control palika1", @id = "palika" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.Length)
+                                @Html.TextBoxFor(model => model.Length, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Length, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.Width)
+                                @Html.TextBoxFor(model => model.Width, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Width, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.Location)
+                                @Html.TextBoxFor(model => model.Location, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Location, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.LoadRestriction)
+                                @Html.TextBoxFor(model => model.LoadRestriction, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.LoadRestriction, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.HeightRestriction)
+                                @Html.TextBoxFor(model => model.HeightRestriction, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.HeightRestriction, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.Carriageway)
+                                @Html.TextBoxFor(model => model.Carriageway, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Carriageway, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.LeftDistrictId)
+                                @Html.DropDownListFor(model => model.LeftDistrictId, Planning.Utility.CommonUtility.GetDistrict(), "--Select--", new { @class = "form-control district1" })
+                                @Html.ValidationMessageFor(model => model.LeftDistrictId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.LeftPalikaId)
+                                @Html.DropDownListFor(model => model.LeftPalikaId, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "--Select--", new { @class = "form-control palika1" })
+                                @Html.ValidationMessageFor(model => model.LeftPalikaId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.RightDistrictId)
+                                @Html.DropDownListFor(model => model.RightDistrictId, Planning.Utility.CommonUtility.GetDistrict(), "--Select--", new { @class = "form-control district1" })
+                                @Html.ValidationMessageFor(model => model.RightDistrictId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.RightPalikaId)
+                                @Html.DropDownListFor(model => model.RightPalikaId, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "--Select--", new { @class = "form-control palika1" })
+                                @Html.ValidationMessageFor(model => model.RightPalikaId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div>
+                            <a class="btn btn-primary btnNext" style=" font-size:2rem;">अर्को</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="tab-pane container " id="menu1">
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.NoOfSpan)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.NoOfSpan, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.NoOfSpan, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.AbutmentType)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.AbutmentType, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.AbutmentType, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.AbutmentFoundation)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.AbutmentFoundation, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.AbutmentFoundation, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.PierType)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.PierType, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.PierType, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.PierFoundation)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.PierFoundation, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.PierFoundation, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.SuperStructure)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.SuperStructure, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.SuperStructure, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Bearings)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.Bearings, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.Bearings, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Movement)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.Movement, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.Movement, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RiverTraining)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.RiverTraining, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.RiverTraining, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RunningSurface)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.RunningSurface, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.RunningSurface, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RoadSigns)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.RoadSigns, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.RoadSigns, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Services)
+                                @Html.TextBoxFor(model => model.ProjectConstructionDetailsViewModel.Services, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectConstructionDetailsViewModel.Services, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary btnPrevious">फिर्ता</a>
+                    <a class="btn btn-primary btnNext"><span style="font-size:2rem;">अर्को</span></a>
+                </div>
+
+                <div class="tab-pane container " id="menu2">
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectHistoryViewModel.DesignedBy)
+                                @Html.TextBoxFor(model => model.ProjectHistoryViewModel.DesignedBy, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectHistoryViewModel.DesignedBy, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectHistoryViewModel.YearOfCompletion)
+                                @Html.TextBoxFor(model => model.ProjectHistoryViewModel.YearOfCompletion, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectHistoryViewModel.YearOfCompletion, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-sm-4 col-6">
+                            <div class="position-relative form-group">
+                                @Html.DisplayNameFor(model => model.ProjectHistoryViewModel.ConultantId)
+                                @Html.DropDownListFor(model => model.ProjectHistoryViewModel.ConultantId, Planning.Utility.CommonUtility.GetConsultantList(), new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ProjectHistoryViewModel.YearOfCompletion, "", new { @class = "text-danger" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary btnPrevious">फिर्ता</a>
+                    <button class="btn btn-success" type="submit"><i class="fa fa-save"></i> सुरक्षित गर्नुहोस्</button>
+
+                </div>
+            </div>
+            <br />
+            }
+       
+    </div>
+</div>
+                        
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $('.btnNext').click(function () {
+            var nextTabLinkEl = $('.nav-tabs .active').closest('li').next('li').find('a')[0];
+            var nextTab = new bootstrap.Tab(nextTabLinkEl);
+            nextTab.show();
+        });
+
+        $('.btnPrevious').click(function () {
+            var prevTabLinkEl = $('.nav-tabs .active').closest('li').prev('li').find('a')[0];
+            var prevTab = new bootstrap.Tab(prevTabLinkEl);
+            prevTab.show();
+        });
+
+    </script>
+
+    <script>
+     function GetDistrict(e) {
+
+         var row = $(e).closest('.naya1');
+         //  var value = $(row).find('.state1').val();
+         var value = $('#state').val();
+         $.ajax({
+             url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+             data: { id: value },
+             dataType: "json",
+             type: "POST",
+             error: function () {
+                 alert("An error occurred.");
+             },
+             success: function (data) {
+                 var items = "";
+
+                 $.each(data, function (i, item) {
+                     items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                 });
+
+                  $("#district").html(items);
+
+
+             }
+         });
+    }
+
+    function GetPalika(e) {
+        var value = $("#district option:selected").val();
+        var row = $(e).closest('.naya1');
+
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                  $("#palika").html(items);
+            }
+        });
+    }
+
+    </script>
+
+
+
+}

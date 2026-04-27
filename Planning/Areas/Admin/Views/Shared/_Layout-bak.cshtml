@@ -1,0 +1,141 @@
+﻿
+@using Microsoft.AspNet.Identity
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Planning - @ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Bootstrap core CSS -->
+    <!-- Bootstrap core CSS -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <!-- Pace -->
+    <link href="~/Content/pace.css" rel="stylesheet" />
+    <!-- Endless -->
+    <link href="~/Content/endless.min.css" rel="stylesheet" />
+    <link href="~/Content/endless-skin.css" rel="stylesheet" />
+
+    <link href="~/css/customForm.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    
+
+</head>
+<body class="overflow-hidden">
+    <div id="wrapper" class="preload">
+        <div id="top-nav" class="skin-1 fixed">
+            <div class="brand">
+                <span>@*Planning*@योजना प्रबन्ध प्रणाली</span>
+                <span class="text-toggle"></span>
+            </div><!-- /brand -->
+            <button type="button" class="navbar-toggle pull-left" id="sidebarToggle">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <button type="button" class="navbar-toggle pull-left hide-menu" id="menuToggle">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <ul class="nav-notification clearfix">
+                
+                <li class="profile dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        @*<strong>@User.Identity.Name</strong>*@
+                        <strong>@User.Identity.GetUserName()</strong>
+                        <span><i class="fa fa-chevron-down"></i></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="clearfix" href="#">
+                                <div class="detail">
+                                    @*<strong>@User.Identity.Name</strong>*@
+                                    <strong>@User.Identity.GetUserName()</strong>
+                                </div>
+                            </a>
+                        </li>
+
+                        
+
+                        <li><a tabindex="-1" href="@Url.Action("ResetUserPassword", "Home")" class="main-link"><i class="fa fa-user fa-key"></i> पासवर्ड परिवर्तन </a></li>
+                        <li class="divider"></li>
+                        @*<li><a tabindex="-1" class="main-link logoutConfirm_open" href="#logoutConfirm"><i class="fa fa-lock fa-lg"></i> लगआउट</a></li>*@
+                        <li><a href="#" data-toggle="modal" data-target="#logoutModal"><i class="fa fa-lock fa-lg"></i>&nbsp; लगआउट</a></li>
+
+                    </ul>
+                </li>
+            </ul>
+        </div><!-- /top-nav-->
+
+    @Html.Partial("_leftMenu")
+        
+        <div id="main-container">
+            @RenderBody()
+        </div><!-- /main-container -->
+    </div><!-- /wrapper -->
+    <a href="" id="scroll-to-top" class="hidden-print"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Logout confirmation -->
+
+
+    @*<div class="custom-popup width-100 hidden" id="logoutConfirm">
+        <div class="padding-md">
+            <h4 class="m-top-none">के तपाइँ लगआउट गर्न चाहानुहुन्छ?</h4>
+        </div>
+        <div class="text-center">
+            @using (Html.BeginForm("LogOff", "Account", new { @area = "" }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <input type="submit" value="LogOut" class="btn btn-success m-right-sm" />
+                <a class="btn btn-info logoutConfirm_close">Cancel</a>
+            }
+        </div>
+    </div>*@
+
+    @* logout start *@
+        <div class="modal fade" id="logoutModal" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title text-center" style="color:dodgerblue">योजना प्रबन्ध प्रणाली</h3>
+                    </div>
+                    <div class="modal-body">
+                        <p><h4 class="text-center" style="color:red">के तपाइँ लगआउट गर्न चाहानुहुन्छ ?</h4></p>
+                    </div>
+                    <div class="modal-footer text-center" style="text-align:center !important">
+                        @using (Html.BeginForm("LogOff", "Account", new { @area = "" }, FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="submit" value="चाँहान्छु" class="btn btn-success m-right-sm" />
+                            <button type="button" class="btn btn-info" data-dismiss="modal">चाँहादिन</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    @* end *@
+
+
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <!-- Modernizr -->
+    <script src="~/Scripts/modernizr.min.js"></script>
+    <!-- Pace -->
+    <script src="~/Scripts/pace.min.js"></script>
+    <!-- Popup Overlay -->
+    <script src="~/Scripts/jquery.popupoverlay.min.js"></script>
+    <!-- Slimscroll -->
+    <script src="~/Scripts/jquery.slimscroll.min.js"></script>
+    <!-- Cookie -->
+    <script src="~/Scripts/jquery.cookie.min.js"></script>
+    <!-- Endless -->
+    <script src="~/Scripts/endless.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+

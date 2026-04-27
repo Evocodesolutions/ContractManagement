@@ -1,0 +1,143 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.PlanningSetupViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage-1)*Model.Pager.PageSize)+1;
+}
+<link href="~/Content/simplePagination.css" rel="stylesheet" />
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">योजनाको सूची</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (ViewBag.success != null)
+    {
+        <div class="alert alert-success">
+            <strong>Well done!</strong> @ViewBag.success
+        </div>
+    }
+    @if (TempData["SuccessMsg"] != null)
+    {
+        <script>alert("@TempData["SuccessMsg"]");</script>
+    }
+
+    @if (TempData["Msg"] != null)
+    {
+        <script>alert("@TempData["Msg"]");</script>
+    }
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>योजनाको सूची</h2>
+                </div>
+                <hr />
+                <div class="panel-heading text-center">
+                    @if (TempData["Msg"] != null)
+                    {
+                        <a class="btn btn-danger btn-xs" href="~/FolderForExcellReader/ExcelError.xlsx" target="_blank">त्रुटी हेर्नुस</a>
+                    }
+                    @Html.ActionLink("नयाँ योजनाको राख्नुहोस्", "Create", null, new { @class = "btn btn-success btn_add btn-xs pull-left" })
+                    @Html.ActionLink("नयाँ योजनाहरु अप्लोद गर्नुस्र्", "CreateFromCSV", null, new { @class = "btn btn-success btn_add btn-xs pull-right" })
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Work_Area_ID)
+                            </th>
+                            @*<th>
+                                @Html.DisplayNameFor(model => model.Project_ID)
+                            </th>*@
+                            <th>
+                                @Html.DisplayNameFor(model => model.Planning_Name_Nepali)
+                            </th>
+                            @*<th>
+                                @Html.DisplayNameFor(model => model.Planning_Name_Englsih)
+                            </th>*@
+                            <th>
+                                @Html.DisplayNameFor(model => model.Planning_Code)
+                            </th>
+                           
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PlanningSetupViewModelList)
+                        {
+                            <tr>
+                                <td>@i</td>
+                                <td>
+                                    @{var workareaId = item.Work_Area_ID;
+                                        var workAreaName = Planning.Utility.CommonUtility.GetWorkAreaNameNepalibyWorkAreaID(workareaId); }
+                                    @Html.DisplayFor(modelItem => workAreaName)
+                                </td>
+                                @*<td>
+                                    @Html.DisplayFor(modelItem => item.ProjectName)
+                                </td>*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Planning_Name_Nepali)
+                                </td>
+                                @*<td>
+                                    @Html.DisplayFor(modelItem => item.Planning_Name_Englsih)
+                                </td>*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Planning_Code)
+                                </td>
+                               
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Edit", "PlanningSetup", new { id = item.Plannning_ID })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "PlanningSetup", new { id = item.Plannning_ID})" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                </td>
+                            </tr>
+                                            i++;
+                                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row center-block">
+        <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+            <div class="pagination-holder black clearfix">
+                <ul id="dark-pagination" class="pagination"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    
+    <script src="~/Scripts/jquery.simplePagination.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                hrefTextPrefix: '/Admin/PlanningSetup/Index?Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3
+            });
+        });
+    </script>
+}

@@ -1,0 +1,223 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.InsuranceViewModel
+@{
+    ViewBag.Title = "Consultant";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">Consultant</li>
+    </ul>
+</div>
+
+
+<div class="padding-md">
+
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl"><strong style="color:yellow">  @Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId ?? 0)</strong> को  बिमा राख्नुहोस </h3>
+
+
+                            @using (Html.BeginForm("Create", "Insurance", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.HiddenFor(model => model.Id)
+                                                @Html.HiddenFor(model => model.ContractId)
+                                                @Html.DisplayNameFor(model => model.InsuranceName)
+                                                @Html.TextBoxFor(model => model.InsuranceName, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.InsuranceName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.InsuranceType)
+                                                @Html.TextBoxFor(model => model.InsuranceType, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.InsuranceType, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.InsuranceAmount)
+                                                @Html.TextBoxFor(model => model.InsuranceAmount, new { @class = "form-control", @type = "number", step = "0.001" })
+                                                @Html.ValidationMessageFor(model => model.InsuranceAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PolicyNo)
+                                                @Html.TextBoxFor(model => model.PolicyNo, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.PolicyNo, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.CompanyName)
+                                                @Html.TextBoxFor(model => model.CompanyName, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.CompanyName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.IssueDate)
+                                                @Html.TextBoxFor(model => model.IssueDate, new { @class = "form-control", @placeHolder = "2080/02/17", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.IssueDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => Model.IssueDateEng)
+                                                @Html.EditorFor(model => model.IssueDateEng, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                                                @Html.ValidationMessageFor(model => model.IssueDateEng, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Remarks)
+                                                @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.ValidFrom)
+                                                @Html.TextBoxFor(model => model.ValidFrom, new { @class = "form-control date-field", @placeHolder = "____/__/__", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.ValidFrom, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => Model.ValidFromEng)
+                                                @Html.EditorFor(model => model.ValidFromEng, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                                                @Html.ValidationMessageFor(model => model.ValidFromEng, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.ValidTo)
+                                                @Html.TextBoxFor(model => model.ValidTo, new { @class = "form-control date-field", @placeHolder = "____/__/__", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.ValidTo, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => Model.ValidToEng)
+                                                @Html.EditorFor(model => model.ValidToEng, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                                                @Html.ValidationMessageFor(model => model.ValidToEng, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 col-md-12">
+                                            <div class="form-group" id="totalDays"></div>
+                                        </div>
+
+
+                                        <div class="col-lg-6 col-md-12">
+                                            <div id="totalDays" class="form-group"></div>
+                                        </div>
+
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button class="btn btn-primary btn-sm" onclick="history.back()" style="text-align:right;"><span class="fa fa-arrow-left"></span> पछाडि फर्कनुहोस्</button>
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<link href="https://nepalidatepicker.sajanmaharjan.com.np/nepali.datepicker/css/nepali.datepicker.v4.0.1.min.css" rel="stylesheet" type="text/css" />
+<script src="https://nepalidatepicker.sajanmaharjan.com.np/nepali.datepicker/js/nepali.datepicker.v4.0.1.min.js" type="text/javascript"></script>
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+<script src="~/Scripts/select2.js"></script>*@
+
+
+<script>
+    function GetNepaliCurrentDate() {
+        var selectedDate = NepaliFunctions.GetCurrentBsDate();
+        var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetADDate() {
+        var selectedDate = NepaliFunctions.GetCurrentAdDate();
+        var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetNepaliDateFromEnglishDate(adYear = 1, adMonth, adDay) {
+        if (parseInt(adYear) > 1800) {
+            var selectedDate = NepaliFunctions.AD2BS({ year: adYear, month: adMonth, day: adDay });
+            var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        } else
+            return GetNepaliCurrentDate();
+    }
+    function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+        var cDate = GetNepaliCurrentDate();
+        NpDate.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                AdDate.value = a.ad;
+            }
+        });
+        //NpDate.value = NpDate.value || cDate;
+        //AdDate.value = AdDate.value || GetADDate();
+
+        AdDate.addEventListener('change', function () {
+            AdDateToNpDate(AdDate, NpDate)
+        });
+    }
+
+    function AdDateToNpDate(AdDate, NpDate) {
+        debugger
+        var adValue = new Date(AdDate.value);
+        // Get the year
+        var year = adValue.getFullYear();
+        // Get the month (Note: January is 0, February is 1, ..., December is 11)
+        var month = adValue.getMonth() + 1; // Adding 1 to adjust for human-readable month numbering
+        // Get the day of the month
+        var day = adValue.getDate();
+
+        var npDateValue = GetNepaliDateFromEnglishDate(year, month, day);
+        NpDate.value = npDateValue;
+    }
+
+</script>
+<script type="text/javascript">
+    $(function () {
+        NepaliDatePickerCalWithAdDateConverter(document.getElementById('IssueDate'), document.getElementById('IssueDateEng'));
+        NepaliDatePickerCalWithAdDateConverter(document.getElementById('ValidFrom'), document.getElementById('ValidFromEng'));
+        NepaliDatePickerCalWithAdDateConverter(document.getElementById('ValidTo'), document.getElementById('ValidToEng'));
+    })
+</script>

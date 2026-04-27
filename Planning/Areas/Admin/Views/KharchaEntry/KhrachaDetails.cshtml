@@ -1,0 +1,273 @@
+﻿
+@model Planning.Areas.Admin.Models.KharchaEntryViewModel.KharchaEntryViewModel
+
+
+<fieldset id="form">
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Fiscal_Year_Record_Id)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.TextBoxFor(model => model.FiscalYearRecord, Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), new { @class = "form-control", @placeholder = @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), @disabled = "disabled" })
+            @Html.ValidationMessageFor(model => model.Fiscal_Year_Record_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+   
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Fiscal_Year_Record_Id)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.RadioButtonFor(model => model.PlanningEntryType, "O", new { @id = "oda", @class = "form-control-custom radio-custom", @onclick = "getType()", @disabled = "disabled" })
+            <label for="oda">
+                <strong>
+                    वडा स्तररिय
+                </strong>
+
+            </label>
+            @Html.RadioButtonFor(model => model.PlanningEntryType, "N", new { @id = "nagar", @class = "form-control-custom radio-custom", @onclick = "getType()", @disabled = "disabled" })
+            <label for="nagar">
+
+                <strong>
+                    नगरस्तररिय
+
+                </strong>
+
+
+
+            </label>
+
+            @Html.ValidationMessageFor(model => model.PlanningEntryType, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="clearfix">
+
+    </div>
+
+    <div class="form-group" id="warddiv">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.ward)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.DropDownListFor(model => model.ward, new System.Web.Mvc.SelectList(ViewBag.wardllistDropdown, "Value", "Text"), new { @class = "form-control dd" })
+            @Html.ValidationMessageFor(model => model.ward, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+             @Html.LabelFor(model => model.WorkAreaId)
+        </div>
+
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*<div class="form-group">*@
+          
+                @Html.DropDownListFor(model => model.WorkAreaId, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control ", @required = "required", @OnChange = "GetPlanningNameByWorkAreaId()" })
+                @Html.ValidationMessageFor(model => model.WorkAreaId, "", new { @class = "text-danger" })
+              
+           
+            @*</div>*@
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+            @Html.LabelFor(model => model.Planning_Id)
+        </div>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            
+                @Html.DropDownListFor(model => model.Planning_Id, Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control ", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Planning_Id, "", new { @class = "text-danger" })
+               
+           
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+            @Html.LabelFor(model => model.KaryekamId)
+        </div>
+        <div class="col-lg-7 col-md-7 selectContainer">
+           
+                @Html.DropDownListFor(model => model.KaryekamId, Planning.Utility.CommonUtility.GetKaryakramListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.KaryekamId, "", new { @class = "text-danger" })
+             
+          
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Kharcha_Name_Nepali)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Kharcha_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Kharcha_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Kharcha_Code)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Kharcha_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Kharcha_Code, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Amount)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.RemainingAmount)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.RemainingAmount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.RemainingAmount, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.BudgetId)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.EditorFor(model => model.BudgetId, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.DropDownListFor(model => model.BudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSubBudgetByBudgetId()" })
+
+
+            @Html.ValidationMessageFor(model => model.BudgetId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.SubBudgetId)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+
+            @Html.DropDownListFor(model => model.SubBudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+
+
+            @*@Html.EditorFor(model => model.SubBudgetId, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.ValidationMessageFor(model => model.SubBudgetId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+    @* For WorkArea *@
+    <div class="modal fade" id="setModalWorkArea" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center">नयाँ कार्यक्षेत्र थप्नुहोस्</h4>
+                    <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                </div>
+                <form method="post" enctype="multipart/form-data" action="?">
+                    <div class="modal-body">
+                        <div id="getworkarea"></div>
+                    </div>
+                    <div class="modal-footer text-center">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @* For Yojana *@
+    <div class="modal fade" id="setModalYojana" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center">नयाँ योजना थप्नुहोस्</h4>
+                    <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                </div>
+                <form method="post" enctype="multipart/form-data" action="?">
+                    <div class="modal-body">
+                        <div id="getplanning"></div>
+                    </div>
+                    <div class="modal-footer text-center">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewPlanning">Save</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    @*@Html.Partial("_KharchaSource")*@
+    <div id="getKharchaSource">
+    </div>
+    @if (Model.Kharcha_Entry_Id > 0)
+    {
+        <div class="table">
+            <table class="table table-bordered table-hover table-striped">
+                <tr>
+                    @foreach (var item in Model.KharchaSourceList)
+                {
+
+                        @Html.Partial("_KharchaSource", item)
+                    }
+                </tr>
+            </table>
+        </div>
+    }
+
+
+    @*<div class="box-tools col-md-10">
+            <button type="button" id="btn-AddKharchaSource" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; स्रोत थप्नुहोस</button>
+        </div>*@
+ 
+</fieldset>
+
+
+<script>
+    //$('.form-control').prop('disabled', true);
+    $('#form :input').prop('disabled', true);
+    $('.dd').attr("disabled", true);
+   // radio - custom
+    getType();
+   
+        function getType() {
+            debugger;
+            var PlanningEntryType = "";
+            var selected = $("input[type='radio'][name='PlanningEntryType']:checked");
+            PlanningEntryType = selected.val();
+            var PlanningEntryType = PlanningEntryType;
+           // alert("sda");
+            if (PlanningEntryType == "O") {
+                $("#warddiv").show();
+               // $("#ward").val("");
+            }
+            else if (PlanningEntryType == "N") {
+                $("#warddiv").hide();
+               // $("#ward").val("");
+            }
+        };
+
+
+ 
+
+</script>

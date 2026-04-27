@@ -1,0 +1,55 @@
+﻿@{
+    ViewBag.Title = "योजना";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .list .yojana-item{
+        font-size:14px;
+    }
+
+    .leaflet-popup-content-wrapper {
+        padding: 0;
+        overflow: hidden;
+    }
+
+        .leaflet-popup-content-wrapper .leaflet-popup-content {
+            margin: 0;
+        }
+
+        .leaflet-popup-content-wrapper h5 {
+            padding: 10px;
+            background: #466799;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .leaflet-popup-content-wrapper p {
+            padding: 0 10px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+</style>
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">योजना</li>
+    </ul>
+</div>
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="row" style="padding:0px 5px; background-color:whitesmoke;">
+            <div class="col-md-3" id="yojanaList">
+                <h2 style="text-align:center;">योजना सुची</h2>
+                <ul class="list"></ul>
+            </div>
+            <div class="col-md-9">
+                <div id="mapOfLeaflet" style="width: 100%; height: 600px;">map</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="~/Scripts/mapOfLeaflet.js"></script>

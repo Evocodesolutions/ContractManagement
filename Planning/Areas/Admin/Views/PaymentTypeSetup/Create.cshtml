@@ -1,0 +1,61 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.PaymentTypeSetupViewModel
+
+@{
+    ViewBag.Title = "Add PaymentType";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    //Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","PaymentTypeSetup")"> Home</a></li>
+        <li class="active">भुक्तानी प्रकार राख्नुहोस्</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">भुक्तानी प्रकार राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                <fieldset>
+                                    @Html.Partial("PaymentType_Add")
+                                    <div class="clearfix"></div>
+                                    <p>&nbsp;</p>
+                                    <div class="form-group">
+                                        <label class="col-lg-3  col-md-4 control-label"></label>
+                                        <div class="col-lg-7 col-md-7">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                            @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,153 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.BudgetAllocationViewModel
+
+
+    <fieldset>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.FiscialYear)</label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+                @Html.DropDownListFor(model => model.FiscialYear, Planning.Utility.CommonUtility.GetFiscalYear(), new { @class = "form-control", @placeholder = Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle())})
+                @Html.ValidationMessageFor(model => model.FiscialYear, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+
+
+
+        <div class="form-group" id="warddiv">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.wardId)</label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+                @Html.DropDownListFor(model => model.wardId, Planning.Utility.CommonUtility.GetWardListNepali(), new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.wardId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-lg-3 col-md-4 control-label">
+                <span>
+                    <strong>
+                        @Html.LabelFor(model => model.TotalAmount)
+                    </strong>
+                </span>
+            </div>
+
+            <div class="col-lg-7 col-md-7">
+                @*<div class="form-group">*@
+                <div class="selectContainer input-group control-group">
+                    @Html.HiddenFor(model => model.TotalAmount, new { @class = "form-control" })
+                    @Html.TextBoxFor(model => model.TotalAmountString, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.TotalAmountString, "", new { @class = "text-danger" })
+
+                </div>
+                @*</div>*@
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-lg-3 col-md-4 control-label">
+                <span>
+                    <strong>
+                        @Html.LabelFor(model => model.TotalAmountChaluSting)
+                    </strong>
+                </span>
+            </div>
+
+            <div class="col-lg-7 col-md-7">
+
+                <div class="selectContainer input-group control-group">
+                    @Html.TextBoxFor(model => model.TotalAmountChaluSting, new { @class = "form-control"})
+                    @Html.HiddenFor(model => model.TotalAmountChalu, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.TotalAmountChaluSting, "", new { @class = "text-danger" })
+
+                </div>
+
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-lg-3 col-md-4 control-label">
+                <span>
+                    <strong>
+                        @Html.LabelFor(model => model.TotalAmountPungiString)
+                    </strong>
+                </span>
+            </div>
+
+            <div class="col-lg-7 col-md-7">
+
+                <div class="selectContainer input-group control-group">
+                    @Html.TextBoxFor(model => model.TotalAmountPungiString, new { @class = "form-control" })
+                    @Html.HiddenFor(model => model.TotalAmountPunji, new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.TotalAmountPungiString, "", new { @class = "text-danger" })
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="box-tools col-md-12">
+          
+            <button type="button" id="btn-AddSource" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; स्रोत थप्नुहोस्</button>
+        </div>
+        <div id="getKharchaSource">
+            @if (Model.BudgetAllocationId == 0)
+            {
+
+                @Html.Partial("WorkAreaWiseBudget", Model.objBudgetWorkAreaViewModel)
+            }
+            
+        </div>
+        @if (Model.BudgetAllocationId > 0)
+        {
+            <div class="table">
+                <table class="table table-bordered table-hover table-striped">
+                    <tr>
+                        @foreach (var item in Model.BudgetWorkAreaViewModellist)
+                        {
+
+                            @Html.Partial("WorkAreaWiseBudget", item)
+                        }
+                    </tr>
+                </table>
+            </div>
+        }
+
+
+        @*<div class="box-tools col-md-10">
+            <button type="button" id="btn-AddKharchaSource" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; स्रोत थप्नुहोस</button>
+        </div>*@
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                @*<input type="submit" value="सुरक्षित गर्नुहोस" />*@
+                <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("Index", "KharchaEntry")'">मुख्य मेनु</button>
+            </div>
+        </div>
+    </fieldset>
+
+
+
+    <script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddSource').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("add", "BudgectAllocation")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getKharchaSource').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+    </script>

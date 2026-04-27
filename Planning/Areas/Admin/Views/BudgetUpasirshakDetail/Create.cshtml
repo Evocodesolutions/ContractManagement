@@ -1,0 +1,336 @@
+﻿@model Planning.Areas.Admin.Models.NewSetupViewModel.BudgetUpasirshakDetailViewModel
+@{
+    ViewBag.Title = "PIU/PUDBC";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">PIU/PUDBC</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">बजेट उपशीर्षक  विवरण राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                        <fieldset>
+                            <div class="row">
+
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>आर्थिक वर्ष</label>
+                                        @Html.HiddenFor(x => x.Id)
+                                        @*@Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @placeholder = @Planning.Utility.CommonUtility.GetCurrentFiscalYear(), @disabled = "disabled" })*@
+
+                                        @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly", @required = "reqiured" })
+
+                                        @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+
+                                        <label>बजेट उपशीर्षक नाम</label>
+                                        @Html.DropDownListFor(model => model.BudgetUpasirsakId, Planning.Utility.CommonUtility.GetBudgetUpasirshakList(),"छान्नुहोस्", new { @class = "form-control", @required = "reqiured" })
+                                        @Html.ValidationMessageFor(model => model.BudgetUpasirsakId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+
+                                        <label>अफिस</label>
+                                        @Html.DropDownListFor(model => model.OfficeId, Planning.Utility.CommonUtility.GetOfficeList(),"छान्नुहोस्", new { @class = "form-control", @required = "reqiured" })
+                                        @Html.ValidationMessageFor(model => model.OfficeId, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>नेपाल सरकार</label>
+                                        @Html.CheckBoxFor(model => model.NepalSarkar, new { @class = "form-control", @id = "NepalSarkar" })
+                                        @Html.ValidationMessageFor(model => model.NepalSarkar, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="nepal" hidden>
+                                        <label>नेपाल सरकार चालु रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.NepalSarkar_Chalu, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="nepal1" hidden>
+                                        <label>नेपाल सरकार पुँजीगत रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.NepalSarkar_Punjigat, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                               
+                            </div>
+                            <br />
+                            <div class="clearfix"></div>
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>वैदेशिक अनुदान</label>
+                                        @Html.CheckBoxFor(model => model.BaidesikAanudan, new { @class = "form-control", @id = "BaidesikAanudan" })
+                                        @Html.ValidationMessageFor(model => model.BaidesikAanudan, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="bedeshAnudan" hidden>
+                                        <label>वैदेशिक अनुदान चालु रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.BaidesikAanudan_Chalu, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="bedeshAnudan1" hidden>
+                                        <label>वैदेशिक अनुदान पुँजीगत रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.BaidesikAanudan_Punjigat, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="clearfix"></div>
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>वैदेशिक ऋण</label>
+                                        @Html.CheckBoxFor(model => model.BaidesikRin, new { @class = "form-control", @id = "BaidesikRin" })
+                                        @Html.ValidationMessageFor(model => model.BaidesikRin, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="bedeshRin" hidden>
+                                        <label>वैदेशिक रीन चालु रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.BaidesikRin_Chalu, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group" id="bedeshRin1" hidden>
+                                        <label>वैदेशिक ऋण पुँजीगत रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.BaidesikRin_Punjigat, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="clearfix"></div>
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>चालु रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.TotalChaluAmount, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>पुँजीगत रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.TotalPunjigatAmount, new { @class = "form-control", @onchange ="TotalAmount()" })
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="form-group">
+                                        <label>जम्मा रकम(हजार मा)</label>
+                                        @Html.TextBoxFor(model => model.TotalAmount, new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.TotalAmount, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="row">
+                                <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                    <button type="submit" class="btn btn-success">Save</button>
+                                </div>
+                            </div>
+                        </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script>
+    $(document).ready(function () {
+        //  chaluOrPunjigat1();
+        TotalAmount();
+        if (document.getElementById('NepalSarkar').checked) {
+            $("#nepal").show();
+            $("#nepal1").show();
+        } else {
+            $("#nepal").hide();
+            $("#nepal1").hide();
+        }
+        if (document.getElementById('BaidesikAanudan').checked) {
+            $("#bedeshAnudan").show();
+            $("#bedeshAnudan1").show();
+        } else {
+            $("#bedeshAnudan").hide();
+            $("#bedeshAnudan1").hide();
+        }
+        if (document.getElementById('BaidesikRin').checked) {
+            $("#bedeshRin").show();
+            $("#bedeshRin1").show();
+        } else {
+            $("#bedeshRin").hide();
+            $("#bedeshRin1").hide();
+        }
+     
+        $('#ChaluAmount').change(function () {
+            debugger;
+            var ChaluAmount = $("#ChaluAmount").val();
+            var Punjigat = $("#Punjigat").val();
+            if (ChaluAmount == "") {
+                ChaluAmount = 0;
+            }
+            if (Punjigat == "") {
+                Punjigat = 0;
+            }
+            var total = parseFloat(ChaluAmount) + parseFloat(Punjigat);
+            $("#TotalAmount").val(total);
+        });
+
+        $('#Punjigat').change(function () {
+            debugger;
+            var ChaluAmount = $("#ChaluAmount").val();
+            var Punjigat = $("#Punjigat").val();
+            if (ChaluAmount == "") {
+                ChaluAmount = 0;
+            }
+            if (Punjigat == "") {
+                Punjigat = 0;
+            }
+            var total = parseFloat(ChaluAmount) + parseFloat(Punjigat);
+            $("#TotalAmount").val(total);
+        });
+
+        $('#NepalSarkar').change(function () {
+            debugger;
+            if (document.getElementById('NepalSarkar').checked) {
+                $("#nepal").show();
+                $("#nepal1").show();
+            } else {
+                $("#nepal").hide();
+                $("#nepal1").hide();
+            }
+        });
+        $('#BaidesikAanudan').change(function () {
+            debugger;
+            if (document.getElementById('BaidesikAanudan').checked) {
+                $("#bedeshAnudan").show();
+                $("#bedeshAnudan1").show();
+            } else {
+                $("#bedeshAnudan").hide();
+                $("#bedeshAnudan1").hide();
+            }
+        });
+        $('#BaidesikRin').change(function () {
+            debugger;
+            if (document.getElementById('BaidesikRin').checked) {
+                $("#bedeshRin").show();
+                $("#bedeshRin1").show();
+            } else {
+                $("#bedeshRin").hide();
+                $("#bedeshRin1").hide();
+            }
+        });
+
+        $('#nepal').change(function () {
+            TotalAmount();
+        });
+        $('#nepal1').change(function () {
+            TotalAmount();
+        });
+
+        $('#bedeshAnudan').change(function () {
+            TotalAmount();
+        });
+        $('#bedeshAnudan1').change(function () {
+            TotalAmount();
+        });
+
+        $('#bedeshRin').change(function () {
+            TotalAmount();
+        });
+        $('#bedeshRin1').change(function () {
+            TotalAmount();
+        });
+       
+    });
+    function TotalAmount() {
+        debugger;
+        var ChaluAmount = $("#TotalChaluAmount").val() ?? 0;
+        var Punjigat = $("#TotalPunjigatAmount").val() ?? 0;
+        if (ChaluAmount == "") {
+            ChaluAmount = 0;
+        }
+        if (Punjigat == "") {
+            Punjigat = 0;
+        }
+
+        var NepalSarkar_Chalu = $("#NepalSarkar_Chalu").val() ?? 0;
+        var NepalSarkar_Punjigat = $("#NepalSarkar_Punjigat").val() ?? 0;
+        if (NepalSarkar_Chalu == "") {
+            NepalSarkar_Chalu = 0;
+        }
+        if (NepalSarkar_Punjigat == "") {
+            NepalSarkar_Punjigat = 0;
+        }
+
+        var BaidesikAanudan_Chalu = $("#BaidesikAanudan_Chalu").val() ?? 0;
+        var BaidesikAanudan_Punjigat = $("#BaidesikAanudan_Punjigat").val() ?? 0;
+        if (BaidesikAanudan_Chalu == "") {
+            BaidesikAanudan_Chalu = 0;
+        }
+        if (BaidesikAanudan_Punjigat == "") {
+            BaidesikAanudan_Punjigat = 0;
+        }
+
+        var BaidesikRin_Chalu = $("#BaidesikRin_Chalu").val() ?? 0;
+        var BaidesikRin_Punjigat = $("#BaidesikRin_Punjigat").val() ?? 0;
+        if (BaidesikRin_Chalu == "") {
+            BaidesikRin_Chalu = 0;
+        }
+        if (BaidesikRin_Punjigat == "") {
+            BaidesikRin_Punjigat = 0;
+        }
+        var total = parseFloat(ChaluAmount) + parseFloat(Punjigat) +
+            parseFloat(NepalSarkar_Chalu) + parseFloat(NepalSarkar_Punjigat) +
+            parseFloat(BaidesikAanudan_Chalu) + parseFloat(BaidesikAanudan_Punjigat) +
+            parseFloat(BaidesikRin_Chalu) + parseFloat(BaidesikRin_Punjigat);
+
+        var totalChalu = parseFloat(BaidesikRin_Chalu) + parseFloat(NepalSarkar_Chalu) + parseFloat(BaidesikAanudan_Chalu);
+        var totalPunjigat = parseFloat(NepalSarkar_Punjigat) + parseFloat(BaidesikAanudan_Punjigat) + parseFloat(BaidesikRin_Punjigat);
+        $("#TotalAmount").val(total);
+        $("#TotalChaluAmount").val(totalChalu);
+        $("#TotalPunjigatAmount").val(totalPunjigat);
+    }
+
+</script>

@@ -1,0 +1,98 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.DocumentViewModel
+
+@{
+    ViewBag.Title = "PlanningDocuments";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+<div class="padding-md">
+    @Html.ActionLink("Back To List", "PlanningSamjhautaIndex", "PlanningSamjhauta")
+    <p>&nbsp;</p>
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">संलग्न कागजातहरु :<span> @ViewBag.ProjectName</span></h3>
+                            @using (Html.BeginForm("AddMoreDocument", "Document", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                            {
+                                @*@Html.HiddenFor(model => model.ProjectDetailsId)*@
+
+                                <fieldset>
+                                    <div class="row">
+                                        <div class="col-md-12"><button type="button" id="btn-Add" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp;थप्नुहोस् </button></div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label><span>कागजात प्रकार</span></label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label><span>कागजातको नाम</span></label>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    @if (Model.List.Count > 0)
+                                    {
+                                        foreach (var item in Model.List)
+                                        {
+                                            Html.RenderPartial("_AddMoreDocument", item);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Html.RenderPartial("_AddMoreDocument", new Planning.Areas.Admin.Models.ContractManagementViewModel.DocumentViewModel());
+                                    }
+
+                                    <div id="getMore">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-lg-3  col-md-4 control-label"></label>
+                                        <div class="col-lg-7 col-md-7">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                            <button type="button" class="btn btn-danger" onclick="location.href='@Url.Action("Index", "ProjectGeneralDetails")'">मुख्य मेनु</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-Add').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMoreDocument", "Document")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getMore').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('.planchange').hide();
+    })
+    function getUploadOption(a) {
+        var row = $(a).closest('.row');
+        $(row).find('.planchange').show();
+        $(row).find('.edit').hide();
+    }
+    function hideUploadOption(a) {
+        var row = $(a).closest('.row');
+        $(row).find('.planchange').hide();
+        $(row).find('.edit').show();
+    }
+</script>

@@ -1,0 +1,187 @@
+﻿@model Planning.Areas.Admin.Models.BidSecurityViewModel
+@{
+    ViewBag.Title = "Detail";
+}
+
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">BidSecurity</li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-md-10 col-10">
+
+    </div>
+    <div class="col-md-2 col-2">
+        <button class="btn btn-success" type="button" id="printBtn" onclick="javascript:Print('reportView')" formtarget="_blank">Print</button>
+    </div>
+</div>
+
+<div id="reportView">
+
+    @Html.Partial("_Header")
+    <style>
+        @@media print {
+            .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                float: left;
+            }
+
+            .col-md-12 {
+                width: 100%;
+            }
+
+            .col-md-11 {
+                width: 91.66666667%;
+            }
+
+            .col-md-10 {
+                width: 83.33333333%;
+            }
+
+            .col-md-9 {
+                width: 75%;
+            }
+
+            .col-md-8 {
+                width: 66.66666667%;
+            }
+
+            .col-md-7 {
+                width: 58.33333333%;
+            }
+
+            .col-md-6 {
+                width: 50%;
+            }
+
+            .col-md-5 {
+                width: 41.66666667%;
+            }
+
+            .col-md-4 {
+                width: 33.33333333%;
+            }
+
+            .col-md-3 {
+                width: 25%;
+            }
+
+            .col-md-2 {
+                width: 16.66666667%;
+            }
+
+            .col-md-1 {
+                width: 8.33333333%;
+            }
+        }
+
+        #arrangeDat div:nth-child(odd),
+        #arrangeDat div:nth-child(odd) {
+            text-align: right;
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        #arrangeDat div:nth-child(even),
+        #arrangeDat div:nth-child(even) {
+            text-align: left;
+            font-weight: 700;
+            font-size: 16px;
+        }
+    </style>
+    <div class="row" id="arrangeDat">
+        <div class="col-md-3 col-3"><p>आयोजनाको नाम : </p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.Name)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.Address) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.Address)</p></div>
+        <div class="col-md-3 col-3"><p>आयोजनाको रकम :</p> </div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.TotalAmt.ToString())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ConsultantIds) :</p></div>
+        <div class="col-md-3 col-3"><p>@string.Join(", ", Model.ConsultantList.Select(x => x.Name).ToList())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.PaymentType) : </p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.PaymentType)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.TotalBankId) : </p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.TotalBankName)</p></div>
+        @if (Model.PaymentType == "नगद")
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.TotalDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.TotalDate)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.TotalBankAccountNo) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.TotalBankAccountNo)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.BSAmount) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BSAmount)</p></div>
+        }
+        else
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.TotalBankGuarantyNo) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.TotalBankGuarantyNo)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.TotalBankGuarantyAmt) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.TotalBankGuarantyAmt)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.IssueDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.IssueDate)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.FromDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FromDate)</p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ToDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ToDate)</p></div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.DecisionDate))
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.DecisionDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.DecisionDate)</p></div>
+        }
+        @if (!string.IsNullOrEmpty(Model.DecisionOfficer))
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.DecisionOfficer) : </p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.DecisionOfficer)</p></div>
+        }
+        @if (!string.IsNullOrEmpty(Model.FukuwaAmt))
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.FukuwaAmt) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FukuwaAmt)</p></div>
+        }
+        @if (!string.IsNullOrEmpty(Model.FukuwaType))
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.FukuwaType) : </p></div>
+            <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.FukuwaType)</p></div>
+        }
+        @if (!string.IsNullOrEmpty(Model.FukuwaDate))
+        {
+            <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.FukuwaDate) : </p></div>
+            <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FukuwaDate)</p></div>
+        }
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.FileUpload))
+    {
+        var fileType = Model.FileUpload.Split('.');
+        <div class="row" style="padding:20px;">
+            @if (fileType[(fileType.Length - 1)] == "pdf")
+            {
+                <a href="@Model.FileUpload" class="btn btn-primary" target="_blank">Click here to full view this File</a>
+                <iframe src="@Model.FileUpload" style="width:100%; min-height:500px;"></iframe>
+            }
+            else
+            {
+                <div class="row" style="text-align:center;">
+                    <a href="@Model.FileUpload" target="_blank"><img class="col-md-10 col-md-offset-1" style="min-height:300px;min-width:300px;" src="@Model.FileUpload" alt="alt" /></a>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+
+<script type="text/javascript">
+    function Print(divele) {
+        var elementHTML = document.getElementById(divele).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML =
+            "<html><head><title></title></head><body>" +
+            elementHTML + "</body></html>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>

@@ -1,0 +1,125 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Sub_Budget_SetupViewModel
+
+<fieldset>
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.BudgetName)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Budget_Id, Planning.Utility.CommonUtility.GetBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Budget_Id, "", new { @class = "text-danger" })
+            </div>
+</div>
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Budget_Sub_Id_Name_Nepali)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Budget_Sub_Id_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Budget_Sub_Id_Name_Nepali, "", new { @class = "text-danger" })
+            </div>
+</div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Budget_Sub_Id_Name_English)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Budget_Sub_Id_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Budget_Sub_Id_Name_English, "", new { @class = "text-danger" })
+            </div>
+</div>
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Status)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.CheckBoxFor(model => model.Status, new { @class = "" })
+            @Html.ValidationMessageFor(model => model.Status)
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            @Html.ActionLink("मुख्य मेनु", "SubBudgetIndex", null, new { @class = "btn btn-info" })
+        </div>
+    </div>
+
+</fieldset>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    @*<div class="panel panel-default">
+            <div class="panel-heading"><h4>@(ViewBag.edit != null ? "  उप बजेट   सच्याउनुहोस्" : "उप बजेट राख्नुहोस")</h4></div>
+
+            <div class="panel-body">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BudgetName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+
+                        @Html.DropDownListFor(model => model.Budget_Id, Planning.Utility.CommonUtility.GetBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.Budget_Id, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Budget_Sub_Id_Name_Nepali, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Budget_Sub_Id_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Budget_Sub_Id_Name_Nepali, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Budget_Sub_Id_Name_English, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Budget_Sub_Id_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Budget_Sub_Id_Name_English, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+                <div class="form-group" style="padding-top:120px">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+
+                <br />
+                <br />
+                <br />
+                <br />
+
+                <button type="submit" class="btn btn-success btn-sm">सुरक्षित गर्नुहोस</button>&nbsp;@Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-sm btn-warning" })
+            </div>
+        </div>*@
+
+

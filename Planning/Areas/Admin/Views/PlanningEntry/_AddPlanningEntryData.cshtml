@@ -1,0 +1,97 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+
+<div class="row">
+
+
+
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Tipani_1_Date)
+            @Html.TextBoxFor(model => model.Tipani_1_Date, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.Tipani_1_Date, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.SamJhautaTipani_Date)
+            @Html.TextBoxFor(model => model.SamJhautaTipani_Date, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.SamJhautaTipani_Date, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.BhuktaniDate)
+            @Html.TextBoxFor(model => model.BhuktaniDate, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.BhuktaniDate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.MayadDate)
+            @Html.TextBoxFor(model => model.MayadDate, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.MayadDate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.FarFarkhDate)
+            @Html.TextBoxFor(model => model.FarFarkhDate, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.FarFarkhDate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.KhataSanchalan_Date)
+            @Html.TextBoxFor(model => model.KhataSanchalan_Date, new { @class = "form-control"})
+            @Html.ValidationMessageFor(model => model.KhataSanchalan_Date, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+</div>
+<script>
+
+    $('#Tipani_1_Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#BhuktaniDate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+       $('#FarFarkhDate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+       });
+       $('#SamJhautaTipani_Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+       });
+       $('#MayadDate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+       });
+      $('#KhataSanchalan_Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>

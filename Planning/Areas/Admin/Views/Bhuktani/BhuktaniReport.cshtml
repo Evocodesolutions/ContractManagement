@@ -1,0 +1,375 @@
+﻿@model Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    decimal sumAdditionalSource = 0;
+}
+
+
+<style>
+    .cotract_letter {
+        border: 1px solid #ccc;
+        margin: 30px 0px;
+        padding: 30px;
+    }
+
+        .cotract_letter header-sec img {
+            max-width: 100%;
+            max-height: 100px;
+        }
+
+    .header-section h1 {
+        font-size: 65px;
+        letter-spacing: 5px;
+    }
+
+    .header-section h2 {
+        font-size: 40px;
+    }
+
+    .header-section h3, .subject h3 {
+        font-size: 30px;
+    }
+
+    .header-section h4 {
+        font-size: 25px;
+        margin-top: 15px;
+    }
+
+    .header-section h1, .header-section h2, .header-section h3,
+    .header-section h4, .subject h3, .letter_footer h3, .letter_content h4, .aanya-raaya h3 {
+        font-weight: 600;
+    }
+
+    .subject h3 {
+        margin-top: 60px;
+    }
+
+    .letter_footer {
+        margin-top: 60px;
+    }
+
+    .approved-by {
+        margin-top: 60px;
+    }
+
+    .letter_footer, .letter_footer strong, .letter_content, .titleNumber {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+        .letter_footer ul {
+            margin-top: 15px;
+        }
+
+            .letter_footer ul li {
+                list-style-type: none;
+            }
+
+                .letter_footer ul li span {
+                    padding-left: 20px;
+                    vertical-align: middle;
+                    display: inline-block;
+                    position: relative;
+                    margin-top: -14px;
+                }
+
+        .titleNumber ul li {
+            list-style-type: none;
+        }
+
+    .personName {
+        border-style: none;
+    }
+
+        .personName:hover {
+            border-style: none;
+        }
+
+        .personName:focus {
+            border-style: none;
+        }
+
+    .btn.btn-primary.pull-right {
+        margin-top: 15px;
+        margin-right: 15px;
+    }
+</style>
+
+@foreach (var item in Model.BhuktaniViewModelList)
+{
+
+    <div class="container">
+        <input type="button" class="btn btn-primary pull-right" value="भुक्तानी प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+        <div class="cotract_letter" id="printdiv">
+            <style>
+                th {
+                    color: #000;
+                }
+
+                .table tbody > tr {
+                    border: none !important;
+                }
+
+                .table tr td {
+                    border: none !important;
+                    border-color: #f9f9f9 !important;
+                    padding: 0px !important;
+                }
+
+                .table.table-bordered th, .table.table-bordered td {
+                    padding: 8px !important;
+                }
+
+                @@media print {
+                    .table tr td {
+                        border: none !important;
+                        border: 0 !important;
+                        border-color: #fff !important;
+                        padding: 0px !important;
+                    }
+
+                    .table tbody > tr {
+                        border: none !important;
+                        border: 0 !important;
+                    }
+
+                    .table, .table tbody > tr, td {
+                        border: none !important;
+                        border: 0 !important;
+                    }
+
+                    th {
+                        color: #000;
+                    }
+
+                    .table.table-bordered {
+                        border: 1px solid #000 !important;
+                    }
+
+                        .table.table-bordered th, .table.table-bordered td {
+                            padding: 2px 8px !important;
+                            border: 1px solid #000 !important;
+                        }
+                }
+            </style>
+
+            <table class="table" border="0" style="border:0px !important;" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td width="25%" style="border:none !important; border:0px !important;">
+                            <img src="~/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                        </td>
+                        <td width="45%" style="text-align:center; border:none !important; border:0px !important;">                          
+
+                            @if (Model.OrganizationSetupList.Count > 0)
+                            {
+                                foreach (var org in Model.OrganizationSetupList)
+                                {
+                                    <h2 style="font-weight:bold; font-size:24px;">@org.Organization_Name</h2>
+                                    <h2 style="font-weight:bold; font-size:24px; margin-top:0px;">@org.Organization_Type</h2>
+                                    <h4 style="font-weight:bold; font-size:14px; margin-top:0px;">@org.District_Name</h4>
+                                    <h4 style="font-weight:bold; font-size:14px;">@org.State_Country</h4>
+                                }
+                            }
+
+                        </td>
+                        <td @*width="30%"*@ style="border:none !important; border:0px !important;">&nbsp;</td>
+                    </tr>
+                    <tr>                       
+                        <td colspan="3" style="text-align:right; font-size:24px; border:none !important;"><span style="display:block;font-size:14px;">मिति:&nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniDate)</span></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="text-align:center; font-size:24px; border:none !important;"><b style="display:block;font-size:14px;">विषय: रकम भुक्तानी सम्बन्धमा ।</b></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0px !important; margin-bottom:0px;" cellpadding="0" cellspacing="0">
+
+                <tbody>
+                    <tr>
+                        <td><h4 style="margin-bottom:0px;font-size:14px;">श्रीमान्&nbsp;&nbsp;</h4></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:14px; padding-top:5px; text-align:justify !important;">
+                                &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; चालु आ.व&nbsp; <strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(item.FiscalYearId))</strong> &nbsp;मा &nbsp; <strong>@Model.BudgetName</strong> &nbsp; वजेट अन्तर्गत &nbsp; 
+                                <strong>@Model.UpabhoktaSamitiName</strong> &nbsp; निर्माण/मर्मत
+                                उपभोक्ता समिति योजना/कार्यक्रम अन्तर्गत स्वीकृत भई सञ्चालन भएका तपसीलको आयोजनाको सम्बन्धमा अध्ययन गर्दा
+                                तपसिल बमोजिमको कागजातहरु पेश भएको देखिएकाले रकम भुक्तानी हुन मनासिब देखि निर्णयार्थ पेश गर्दछु ।
+                            </p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0px !important;font-size:14px; margin-bottom:2px !important;" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td><b>१. &nbsp; वजेट शिर्षक नं. : </b>@Model.BudgetTitleNo</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><b>२. &nbsp; योजना / कार्यक्रम :</b> @Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(item.PlanningEntry_Id)</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><b>३. &nbsp; तपसील :</b></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <table class="table table-bordered" border="1" style="font-size:14px; margin-bottom:5px;">
+                <thead>
+                    <tr>
+                        <th width="10%"> <strong> कूल ल.ई. </strong> </th>
+                        <th width="10%"> <strong> विनियोजित रकम </strong> </th>
+                        <th width="15%"> <strong>अतिरिक्त स्रोत</strong> </th>                       
+                        <th width="20%"> <strong> भुक्तानी</strong> </th>
+                        <th width="15%"> <strong> अन्तिम प्राविधिक मूल्याङ्कन </strong> </th>
+                        <th> <strong> कर कट्टी </strong> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.EstimateAmount)</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.NapaBiniyojit)</td>
+                        <td>
+                        @foreach (var i in Model.BhuktaniAdditionalSourceList)
+                        {
+                            @*<p>@Planning.Utility.CommonUtility.GetAdditionalSourceNameById(i.AdditionalSourceId) &nbsp;: &nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.SourceAmount)</p>*@
+                            <p>@i.AdditionalSourceName &nbsp;: &nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.SourceAmount)</p>
+                            sumAdditionalSource += Convert.ToDecimal(i.SourceAmount);
+                        } 
+                            @if (Model.BhuktaniAdditionalSourceList.Count() > 0)
+                            {
+                                <span>_________________________</span>
+                                <p>जम्मा रकम : @Planning.Utility.NepaliEnglishNumber.English_Nepali(sumAdditionalSource.ToString()) </p>
+                            }
+                            else
+                            {
+                                <p style="text-align:center;">-</p>
+                            }
+
+                        </td>
+                        <td><p>@Planning.Utility.CommonUtility.GetBhuktaniPrakarbyID(item.BhuktaniPrakarId)&nbsp;:&nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniAmount)</p></td>
+                        <td><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.TechnicalAssessmenet)</p></td>
+                        <td>
+                            @foreach (var i in Model.PlanningBhuktaniKattiList)
+                            {
+                                <p>@Planning.Utility.CommonUtility.GetKarkatiNameById(i.Karkatti_Id) &nbsp;: &nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.KarkattiAmount)</p>
+                            } 
+                            @if (Model.PlanningBhuktaniKattiList.Count() > 0)
+                            {
+                                <span>_________________________</span>
+                                <p>
+                                    जम्मा कर कट्टी रकम &nbsp;: &nbsp;  @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.TaxAmount)
+                                </p>
+                                <p>
+                                    भुक्तानी रकम &nbsp;: &nbsp;  @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ActualBhuktaniAmount)
+                                </p>
+                            }
+                            else
+                            {
+                                <p style="text-align:center;">-</p>
+                            }
+
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0 !important;">
+                <tbody>
+                    <tr>
+                        <td style="width:60px;">
+                            <h5 style="font-weight:bold; text-decoration:underline; margin-bottom:0px !important; margin-top:0px;">अन्य रायः</h5>
+                        </td>
+                        <td>&nbsp;@item.AnyaRaya</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0 !important; width:100%; margin-bottom:2px;">
+                <tbody>
+                    <tr>
+                        <td colspan="3">
+                            <b style="font-weight:bold; text-decoration:underline; padding-bottom:5px !important; display:block;font-size:14px;">संलग्न कागजातहरु</b>
+                        </td>
+                    </tr>
+                    <tr style="font-size:14px;">
+                        <td width="31%">१. &nbsp;वडा सिफारिस </td>
+                        <td width="31%">भएको / नभएको</td>
+                        <td width="38%">&nbsp;</td>
+                    </tr>
+                    <tr style="font-size:14px;">
+                        <td>२. &nbsp;सूचना पार्टी र आयोजनाको फोटो </td>
+                        <td>भएको / नभएको</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr style="font-size:14px;">
+                        <td>३. &nbsp;खर्च सार्वजनिकिकरण </td>
+                        <td>भएको / नभएको</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr style="font-size:14px;">
+                        <td>४. &nbsp;सार्वजनिक परीक्षण प्रतिवेदन</td>
+                        <td>भएको / नभएको</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr style="font-size:14px;">
+                        <td>५. &nbsp;अनुगमन समितिको सिफारिस/प्रतिवेदन </td>
+                        <td>भएको / नभएको</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table" border="0" style="border:0 !important; width:100%;">
+                <tbody>
+                    <tr style="font-size:14px;">
+                        <td>६. &nbsp;प्राविधिक कागजातहरु </td>
+                        <td>(क) ठेक्का विल</td>
+                        <td>(ख) नापी किताब</td>
+                        <td>(ग) कार्यसम्पन्न प्रतिवेदन्</td>
+                    </tr>
+                </tbody>
+            </table>
+            <br /><br /><br />
+            <table class="table" border="0" style="border:0 !important; width:100%; text-align:center; font-size:14px;">
+                <tbody>
+                    <tr>
+                        <td>________________</td>
+                        <td>________________</td>
+                        <td>________________</td>
+                    </tr>
+                    <tr>
+                        <td><b style="display:block; padding-top:5px;">पेश गर्ने</b></td>
+                        <td><b style="display:block; padding-top:5px;">चेक गर्ने </b> </td>
+                        <td><b style="display:block; padding-top:5px;"> स्वीकृत गर्ने </b> </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+                            }
+
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML =
+          "<html><head><title></title></head><body>" +
+          divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>

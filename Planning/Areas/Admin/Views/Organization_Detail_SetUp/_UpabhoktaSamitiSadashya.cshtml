@@ -1,0 +1,76 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@using Planning.Helpers
+
+
+
+@using (Html.BeginCollectionItem("SadashyaSamitiList"))
+{
+    @*<div id="SourceFormgroup">
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-4">पदाधिकारीका नाम @Html.EditorFor(model => model.mOrganization_Member_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } }) </div>
+                    <div class="col-md-4">लिङ्ग @Html.DropDownListFor(model => model.mGender, Planning.Utility.CommonUtility.GetGenderList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })  </div>
+                    <div class="col-md-4">पद @Html.DropDownListFor(model => model.MemberDesignition, Planning.Utility.CommonUtility.GetMemberDesignition(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" }) </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-4">वुवा वा पतिको नाम @Html.EditorFor(model => model.mFather_Husband_Name, new { htmlAttributes = new { @class = "form-control" } }) </div>
+                    <div class="col-md-4">वाजेको नाम @Html.EditorFor(model => model.mGrandFather_Name, new { htmlAttributes = new { @class = "form-control" } })</div>
+                    <div class="col-md-4">मोबाइल नं. @Html.EditorFor(model => model.Contact_Person_Phone, new { htmlAttributes = new { @class = "form-control"} }) </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="btn-delete col-lg-2">
+                <a href='javascript:;' onclick=javascript:removeSource()><span class='fa fa-minus-square fa-2x'></span></a>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>*@
+
+
+    <div id="SourceFormgroup">
+        <div class="form-group">
+            <div class="col-lg-12 col-md-12 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-3">पदाधिकारीका नाम @Html.TextBoxFor(model => model.Padadhikari_Name, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">लिङ्ग @Html.DropDownListFor(model => model.Gender, Planning.Utility.CommonUtility.GetGenderList(), "-- छान्नुहोस --", new { @class = "form-control" }) </div>
+                    <div class="col-md-3">पद @Html.DropDownListFor(model => model.Position, Planning.Utility.CommonUtility.GetMemberDesignition(), "-- छान्नुहोस --", new { @class = "form-control" }) </div>
+                    <div class="col-md-3">वुवा वा पतिको नाम @Html.TextBoxFor(model => model.Father_Husband_Name, new { @class = "form-control" }) </div>
+                    <div class="clearfix"></div>
+                    <div class="col-md-3">वाजेको नाम @Html.TextBoxFor(model => model.Grand_Father_Name, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">मोबाइल नं. @Html.TextBoxFor(model => model.Mobile_No, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">
+                        ठेगाना @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-3">नागरिकता नं. @Html.TextBoxFor(model => model.Citizenship_No, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">जारी मिती @Html.TextBoxFor(model => model.JariMiti, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">जारी जिल्ला @Html.TextBoxFor(model => model.JariJilla, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">खाता सन्चालन सदस्य @Html.CheckBoxFor(model => model.khataStatus, new { @class = "form-control" }) </div>
+                    <div class="col-md-3">कैफियत @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control" }) </div>
+                    <div class="btn-delete col-md-1">
+                        <label>&nbsp;</label>
+                        <div><a href='javascript:;' class="btn btn-danger btn-sm remove"><span class='fa fa-minus fa-1x'></span></a></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+}
+
+<script>
+    //function removeSource() {
+    //    $("#SourceFormgroup").remove();
+    //}
+
+    $(".remove").click(function () {
+        $(this).parents("#SourceFormgroup").remove();
+    });
+</script>
+
+
+

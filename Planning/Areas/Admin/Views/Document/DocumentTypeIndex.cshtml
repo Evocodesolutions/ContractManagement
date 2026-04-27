@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Planning.Areas.Admin.Models.ContractManagementViewModel.DocumentTypeViewModel>
+
+@{
+    ViewBag.Title = "DocumentType";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+
+<div class="padding-md">
+    @if (TempData["Msg"] != null)
+    {
+        <script>alert("@TempData["Msg"]");</script>
+    }
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2> कागजात प्रकार </h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink(" नयाँ राख्नुहोस्", "InsertDocumentType", null, new { @class = "btn btn-success btn_add btn-xs fa fa-plus" })
+                </div>
+
+                <table class="table">
+                    <tr>
+                        <th>क्रम संख्या</th>
+                        <th>
+                            कागजात प्रकार
+                        </th>
+                        <th>कार्य</th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString()).</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DocumentTypeName)
+                            </td>
+                            <td>
+                                @Html.ActionLink(" ", "InsertDocumentType", new { id = item.Id }, new { @class = "btn btn-success btn-sm fa fa-edit", @title = "सच्याउनुहोस्" })
+                                @Html.ActionLink(" ", "DeleteDocumentType", new { id = item.Id }, new { @class = "btn btn-danger btn-sm fa fa-trash-o", @onclick = "return confirm('हटाऊनुहोस्?')", @title = "हटाउनु" })
+                                
+                            </td>
+                        </tr>
+                        i++;
+                    }
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

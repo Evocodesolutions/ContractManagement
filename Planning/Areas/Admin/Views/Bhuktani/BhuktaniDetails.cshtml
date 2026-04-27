@@ -1,0 +1,167 @@
+﻿@model Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+@*<div id="breadcrumb">
+        <ul class="breadcrumb">
+            <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+            <li class="active">प्रविष्टि योजना</li>
+        </ul>
+    </div>*@<!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2> भुक्तानी विवरण</h2>
+                </div>
+                <hr />
+                <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                        <fieldset>
+                            <legend>आयोजनाको नाम:</legend>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <span><b>@Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(Model.PlanningEntry_Id)</b></span>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="form-group">
+                        <fieldset>
+                            <legend>उपभोक्ता समितिको नाम:</legend>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <span><b>@Model.UpabhoktaSamitiName </b></span>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="form-group">
+                        <div class="panel-heading">
+                            @Html.ActionLink("भुक्तानी गर्नुहोस्", "BhuktaniCreate", new { id = Model.PlanningEntry_Id }, new { @class = "btn btn-success btn_add btn-xs" })
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <table class="table table-bordered table-condensed table-hover table-striped">
+                            <thead>
+                                <tr class="success">
+                                    <th>क्र.स.</th>
+                                    <th>आर्थिक वर्ष</th>
+                                    <th>भुक्तानी मिति</th>
+                                    <th>भुक्तानीको प्रकार</th>
+                                    @*<th>@Html.DisplayNameFor(model => model.State_Id)</th>*@
+                                    <th>भुक्तानी रकम</th>                                
+                                    <th>करकट्टी रकम</th>
+                                    <th>करकट्टी पछीको भुक्तानी रकम</th>
+                                    <th></th>
+                                    <th></th>
+                                    @*<th><label>योजना स्वीकृति</label></th>
+                    <th>
+                        प्रक्रिया
+                    </th>*@
+                                    @*<th>
+                        विवरण
+                    </th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.BhuktaniViewModelList != null)
+                                {
+                                    foreach (var item in Model.BhuktaniViewModelList)
+                                    {
+                                        // if (item.Status == true)
+                                        // {
+                                        <tr>
+                                            <td>@i</td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@Planning.Utility.CommonUtility.GetFiscalYearById(item.FiscalYearId)) </td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniDate)</td>
+                                            <td>@Planning.Utility.CommonUtility.GetBhuktaniPrakarbyID(item.BhuktaniPrakarId)</td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.BhuktaniAmount) </td>                                            
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.TaxAmount)</td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.ActualBhuktaniAmount)</td>
+                                            <td width="20%;">
+                                                @if (item.Status == false)
+                                                {
+                                                    <a href="@Url.Action("BhuktaniEdit","Bhuktani",new { BhuktaniId=item.Bhuktani_Id})" class="btn btn-info btn-lg">
+                                                        <span class="glyphicon glyphicon-edit"></span> सम्पादन गर्नुहोस्
+                                                    </a>
+                                                    <a href="@Url.Action("BhuktaniDelete","Bhuktani",new { BhuktaniId=item.Bhuktani_Id})" class="btn btn-info btn-lg" onclick="return confirm('Are you sure?')">
+                                                        <span class="glyphicon glyphicon-edit"></span> हटाउनुहोस्
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    @*<a href="@Url.Action("BhuktaniReport","Bhuktani",new { id=item.Bhuktani_Id})" class="btn btn-info btn-lg" target="_blank">
+                <span class="glyphicon glyphicon-send"></span> भुक्तानी रिपोर्ट
+            </a>*@
+                                                    <a href="@Url.Action("SisneaBhuktaniReport","Bhuktani",new { id=item.Bhuktani_Id})" class="btn btn-info btn-lg" target="_blank">
+                                                        <span class="glyphicon glyphicon-send"></span> भुक्तानी रिपोर्ट
+                                                    </a>
+
+                                                    @*<a href="@Url.Action("MahakaliBhuktaniReport","Bhuktani",new { id=item.Bhuktani_Id})" class="btn btn-info btn-lg" target="_blank">
+                                                        <span class="glyphicon glyphicon-send"></span> भुक्तानी रिपोर्ट
+                                                    </a>*@
+                                                }
+
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("Tipani4","PlanningEntry",new { id=item.PlanningEntry_Id ,bhuktaniId=item.Bhuktani_Id ,bhuktaniIdType=item.BhuktaniPrakarId})" class="btn btn-info btn-lg" target="_blank">
+                                                    <span class="glyphicon glyphicon-send"></span> टिप्पणी
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        i++;
+                                        //}
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+             
+            </div>
+                </div>
+            </div>
+</div>
+<script>
+    $(".PlanningDetail").click(function (e) {
+        e.preventDefault();
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("PlaningEntryDetail", "PlanningEntry")',
+            data: {
+                id: id[1] , // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+
+
+

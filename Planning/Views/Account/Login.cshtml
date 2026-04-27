@@ -1,0 +1,120 @@
+﻿@using Planning.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "प्रयोगकर्ता लगइन";
+}
+<style>
+    html, body {
+        height: 100%;
+        width: 100%;
+        position: relative;
+    }
+
+    #background-carousel {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+
+    .carousel,
+    .carousel-inner {
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .item {
+        width: 100%;
+        height: 100%;
+        background-position: center center;
+        background-size: cover;
+        z-index: 0;
+    }
+
+    #content-wrapper {
+        position: absolute;
+        z-index: 1 !important;
+        min-width: 100%;
+        min-height: 100%;
+    }
+
+    .well {
+        opacity: 0.85
+    }
+</style>
+<div id="background-carousel">
+    <div id="myCarousel" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+            <div class="item active" style="background-image: url(../../img/carousal1.jpeg) "></div>
+            <div class="item" style="background-image: url(../../img/carousal8.jpeg) "></div>
+            <div class="item" style="background-image: url(../../img/carousal3.jpeg)"></div>
+            <div class="item" style="background-image: url(../../img/carousal7.jpeg)"></div>
+            <div class="item" style="background-image: url(../../img/carousal4.jpeg)"></div>
+            <div class="item" style="background-image: url(../../img/carousal6.jpeg)"></div>
+            <div class="item" style="background-image: url(../../img/carousal2.jpeg)"></div>
+            <div class="item" style="background-image: url(../../img/carousal5.jpeg)"></div>
+        </div>
+    </div>
+</div>
+
+
+<div id="content-wrapper">
+    <!-- PAGE CONTENT -->
+    <div class="page login-page">
+        <div class="form-outer text-center d-flex align-items-center login_box">
+            <div class="form-inner">
+                <div class="logo text-uppercase row">
+                    <div class="col-lg-2 col-md-3 col-sm-4">
+                        <figure> <img src="~/img/nepal.gif" /> </figure>
+                    </div>
+                    <div class="col-lg-10 col-md-9 col-sm-8">
+                        <span> टेन्डर व्यवस्थापन प्रणाली </span>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "text-left form-validate" }))
+                {
+                    @Html.AntiForgeryToken()
+
+
+                    <h4><strong>@ViewBag.Title</strong></h4>
+                    <div class="form-group">
+                        <label for="login-username">ई-मेल</label>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "प्रयोगकर्ताको इमेल " })
+                        @Html.ValidationMessageFor(m => m.Email)
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">पासवर्ड</label>
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "प्रयोगकर्ताको पासवर्ड" })
+                        @Html.ValidationMessageFor(m => m.Password)
+                    </div>
+                    @Html.ValidationSummary(true)
+                    <div class="form-group text-center">
+                        <input type="submit" value="लगइन गर्नुहोस्" class="btn btn-primary" />
+                    </div>
+
+                }
+                <a href="javascript:void(0)" class="forgot-pass">Forgot Password?</a>@*<small>Do not have an account? </small><a href="register.html" class="signup">Signup</a>*@
+            </div>
+            @*<div class="copyrights text-center">
+                <p>
+                    Developed by <a href="@Url.Action("Index", "Copyright" , new { Area = "admin" })" class="external">
+                        @Planning.Utility.CommonUtility.GetCompanyName()
+                    </a>
+                </p>
+            </div>*@
+        </div>
+    </div>>
+    <!-- PAGE CONTENT -->
+</div>
+@*<script>
+    $('#myCarousel').carousel({
+        pause: 'none'
+    })
+</script>*@
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

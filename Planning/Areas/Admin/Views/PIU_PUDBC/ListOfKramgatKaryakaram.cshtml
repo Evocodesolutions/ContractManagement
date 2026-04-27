@@ -1,0 +1,128 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCViewModel
+@using System.Globalization;
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 0;
+    decimal totalApprovedBudget = 0;
+    var value = "";
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<link href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/buttons/2.0.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+
+<style>
+    .dt-button-collection .dt-button {
+        background-color: #999999 !important;
+    }
+
+        .dt-button-collection .dt-button:hover {
+            background-color: #898282 !important;
+        }
+</style>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">कार्यक्रम तर्जुमा</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>कार्यक्रम तर्जुमा</h2>
+                </div>
+                <hr />
+                @if (Model.karmgatlist.Count > 0)
+                {
+                    i = 1;
+                    <fieldset>
+                        <table id="table_id" class="table table-bordered display">
+                            <thead>
+                                <tr>
+                                    <th>S.N. </th>
+                                    <th>LMBIS</th>
+                                    <th>कार्यक्रम </th>
+                                    <th>खर्च शीर्षक </th>
+                                    <th>लागत अनुमान </th>
+                                    <th>सम्झौता मिति </th>
+                                    <th>कार्य सम्पन्न हुने मिति</th>
+                                    <th>हाल सम्मको खर्च </th>
+                                    <th>अनुमानित खर्च</th>
+                                    <th>सिर्जित दायित्व</th>
+                                    <th>बहुवर्षिय/श्रोत सुनिश्चितता/क्रमागत</th>
+                                    <th>प्रस्तावित बजेट</th>
+                                    <th>स्वकृत</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.karmgatlist)
+                                {
+                                    <tr>
+
+                                        <td>@i</td>
+                                        <td>@item.LMBISCode</td>
+                                        <td>@item.KaryaKaram</td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaSirshark)</td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaAmount)</td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.SamjhautaMiti) </td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.SampannaMiti) </td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.RunningFYEstKharcha) </td>
+                                        @*<td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget) </td>*@
+                                        <td>@Convert.ToString((item.Budget), new CultureInfo("hi-IN")) </td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.SirgitDayityo) </td>
+                                        <td>@item.BhaubarsiyaShrotSunischitKramgat </td>
+                                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.NextFYEstBudget)</td>
+                                        <td>
+                                            @if (item.IsApprove == true)
+                                            {totalApprovedBudget = totalApprovedBudget + Convert.ToDecimal(item.Budget ?? "0");
+                                                <span>स्वकृत भएको</span>}
+                                            else
+                                            {<span>स्वकृत नभएको</span>}
+                                        </td>
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+
+                        </table>
+                    </fieldset>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/buttons.colVis.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.27/build/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.27/build/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/plug-ins/1.10.15/filtering/row-based/range_dates.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#table_id').DataTable({
+            dom: 'Blfrtip',
+            buttons: [
+                'excel', { extend: 'colvis', text: 'Show/Hide columns' }
+            ]
+        });
+    });
+</script>

@@ -1,0 +1,58 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.PlanningSetupViewModel
+
+<div class="row">
+
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Work_Area_ID)
+            @Html.DropDownListFor(model => model.Work_Area_ID, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Work_Area_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Project_ID)
+           @Html.DropDownListFor(model => model.Project_ID, Planning.Utility.CommonUtility.GetProjectListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Project_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Name_Nepali)
+            @Html.EditorFor(model => model.Planning_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Planning_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Name_Englsih)
+            @Html.EditorFor(model => model.Planning_Name_Englsih, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Planning_Name_Englsih, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Code)
+            @Html.EditorFor(model => model.Planning_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Planning_Code, "", new { @class = "text-danger" })
+        </div>
+    </div> 
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.A)
+            @Html.EditorFor(model => model.Planning_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Planning_Code, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status)
+                @Html.CheckBox("Status", new { @class = "" })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+        </div>*@
+    
+    <div class="clearfix"></div>
+    
+</div>

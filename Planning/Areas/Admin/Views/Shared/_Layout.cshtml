@@ -1,0 +1,327 @@
+﻿
+@using Microsoft.AspNet.Identity
+
+@{
+    List<Planning.Planning.Entities.Organization_Header_Setup> OrganiationName = new List<Planning.Planning.Entities.Organization_Header_Setup>();
+    using (Planning.Planning.Entities.PLANNINGEntities db = new Planning.Planning.Entities.PLANNINGEntities())
+    {
+        OrganiationName = (from i in db.Organization_Header_Setup select i).ToList();
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>ठेक्का अभिलेख व्यवस्थापन सुचना प्रणाली - @ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Bootstrap core CSS -->
+    <!-- Bootstrap core CSS -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <!-- Pace -->
+    <link href="~/Content/pace.css" rel="stylesheet" />
+    <!-- Endless -->
+    <link href="~/Content/endless.min.css" rel="stylesheet" />
+    <link href="~/Content/endless-skin.css" rel="stylesheet" />
+
+    <link href="~/css/customForm.css" rel="stylesheet" />
+
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+</head>
+<body class="">
+    <div id="wrapper" class="preload">
+        <div id="top-nav" class="skin-1 fixed">
+            <div class="brand">
+                <a href="@Url.Action("Index","Home")"><span style="color:white"> <img src="~/img/gov.png" style="width:42px;height:34px;" /> </span> </a>
+                <span class="text-toggle"></span>
+            </div><!-- /brand -->
+            <button type="button" class="navbar-toggle pull-left" id="sidebarToggle">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <button type="button" class="navbar-toggle pull-left hide-menu" id="menuToggle">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+
+            <style>
+                #top-nav.skin-1 .brand {
+                    background: #0073aa;
+                }
+
+                .logo_sec {
+                    margin-left: 5px;
+                    padding-right: 10px;
+                    background: none;
+                }
+
+                    .logo_sec, .logo_sec a, .logo_sec figure, .logo_sec b {
+                        display: inline-block;
+                        position: relative;
+                        color: #fff;
+                        vertical-align: middle;
+                    }
+
+                        .logo_sec figure {
+                            padding: 2px 2px 1px 2px;
+                            background: #0073aa;
+                            border-style: solid;
+                            border-width: 0px 1px 2px 1px;
+                            border-color: #006696;
+                        }
+
+                            .logo_sec figure img {
+                                max-height: 40px;
+                                max-width: 100%;
+                            }
+
+                        .logo_sec b {
+                            font-size: 18px;
+                            padding-left: 5px;
+                        }
+
+                        .logo_sec span {
+                            padding-left: 15px;
+                        }
+
+
+                .logo_sec_1 {
+                    margin-left: 5px;
+                    padding-right: 10px;
+                    background: #3c8dbc;
+                }
+
+                    .logo_sec_1, .logo_sec_1 a, .logo_sec_1 figure, .logo_sec_1 b {
+                        display: inline-block;
+                        position: relative;
+                        color: #fff;
+                        vertical-align: middle;
+                    }
+
+                        .logo_sec_1 figure {
+                            padding: 2px 2px 1px 2px;
+                            background: #3c8dbc;
+                            border-style: solid;
+                            border-width: 0px 1px 2px 1px;
+                            border-color: #006696;
+                        }
+
+                            .logo_sec_1 figure img {
+                                max-height: 40px;
+                                max-width: 100%;
+                            }
+
+                        .logo_sec_1 b {
+                            font-size: 18px;
+                            padding-left: 5px;
+                        }
+            </style>
+
+            <div class="logo_sec">
+                <a href="#" title="Planning">
+                    @*<figure> <img src="~/img/gov-logo.png" alt="Nepal Gov Logo" /> </figure>*@
+                    @if (!User.IsInRole("User"))
+                    {
+                        if (OrganiationName.Count > 0)
+                        {
+                            using (Planning.Planning.Entities.PLANNINGEntities db = new Planning.Planning.Entities.PLANNINGEntities())
+                            {
+                                foreach (Planning.Planning.Entities.Organization_Header_Setup i in OrganiationName)
+                                {
+                                    @*<b>@i.Organization_Name</b>
+                                        <span>@i.District_Name &nbsp; @i.State_Country</span>*@
+                                    <b style="margin-top: 8px;">
+                                        @i.Organization_Name
+                                        <span>  ठेक्का अभिलेख व्यवस्थापन सुचना प्रणाली </span>
+                                    </b>
+                                    @*<span>@i.District_Name &nbsp; @i.State_Country</span>*@
+                                }
+                            }
+                        }
+                    }
+                    @if (User.IsInRole("User"))
+                    {
+                        <b>@Planning.Utility.CommonUtility.GetCurrentUserOfficeName()</b>
+                    }
+
+
+                </a>
+
+
+            </div>
+
+            @*<div class="logo_sec_1">
+                    @if (!User.IsInRole("User"))
+                    {
+                        <div class="dropdown">
+                            <button id="dLabel" type="button" style="background: transparent; border: none;" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i style="font-size: large; margin-left: 5px;" class="fa fa-bell-o" aria-hidden="true">
+                                    <span style="color:black;">@Planning.Utility.CommonUtility.GetNotification()</span>
+                                </i>
+
+                            </button>
+                            @if (Planning.Utility.CommonUtility.GetNotification() > 0)
+                            {
+                                <ul class="dropdown-menu" id="noti" aria-labelledby="dLabel" style="background: #3c8dbc; max-height: 280px; overflow-y: auto;">
+                                    @foreach (var item in Planning.Utility.CommonUtility.GetListOfPiu_Pudbc().list)
+                                    {
+                                        <li style="padding-left: 8px; padding-right: 8px; font-size: 14px; color: #fff; border-bottom: 1px solid white; background: #3c8dbc; "><a href="@Url.Action("GetDetailOfPIU_PUDBCFromNotification", "PIU_PUDBC", new {id=item.Id})" target="_blank">@item.OfficeName<span style="color:red"></span></a> </li>
+                                    }
+
+                                </ul>
+                            }
+
+                        </div>
+
+                    }
+                </div>*@
+
+            <ul class="nav-notification clearfix">
+
+                <li class="profile dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                        @*<strong>@User.Identity.Name</strong>*@
+                        @User.Identity.GetUserName()
+                        <span><i class="fa fa-chevron-down"></i></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="clearfix" href="#">
+                                <div class="detail">
+                                    @*<strong>@User.Identity.Name</strong>*@
+                                    <strong>@User.Identity.GetUserName()</strong>
+                                </div>
+                            </a>
+                        </li>
+                        <li><a tabindex="-1" href="@Url.Action("ResetUserPassword", "Home")" class="main-link"><i class="fa fa-user fa-key"></i> <strong>पासवर्ड परिवर्तन </strong></a></li>
+                        <li class="divider"></li>
+                        <li><a tabindex="-1" href="@Url.Action("Users", "Home")" class="main-link"><i class="fa fa-user fa-male"></i><strong>&nbsp;&nbsp;नयाँ प्रयोगकर्ता बनाउनुहोस </strong> </a></li>
+                        <li class="divider"></li>
+                        @*<li><a tabindex="-1" class="main-link logoutConfirm_open" href="#logoutConfirm"><i class="fa fa-lock fa-lg"></i> लगआउट</a></li>*@
+                        <li><a href="#" data-toggle="modal" data-target="#logoutModal"><i class="fa fa-lock fa-lg"></i>&nbsp; <strong>लगआउट</strong></a></li>
+
+                    </ul>
+                </li>
+            </ul>
+        </div><!-- /top-nav-->
+        <div>
+
+            @*@Html.Partial("_layoutForUser")*@
+            @Html.Partial("_leftMenu") this was old
+            @*@Html.Partial("~/Areas/Admin/Views/Shared/_leftMenu.cshtml")*@
+            @*@Html.Partial("~/Areas/Admin/Views/Shared/_leftMenu.cshtml")*@
+        </div>
+
+        <div id="main-container">
+            @RenderBody()
+        </div><!-- /main-container -->
+    </div><!-- /wrapper -->
+    <a href="" id="scroll-to-top" class="hidden-print"><i class="fa fa-chevron-up"></i></a>
+
+    <!-- Logout confirmation -->
+    @*<div class="custom-popup width-100 hidden" id="logoutConfirm">
+            <div class="padding-md">
+                <h4 class="m-top-none">के तपाइँ लगआउट गर्न चाहानुहुन्छ?</h4>
+            </div>
+            <div class="text-center">
+                @using (Html.BeginForm("LogOff", "Account", new { @area = "" }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="submit" value="LogOut" class="btn btn-success m-right-sm" />
+                    <a class="btn btn-info logoutConfirm_close">Cancel</a>
+                }
+            </div>
+        </div>*@
+
+    @* logout start *@
+    <div class="modal fade" id="logoutModal" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title text-center" style="color:dodgerblue">ठेक्का अभिलेख ब्यबस्थापन सुचना प्रणाली</h3>
+                </div>
+                <div class="modal-body">
+                    <p><h4 class="text-center" style="color:red">के तपाइँ लगआउट गर्न चाहानुहुन्छ ?</h4></p>
+                </div>
+                <div class="modal-footer text-center" style="text-align:center !important">
+                    @using (Html.BeginForm("LogOff", "Account", new { @area = "" }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="submit" value="चाँहान्छु" class="btn btn-success m-right-sm" />
+                        <button type="button" class="btn btn-info" data-dismiss="modal">चाँहादिन</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    @* end *@
+
+
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <!-- Modernizr -->
+    <script src="~/Scripts/modernizr.min.js"></script>
+    <!-- Pace -->
+    <script src="~/Scripts/pace.min.js"></script>
+    <!-- Popup Overlay -->
+    <script src="~/Scripts/jquery.popupoverlay.min.js"></script>
+    <!-- Slimscroll -->
+    <script src="~/Scripts/jquery.slimscroll.min.js"></script>
+    <!-- Cookie -->
+    <script src="~/Scripts/jquery.cookie.min.js"></script>
+    <!-- Endless -->
+    <script src="~/Scripts/endless.js"></script>
+
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+
+    @*<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+        <link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />*@
+    <script>
+        //#region For Active Nav Bar
+        var aTags = document.querySelectorAll('.vertical-nav-menu li');
+        for (var i = 0; i < aTags.length; i++) {
+            var currentPath = window.location.pathname;
+            var path = aTags[i].getAttribute("href");
+            var className = aTags[i].getAttribute("class");
+
+            if (className === 'active') {
+                aTags[i].classList.remove('active');
+            }
+            if (currentPath === path) {
+                aTags[i].classList.add('active');
+                var aa = aTags[i].closest('li').parentNode;
+                var dd = aa.innerHTML;
+                aa.className = 'active';
+                aa.addEventListener('click', function (a) {
+                    a.click();
+                });
+            }
+        }
+        //#endregion
+        function getCss(e) {
+            $(e).li.classList.remove('active');
+        }
+
+         $(document).ready(function ($) {
+            $.ajax({
+                url: '@Url.Action("Sms", "SmsEmail", new {area ="Admin"})',
+                type: 'GET',
+                success: function (data) {},
+                error: function () {
+                    alert('error in calling ajax !!');
+                }
+            });
+        });
+    </script>
+
+    @*<script src="~/Scripts/jeditable.js"></script>*@
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+

@@ -1,0 +1,45 @@
+﻿@model Planning.Areas.Admin.Models.DPRFileViewModel
+
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("DPRFileList"))
+{
+    <div class="form-group DPR1">
+        @Html.HiddenFor(x => x.DPRFileId)
+        @Html.HiddenFor(x => x.PIU_PUDBC_KramgatId)
+        @Html.HiddenFor(x => x.PIU_PUDBC_NayaKaryakarmId)
+        @Html.TextBoxFor(m => m.file, new { type = "file", @class = "form-control" })
+        @if (Model.DPRFilePath != null)
+        {
+
+            <div class="col-md-3">
+                @Html.HiddenFor(m => m.DPRFilePath)
+                <img src="@Model.DPRFilePath" style="height:30px;width:30px;" />
+            </div>
+        }
+        @*@if (Model.DPRFileList.Count > 0)
+        {
+            <input type="file" name="DprFile" id="DprFile" class="form-control" placeholder="Choose File" />
+
+        }
+        else
+        {
+            foreach (var item in Model.DPRFileList)
+            {
+                var fileName = Path.GetFileName(item.DPRFilePath);
+                <input type="file" name="DPRFilePath" id="DprFile" class="form-control" placeholder="Choose File" value="@fileName" />
+            }
+
+        }*@
+        <div class="btn-delete col-md-3">
+            <a href='javascript:;' class="btn btn-danger btn-sm removesamitimember1">
+                <span class='fa fa-minus fa-1x'></span>
+            </a>
+        </div>
+    </div>
+}
+<script>
+    $(".removesamitimember1").click(function () {
+        $(this).parents(".DPR1").remove();
+    });
+</script>

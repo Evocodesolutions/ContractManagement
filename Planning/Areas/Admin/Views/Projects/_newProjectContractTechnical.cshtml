@@ -1,0 +1,67 @@
+﻿
+
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("NewProjectTechnicalKaryakramList"))
+{
+    @Html.HiddenFor(model => model.Project_Technical_ID, new { @class = "form-control", @Value = "अन्तिम" })
+    @Html.HiddenFor(model => model.Type, new { @class = "form-control", @id = "Type" })
+    @*<div class="col-md-4">दोश्रो किस्ता</div>*@
+    <div class="col-md-2 form-group">
+        @if (Model.Type == 1)
+        {
+            <span style="margin-left:10px">
+                पहिलो किस्ता
+            </span>
+
+        }
+        @if (Model.Type == 2)
+        {
+            <span style="margin-left:10px">
+                दोश्रो किस्ता
+            </span>
+        }
+        @if (Model.Type == 3)
+        {
+            <span style="margin-left:10px">
+                तेश्रो किस्ता
+            </span>
+        }
+       
+    </div>
+    @*<div class="col-md-1">अन्तिम</div>*@
+    @*<div class="col-md-2">@Html.TextBoxFor(model => model.KaryakramName, new { @class = "form-control", @id = "KaryakramName" })</div>*@
+    <div class="col-md-3">@Html.TextBoxFor(model => model.Weightage, new { @class = "form-control", @id = "Weightage" })</div>
+    <div class="col-md-3">@Html.TextBoxFor(model => model.Quantity, new { @class = "form-control", @id = "Quantity" })</div>
+    <div class="col-md-3">@Html.TextBoxFor(model => model.EndDate, new { @class = "form-control date", @id = string.Format("EndDate_{0}", Model.Type) })</div>
+   
+    <div class="clearfix"></div>
+}
+<script>
+
+  
+ 
+       
+    $("#EndDate_1").nepaliDatePicker({
+
+            npdMonth: true,
+            npdYear: true,
+            npdYearCount: 10
+        });
+    $("#EndDate_2").nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    }); $("#EndDate_3").nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+

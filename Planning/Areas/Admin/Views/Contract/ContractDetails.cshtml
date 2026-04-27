@@ -1,0 +1,321 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Detail";
+double EstimatedAmount = @Math.Round(Convert.ToDouble(Model.EstimatedAmount), 2); 
+double ContractAmt = @Math.Round(Convert.ToDouble(Model.ContractAmt), 2); 
+double PsAmount = @Math.Round(Convert.ToDouble(Model.PsAmount), 2); 
+double VAT = @Math.Round(Convert.ToDouble(Model.VAT), 2); 
+
+
+
+
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">सम्झौता</li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-md-10 col-10">
+
+    </div>
+    <div class="col-md-2 col-2">
+        <button class="btn btn-success" type="button" id="printBtn" onclick="javascript:Print('reportView')" formtarget="_blank">Print</button>
+    </div>
+</div>
+
+<div id="reportView">
+
+    @Html.Partial("_Header")
+    <style>
+        @@media print {
+            .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                float: left;
+            }
+
+            .col-md-12 {
+                width: 100%;
+            }
+
+            .col-md-11 {
+                width: 91.66666667%;
+            }
+
+            .col-md-10 {
+                width: 83.33333333%;
+            }
+
+            .col-md-9 {
+                width: 75%;
+            }
+
+            .col-md-8 {
+                width: 66.66666667%;
+            }
+
+            .col-md-7 {
+                width: 58.33333333%;
+            }
+
+            .col-md-6 {
+                width: 50%;
+            }
+
+            .col-md-5 {
+                width: 41.66666667%;
+            }
+
+            .col-md-4 {
+                width: 33.33333333%;
+            }
+
+            .col-md-3 {
+                width: 25%;
+            }
+
+            .col-md-2 {
+                width: 16.66666667%;
+            }
+
+            .col-md-1 {
+                width: 8.33333333%;
+            }
+        }
+
+        #arrangeDat div:nth-child(odd),
+        #arrangeDat div:nth-child(odd) {
+            text-align: right;
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        #arrangeDat div:nth-child(even),
+        #arrangeDat div:nth-child(even) {
+            text-align: left;
+            font-weight: 700;
+            font-size: 16px;
+        }
+    </style>
+    <div class="row m-0" id="arrangeDat">
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.FiscalYearId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.FiscalYearName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ThekkaTypeId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.ThekkaTypeName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ProjectId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.ProjectName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.Employeer) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.Employeer)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.StateId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.StateName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.DistrictId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.DistrictName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.PalikaId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.PalikaName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.WardId) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.WardName)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ProjectAddress) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.ProjectAddress)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.EstimatedAmount) :</p></div>
+
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(EstimatedAmount.ToString())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ThekkaNumber) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.ThekkaNumber)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.BolpatraDate) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BolpatraDate)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ContractDate) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ContractAmt) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(ContractAmt.ToString())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.PsAmount) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(ContractAmt.ToString())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.VAT) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(VAT.ToString())</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ProjectStartDate) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectStartDate)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ProjectEndDate) :</p></div>
+        <div class="col-md-3 col-3"><p>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.Rahobar) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.Rahobar)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ConsultantId) :</p></div>
+        <div class="col-md-3 col-3"><p>@string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()))</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.Contractor) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.Contractor)</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => m.ContractPerson) :</p></div>
+        <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => m.ContractPerson)</p></div>
+
+        <div class="row m-0 col-md-12" >
+            <div class="col-md-12 col-12" style="float:left;">
+                <h2 style="float:left; padding-left : 10%;"> भुक्तानि : </h2>
+            </div>
+            @foreach (var item in Model.ContractBhuktaniList)
+            {
+                double  bcontractamt =  @Math.Round(Convert.ToDouble(item.ContractAmt), 2); 
+                <div class="col-md-12 col-12" style="float:left;">
+                    <h5 style="float:left; padding-left : 15%;"> @((Model.ContractBhuktaniList.ToList().IndexOf(item) + 1)) </h5>
+                </div>
+                
+                double karyadeshamt = @Math.Round(Convert.ToDouble(item.KaryDiyekoAmount), 2);
+                double RunningBill = @Math.Round(Convert.ToDouble(item.RunningBill), 2);
+                double RunningBillPs = @Math.Round(Convert.ToDouble(item.RunningBillPs), 2);
+                double bhuktaniPsAmount = @Math.Round(Convert.ToDouble(item.PsAmount), 2);
+                double PrabidhikDetailsAmount = @Math.Round(Convert.ToDouble(item.PrabidhikDetailsAmount), 2);
+                double VATamt = @Math.Round(Convert.ToDouble(item.VAT), 2);
+                double PaskiAmount = @Math.Round(Convert.ToDouble(item.PaskiAmount), 2);
+                double DharutiAmount = @Math.Round(Convert.ToDouble(item.DharutiAmount), 2);
+                double BhuktaniAmount = @Math.Round(Convert.ToDouble(item.BhuktaniAmount), 2);
+
+                <div class="row col-md-12" style="margin:0px !important;">
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.FiscalYearId) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.FiscalYearName)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PaymentTypeId) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.PaymentTypeName)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.GoshwaraVoucherNo) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.GoshwaraVoucherNo)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.BillNo) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.BillNo)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ContractAmt) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m=>item.ContractAmt)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.KaryDiyekoAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@karyadeshamt</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.RunningBill) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => RunningBill)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.RunningBillPs) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => RunningBillPs)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PsAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => PsAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.VAT) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => VAT)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PrabidhikDetailsAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => PrabidhikDetailsAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PaskiAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => PaskiAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PrabidhikDetailsMiti) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.PrabidhikDetailsMiti)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.YojanaMulykanDate) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.YojanaMulykanDate)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.DharutiAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => DharutiAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.BhuktaniAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => BhuktaniAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.BhuktaniDate) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.BhuktaniDate)</p></div>
+                    <div class="col-md-3 col-3"><p>करकट्टी रकम  :</p></div>
+                    <div class="col-md-3 col-3"><p>@item.BhuktaniTaxList.Sum(x => x.Amount)</p></div>
+                </div>
+            }
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 col-12" style="float:left;">
+                <h2 style="float:left; padding-left : 10%;"> बिमा : </h2>
+            </div>
+            @foreach (var item in Model.insuranceList)
+            {
+                <div class="col-md-12 col-12" style="float:left;">
+                    <h5 style="float:left; padding-left : 15%;"> @((Model.insuranceList.ToList().IndexOf(item) + 1)) </h5>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.InsuranceName) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.InsuranceName)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.InsuranceType) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.InsuranceType)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.InsuranceAmount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.InsuranceAmount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.PolicyNo) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.PolicyNo)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.CompanyName) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.CompanyName)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.IssueDate) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.IssueDate)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.IssueDateEng) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.IssueDateEng)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.Remarks) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.Remarks)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ValidFrom) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.ValidFrom)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ValidFromEng) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.ValidFromEng)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ValidTo) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.ValidTo)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ValidToEng) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.ValidToEng)</p></div>
+                </div>
+            }
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 col-12" style="float:left;">
+                <h2 style="float:left; padding-left : 10%;"> Variation : </h2>
+            </div>
+            @foreach (var item in Model.VariationList)
+            {
+                <div class="col-md-12 col-12" style="float:left;">
+                    <h5 style="float:left; padding-left : 15%;"> @((Model.VariationList.ToList().IndexOf(item) + 1)) </h5>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.VoDate) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.VoDate)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.Amount) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.Amount)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.ContractAmt) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.ContractAmt)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.SamjhautaEndDate) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.SamjhautaEndDate)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.VariationNumber) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.VariationNumber)</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayNameFor(m => item.Remarks) :</p></div>
+                    <div class="col-md-3 col-3"><p>@Html.DisplayFor(m => item.Remarks)</p></div>
+                </div>
+            }
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 col-12" style="float:left;">
+                <h2 style="float:left; padding-left : 10%;"> कागजात : </h2>
+            </div>
+            @foreach (var item in Model.ContractDocList)
+            {
+                <div class="col-md-12 col-12" style="float:left;">
+                    <h5 style="float:left; padding-left : 15%;"> @((Model.ContractDocList.ToList().IndexOf(item) + 1)) </h5>
+                </div>
+                if (!string.IsNullOrWhiteSpace(item.Docs))
+                {
+                    var fileType = item.Docs.Split('.');
+                    <div class="row" style="padding:20px;">
+                        @if (fileType[(fileType.Length - 1)] == "pdf")
+                        {
+                            <a href="@item.Docs" class="btn btn-primary" target="_blank">Click here to full view this File</a>
+                            <iframe src="@item.Docs" style="width:100%; min-height:500px;"></iframe>
+                        }
+                        else
+                        {
+                            <div class="row" style="text-align:center;">
+                                <a href="@item.Docs" target="_blank"><img class="col-md-10 col-md-offset-1" style="min-height:300px;min-width:300px;" src="@item.Docs" alt="alt" /></a>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+    function Print(divele) {
+        var elementHTML = document.getElementById(divele).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML =
+            "<html><head><title></title></head><body>" +
+            elementHTML + "</body></html>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>

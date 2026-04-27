@@ -1,0 +1,40 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.PaymentTypeSetupViewModel
+
+<div class="row">
+
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Payment_Type_Name_Nepali)
+            @Html.EditorFor(model => model.Payment_Type_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Payment_Type_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Payment_Type_Name_English)
+                @Html.EditorFor(model => model.Payment_Type_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Payment_Type_Name_English, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Payment_Type_Code)
+            @Html.EditorFor(model => model.Payment_Type_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Payment_Type_Code, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status)
+                @Html.CheckBox("Status", new { htmlAttributes = new { @class = "" } })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+        </div>*@
+
+    <div class="clearfix"></div>
+
+</div>
+
+
+

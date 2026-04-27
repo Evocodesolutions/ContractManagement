@@ -1,0 +1,328 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+
+<fieldset>
+
+    <fieldset>
+        <legend>संस्था सम्बन्धी विवरण </legend>
+        <div class="row">
+         
+                <div class="col-lg-3  col-md-3 control-label">
+                    @Html.LabelFor(model => model.Organization_Name_Nepali)
+                </div>
+                <div class="col-lg-4 col-md-4 selectContainer">
+                    @Model.Organization_Name_Nepali
+                </div>
+           
+            <div class="clearfix">
+
+            </div>
+                <div class="col-lg-3  col-md-4 control-label">
+                    @Html.LabelFor(model => model.Registration_Number)
+                </div>
+                <div class="col-lg-4 col-md-4 selectContainer">
+                    @Model.Registration_Number
+                </div>
+            <div class="clearfix">
+
+
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Registration_Date)
+                    </label>
+                    <div class="col-lg-4 col-md-4 selectContainer">
+                        @Model.Registration_Date
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Organization_Approved_Agency)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Organization_Approved_Agency
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Office_Phone)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Office_Phone
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Office_Email)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Office_Email
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Office_Fax)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Office_Fax
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Office_Pan_Number)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Office_Pan_Number
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.WebAddress)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.WebAddress
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Contact_Person_Name)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+
+                        @Model.Contact_Person_Name
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Contact_Person_Phone)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Contact_Person_Phone
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Contact_Person_Number)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Model.Contact_Person_Number
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Organization_State_Id)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Planning.Utility.CommonUtility.GetStateNameById(Model.Organization_State_Id ?? 0)
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Organization_District_Id)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Planning.Utility.CommonUtility.GetStateNameById(Model.Organization_District_Id ?? 0)
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Organization_Municipality_Id) /  गाउँपालिका
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Planning.Utility.CommonUtility.GetMunicipalityNameById(Model.Organization_Municipality_Id ?? 0)
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Organization_Ward_Id)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Planning.Utility.CommonUtility.GetWardNameById(Model.Organization_Ward_Id ?? 0)
+
+
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        समिति गठन गर्दा उपस्थित लाभान्वितको संख्याः
+                    </label>
+                    <div class="col-lg-9 col-md-9 selectContainer">
+                        @Model.PresentTotal
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        समिति गठन गर्दा अनुपस्थित लाभान्वितको संख्याः
+                    </label>
+                    <div class="col-lg-9 col-md-9 selectContainer">
+                        @Model.Absent_beneficiaries
+                    </div>
+                </div>
+                <div class="clearfix">
+
+                </div>
+                @*<div class="form-group">
+                    <label class="col-lg-3  col-md-4 control-label">
+                        @Html.LabelFor(model => model.Status)
+                    </label>
+                    <div class="col-lg-7 col-md-7 selectContainer">
+                        @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+            </div>
+    </div>
+    </fieldset>
+
+    <fieldset>
+        <div ><h4><strong>समितिका सदस्यहरुको नामावलीः
+            </strong> </h4></div>
+        <div class="clearfix"></div>
+
+       
+        @{
+            var count = 0;
+            if (Model.SadashyaSamitiList == null)
+            {
+                count = 0;
+            }
+            else
+            {
+                count = Model.SadashyaSamitiList.Count;
+            }
+
+        }
+
+        @if (count == 0)
+        {
+          
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <td>
+                            <strong>
+                                पदाधिकारीका नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                लिङ्ग
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                पद
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                वुवा वा पतिको नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                वाजेको नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                मोबाइल नं.
+                            </strong>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SadashyaSamitiList)
+                    {
+                        <tr>
+                            <td>
+                                @item.Padadhikari_Name
+                            </td>
+                            <td>
+                               @Planning.Utility.CommonUtility.getgenderbyid(@item.Gender??0)
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.getmemberbyid(@item.Position ?? 0)   
+                            </td>
+                            <td>
+                                @item.Father_Husband_Name
+                            </td>
+                            <td>
+                                @item.Grand_Father_Name
+                            </td>
+                            <td>
+                                @item.Mobile_No
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+
+
+            </table>
+        }
+
+        <div id="SamitiSadashyadetail">
+        </div>
+    </fieldset>
+
+    <hr />
+    <div class="clearfix"></div>
+ 
+
+</fieldset>
+
+
+

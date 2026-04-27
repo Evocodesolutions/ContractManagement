@@ -1,0 +1,242 @@
+﻿@model Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+    decimal sumBhuktani = 0;
+    decimal sumAddition = 0;
+    decimal sumSwikritRakam = 0;
+    decimal sumTotalBhuktaniRakam = 0;
+
+}
+<script>
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+          , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+          , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+          , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(printdiv)
+            var ctx = { worksheet: name || 'Worksheet', table: printdiv.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+</script>
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+<input type="button" class="btn btn-primary pull-right" value="Excel मा लानुहोस्" formtarget="_blank" onclick="tableToExcel('printdiv', 'W3C Example Table')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+    <style type="text/css" media="print">
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #ffffff !important;
+                /*-webkit-print-color-adjust: exact;*/
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                /*color: #ffffff !important;*/
+                border-color: #999999 !important;
+                color: #000000 !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading2 {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading2 th {
+                background-color: #ffffff !important;
+                color: #666666 !important;
+                border-color: #999999 !important;
+                color: #000000 !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading3 {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading3 th {
+                background-color: #ffffff !important;
+                color: #666666 !important;
+                border-color: #999999 !important;
+                color: #000000 !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr .anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+        @@media print {
+            table tr .anusuchiBody {
+                /*background-color: #eeeeee !important;*/
+                border-color: #999999 !important;
+                color: #000000 !important;
+            }
+        }
+        @@media print {
+        }
+    </style>
+    <style>
+        th {
+            color: #000;
+        }
+        .table tbody > tr {
+            border: none !important;
+        }
+        .table tr td {
+            border: none !important;
+            border-color: #f9f9f9 !important;
+            padding: 0px !important;
+        }
+        .table.table-bordered th, .table.table-bordered td {
+            padding: 8px !important;
+        }   
+    </style>   
+    <table class="table" border="0" style="border:0px !important;" cellpadding="0" cellspacing="0">
+        <tbody>
+            <tr>
+                <td width="25%" style="border:none !important; border:0px !important;">
+                    <img src="~/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                </td>
+                <td width="45%" style="text-align:center; border:none !important; border:0px !important;">
+
+                    @if (Model.OrganizationSetupList.Count > 0)
+                    {
+                        foreach (var org in Model.OrganizationSetupList)
+                        {
+                                    <h2 style="font-weight:bold; font-size:24px;">@org.Organization_Name</h2>
+                                    <h2 style="font-weight:bold; font-size:24px; margin-top:0px;">@org.Organization_Type</h2>
+                                    <h4 style="font-weight:bold; font-size:14px; margin-top:0px;">@org.District_Name</h4>
+                                    <h4 style="font-weight:bold; font-size:14px;">@org.State_Country</h4>
+                        }
+                    }
+                    <br />
+                    <h4 style="font-weight:bold; font-size:14px; margin-top:0px;">आ.ब.&nbsp;&nbsp; @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FiscalYear) &nbsp;&nbsp; </h4>
+
+                </td>
+                <td width="30%" style="border:none !important; border:0px !important;">&nbsp;</td>
+            </tr>           
+            <tr>
+                <td></td>               
+                <td style="text-align:center; font-size:24px; border:none !important;"><b style="display:block;font-size:18px;">@*विषय: रकम भुक्तानी सम्बन्धमा ।*@सम्पुर्ण भुक्तानि विवरण</b></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+    @*<div class="work-area-header"><h4>सम्पुर्ण भुक्तानि विवरण</h4></div>*@
+    <table width="100%" border="1" cellpadding="8" cellspacing="0" style="font-size:12px !important; border-color:#000000 !important;">
+        <tr class="anusuchiHeading" style="background-color:#4ABDAC; color:#ffffff; border-color:#000;">
+            <th scope="col" rowspan="2">क्र.सं.</th>            
+            <th scope="col"  rowspan="2">योजना / कार्यक्रम</th>        
+            <th scope="col"  rowspan="2">स्वीकृत रकम</th>
+            <th scope="col" colspan="@Planning.Utility.CommonUtility.GetAdditionalSourceList().Count()" style="text-align:center;">अतिरिक्त स्रोत</th>
+            <th scope="col" colspan="@Planning.Utility.CommonUtility.GetBhuktaniPrakar().Count()" style="text-align:center;">भुक्तानी</th> 
+            <th scope="col" rowspan="2">भुक्तानी रकम</th>
+            <th width="5%" rowspan="2">वित्तिय प्रगति प्रतिशत</th>
+            <th rowspan="2" hidden></th>
+        </tr>
+        <tr  class="anusuchiHeading" style="background-color:#4ABDAC; color:#ffffff; border-color:#000;">
+            
+           
+            @foreach (var item in Planning.Utility.CommonUtility.GetAdditionalSourceList())
+            {
+
+                <th>@item.Text</th>
+            }
+           @foreach (var item in Planning.Utility.CommonUtility.GetBhuktaniPrakar())
+           {
+
+            <th>@item.Text</th>
+           }
+            
+        </tr>      
+                <tr class="anusuchiHeading" style="background-color:#f4f4f4  !important; color:#ffffff;">                   
+                </tr>                                 
+        @foreach (var item in Model.BhuktaniViewModelList)
+        {
+            <tr class="anusuchiHeading" style="background-color:#f4f4f4  !important; color:#ffffff;">
+                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                <td>@Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(item.PlanningEntry_Id)</td>
+                <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.SwikritRakam)</td>
+                @foreach (var a in Planning.Utility.CommonUtility.GetAdditionalSourceList())
+                {
+                    string sAmount = Planning.Utility.CommonUtility.GetAmountFromProjectAddition(item.PlanningEntry_Id, Convert.ToInt32(a.Value));
+                    sumAddition += Convert.ToDecimal(sAmount);
+
+                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(sAmount)</td>
+                }
+                @foreach (var b in Planning.Utility.CommonUtility.GetBhuktaniPrakar())
+                {
+                    string bAmount = Planning.Utility.CommonUtility.GetAmountFromBhuktani(item.PlanningEntry_Id, Convert.ToInt32(b.Value));
+                    sumBhuktani += Convert.ToDecimal(bAmount);
+                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(bAmount) </td>
+                }
+                <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumBhuktani.ToString())</td>
+                @{ 
+                    decimal BPercent = (sumBhuktani/Convert.ToDecimal(item.SwikritRakam)) * 100;
+                }
+                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(decimal.Round(BPercent,2).ToString())<span>%</span></td>
+                <td hidden>
+                    <a href="#" class="btn btn-info btn-lg">
+                        <span class="glyphicon glyphicon-info-sign"></span>
+                    </a>
+                </td>     
+            </tr>
+                        sumSwikritRakam += Convert.ToDecimal(item.SwikritRakam);
+                        sumTotalBhuktaniRakam += sumBhuktani;
+                        i++;
+             }
+        <tr style="background-color:lightblue !important; border-color:#999999 !important; color:#000000 !important;">
+                    <td scope="col" colspan="2"><label class="pull-right">कुल जम्मा</label></td>
+                    <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumSwikritRakam.ToString()) </td>
+                    <td scope = "col"  colspan = "@Planning.Utility.CommonUtility.GetAdditionalSourceList().Count()" > &nbsp;@*@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumNapaBiniyojit.ToString())*@</td>
+                    <td scope="col" colspan="@Planning.Utility.CommonUtility.GetBhuktaniPrakar().Count()">&nbsp;</td>
+                    <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumTotalBhuktaniRakam.ToString())</td>
+                    <td></td>
+                    <td hidden></td>            
+                </tr>
+    </table>
+</div>
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+

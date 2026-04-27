@@ -1,0 +1,46 @@
+﻿@model  Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+
+@using Planning.Helpers
+    @using (Html.BeginCollectionItem("PlanningBhuktaniKattiList"))
+    {
+        <div id="Add_Source">
+            <div class="row">
+                <div class="col-lg-3 col-md-4">
+                    <div class="form-group">
+                        <label>करकट्टीको प्रकार:</label>
+                        @Html.DropDownListFor(model => model.Karkatti_Id, Planning.Utility.CommonUtility.GetKarkatiList(), "-- छान्नुहोस --", new { @class = "form-control karkattiType", @required = "required", @onchange = "getKattiPercent(id)" })
+                        @Html.ValidationMessageFor(model => model.Karkatti_Id, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 kPercent">
+                    <div class="form-group">
+                        <label>करकट्टीको प्रतिशत (%):</label>
+                        @Html.TextBoxFor(model => model.KarkattiPercent, new { @class = "form-control karkattiPercent", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.KarkattiPercent, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="form-group">
+                        <label>करकट्टीको रकम:</label>
+                        @Html.TextBoxFor(model => model.KarkattiAmount, new { @class = "form-control karkattiAmount", @readonly = "readonly", @placeholder = "0" })
+                        @Html.ValidationMessageFor(model => model.KarkattiAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="btn-delete col-md-1">
+                    <div><a href='javascript:;' class="btn btn-danger btn-sm removesource"><span class='fa fa-minus fa-1x'></span></a></div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    }
+<script>
+    //function removeSource() {
+    //    $("#SourceFormgroup").remove();
+    //}
+
+    $(".removesource").click(function () {
+        $(this).parents("#Add_Source").remove();
+        sumKarkatti();
+    });
+</script>
+

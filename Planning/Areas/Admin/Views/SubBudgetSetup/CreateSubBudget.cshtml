@@ -1,0 +1,97 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Sub_Budget_SetupViewModel
+
+@{
+    ViewBag.Title = "Create Sub Budget";
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">उप बजेट शिर्षक राख्नुहोस्</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">उप बजेट शिर्षक राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                <fieldset>
+                                    <div class="box-tools col-md-12">
+                                        <label class="control-label est_day">उप बजेट शिर्षक राख्नुहोस् </label>
+                                        <button type="button" id="btn-AddSubBudgetName" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; उप बजेट शिर्षक थप्नुहोस्</button>
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    @*@Html.Partial("SubBudget_Add")*@
+                                    @Html.Partial("_SubBudgetName")
+                                    <div id="getSubBudgetName">
+                                    </div>
+
+                                    <div class="clearfix"></div>
+                                    <p>&nbsp;</p>
+                                    <div class="form-group">
+                                        <label class="col-lg-3  col-md-4 control-label"></label>
+                                        <div class="col-lg-7 col-md-7">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                            @*@Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })*@
+                                            @Html.ActionLink("मुख्य मेनु", "Index", "BudgetEntry", null, new { @class = "btn btn-info" })
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddSubBudgetName').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMore", "SubBudgetSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getSubBudgetName').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+</script>
+
+
+
+
+
+

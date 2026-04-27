@@ -1,0 +1,347 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery.maskedinput.js"></script>
+
+<fieldset>
+
+    <fieldset>
+        <legend>उपभोक्ता समिति सम्बन्धी विवरण </legend>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                संगठनको नाम
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Organization_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Organization_Name_Nepali, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @*<div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                उपभोक्ता समिति गठन गरेको मितिः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Registration_Date, new { htmlAttributes = new { @class = "form-control", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.Registration_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Registration_Date)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Registration_Date, new { htmlAttributes = new { @class = "form-control Date", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.Registration_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Ghatan_Date)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Ghatan_Date, new { htmlAttributes = new { @class = "form-control Date", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.Ghatan_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        @*<div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                स्थानः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_State_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_State_Id, Planning.Utility.CommonUtility.GetStateListNepali(), "-- छान्नुहोस --", new { @class = "form-control Organization_State", @OnChange = "GetStateDistrictByStateId()" })
+                @Html.ValidationMessageFor(model => model.Organization_State_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_District_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_District_Id, Planning.Utility.CommonUtility.GetDistrictTypeListNepali(Model.Organization_State_Id ?? 0), "-- छान्नुहोस --", new { @class = "form-control Organization_District", @OnChange = "GetDistrictMunicipalityByDistrictId()" })
+                @Html.ValidationMessageFor(model => model.Organization_District_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Municipality_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(Model.Organization_District_Id ?? 0), "-- छान्नुहोस --", new { @class = "form-control Organization_Municipality", @OnChange = "GetMunicipalityWardByMunicipalityId()" })
+                @Html.ValidationMessageFor(model => model.Organization_Municipality_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Ward_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @*@Model.Organization_Ward_Id*@
+                @*    @Html.DropDownListFor(model => model.Organization_Ward_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control " })*@
+                @Html.DropDownListFor(model => model.Organization_Ward_Id, Planning.Utility.CommonUtility.GetWardListNepali(Model.Organization_Municipality_Id ?? 0), "-- छान्नुहोस --", new { @class = "form-control Organization_Ward" })
+                @Html.ValidationMessageFor(model => model.Organization_Ward_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                गठन प्रक्रिया (सर्वसम्मत वा चुनाव, सूचना प्रवाहको विधि आदि):
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Gathan_Process, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Gathan_Process, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div><br /><br />
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                अध्यक्षताः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Adhachyata, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Adhachyata, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                समिति गठन गर्दा उपस्थित लाभान्वितको संख्याः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.PresentTotal, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.PresentTotal, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                समिति गठन गर्दा अनुपस्थित लाभान्वितको संख्याः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Absent_beneficiaries, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Absent_beneficiaries, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                पुरुष
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Male, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Male, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                महिला
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Female, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Female, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                बैंकको नाम
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Orgination_Bank_Id, Planning.Utility.CommonUtility.GetOrginationBankList(), "--- छानुहोस ---", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Orgination_Bank_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <br /><br />
+
+
+        <div class="row"><h4>उपभोक्ता समितिका सदस्यहरुको नामावलीः</h4></div>
+        <div class="clearfix"></div>
+
+        <div class="box-tools col-md-12">
+            <button type="button" id="btn-AddSamiti" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; सदस्यहरु थप्नुहोस</button>
+        </div>
+
+        @{
+            var count = 0;
+            if (Model.SadashyaSamitiList == null)
+            {
+                count = 0;
+            }
+            else
+            {
+                count = Model.SadashyaSamitiList.Count;
+            }
+
+        }
+        @if (count == 0)
+        {
+            @Html.Partial("_UpabhoktaSamitiSadashya")
+        }
+        else
+        {
+            foreach (var item in Model.SadashyaSamitiList)
+            {
+                @Html.Partial("_UpabhoktaSamitiSadashya", item)
+            }
+        }
+
+        <div id="SamitiSadashya">
+        </div>
+
+
+    </fieldset>
+
+    <div class="clearfix"></div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+        </div>
+    </div>
+
+</fieldset>
+
+<script type="text/javascript">
+    //jQuery(function ($) {
+    //    $("#Registration_Date").mask("9999/99/99");
+    //});
+</script>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddSamiti').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMore", "Organization_Detail_SetUp")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#SamitiSadashya').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+</script>
+
+<script>
+    $('.Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetStateDistrictByStateId() {
+        debugger;
+       // alert("sadasdasd")
+        var value = $('.Organization_State option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(".Organization_District").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetStateDistrictByStateId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(".Organization_District").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetDistrictMunicipalityByDistrictId() {
+        debugger;
+        var value = $('.Organization_District option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(".Organization_Municipality").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetDistrictMunicipalityByDistrictId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(".Organization_Municipality").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetMunicipalityWardByMunicipalityId() {
+        //debugger;
+        var value = $('.Organization_Municipality option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(".Organization_Ward").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetMunicipalityWardByMunicipalityId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(".Organization_Ward").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>

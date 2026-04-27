@@ -1,0 +1,44 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractBankViewModel
+
+
+<div>
+    <h3 class="step_ttl">बैंक ग्यारेन्टी</h3>
+    @using (Html.BeginForm("BankGuarantee", null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.ValidationSummary()
+
+        <div class="col-md-12"><button type="button" id="btn-AddBank" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; बैंक ग्यारेन्टी थप्नुहोस</button></div>
+        <div class="row" id="ContractBankPartial" style="min-height:50px;">
+            @foreach (var item in Model.Bank_guarantee_List)
+            {
+                <div>
+                    @Html.Partial("_BankGuarantee1", item);
+                </div>
+            }
+        </div>
+
+        <div class="col-md-12" style="">
+            <button type="submit" class="btn btn-success btn-add pull-right btnNext"><i class="fa fa-plus"></i>&nbsp; सुरक्षित गर्नुहोस</button>
+            <button type="button" class="btn btn-warning btn-add pull-right" onclick="window.location.href=window.location.href" style="margin-right: 5px;"><i class="fa fa-arrow-left"></i>&nbsp; पछाडी </button>
+        </div>
+    }
+</div>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddBank').on('click', function () {
+        $.ajax({
+            url: '@Url.Action("BankGuarantee1")',
+            type: 'GET',
+            data: { contractId : id },
+            success: function (result) {
+                $('#ContractBankPartial').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+    function RemoveRow(a) {
+        $(a).parents(".bankRow").remove();
+    }
+</script>

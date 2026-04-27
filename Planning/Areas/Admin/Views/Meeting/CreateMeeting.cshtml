@@ -1,0 +1,123 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.MeetingViewModel
+@{
+    ViewBag.Title = "Consultant";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">Consultant</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<div class="padding-md">
+ 
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">बैठक राख्नुहोस</h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.HiddenFor(model=>model.Meeting_Id)
+                                                @Html.DisplayNameFor(model => model.FiscalYearId)
+                                                @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.ContractId)
+                                                @Html.DropDownListFor(model => model.ContractId, Planning.Utility.CommonUtility.GetContractList(), new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.ContractId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.Date)
+                                                @Html.TextBoxFor(model => model.Date, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.Title)
+                                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+
+                                                @Html.DisplayNameFor(model => model.Discription)
+                                                @Html.TextBoxFor(model => model.Discription, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Discription, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.FilePath)
+                                                <input type="file" name="FilePath" id="FilePath" class="form-control" placeholder="फाइल छान्नुहोस" />
+                                                @Html.ValidationMessageFor(model => model.FilePath, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script type="text/javascript">
+    jQuery(focusin, function ($) {
+        $("#Date").mask("9999/99/99");
+       
+    });
+</script>
+
+<script>
+
+    $('#Date').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+  
+</script>

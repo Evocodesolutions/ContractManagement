@@ -1,0 +1,277 @@
+﻿@model Planning.Areas.Admin.Models.FundTransferViewModel
+@using (Html.BeginForm("FundTransfer_Budget", "FundTransfer", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "FundTransferBudget" }))
+{    
+        <div class="row">                          
+                    <div class="col-lg-4 col-md-6">
+                        <div class="form-group">
+                            <label>रकमान्तर मितिः</label>
+                            @Html.TextBoxFor(model => model.BudgetTransferDate, new { @class = "form-control", @id = "BudgetTransferDate", @placeholder = "____/__/__", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.BudgetTransferDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>आर्थिक वर्षः</label>
+                    @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>रकम सारिने बजेट:</label>
+                    @Html.DropDownListFor(model => model.BudgetEntryIdFrom, Planning.Utility.CommonUtility.GetBudgetEntryList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.BudgetEntryIdFrom, "", new { @class = "text-danger" })              
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>रकम थपिने बजेट:</label>
+                    @Html.DropDownListFor(model => model.BudgetEntryIdTo, Planning.Utility.CommonUtility.GetBudgetEntryList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.BudgetEntryIdTo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group SourceFrom">
+                    <label>रकम सारिने स्रोत:</label>
+                    @Html.DropDownListFor(model => model.BudgetEntrySourceFrom,new SelectList(""),"-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.BudgetEntrySourceFrom, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group SourceTo"hidden>
+                    @*<label>रकम थपिने स्रोत:</label>
+                    @Html.DropDownListFor(model => model.BudgetEntrySourceTo, new SelectList(""), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.BudgetEntrySourceTo, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>बाँकी बजेट रकमः</label>@Html.TextBoxFor(model=>model.BudgetAmountFrom,new { @class = "form-control", @id = "BudgetAmountFrom", @placeholder = "0", @readonly = "readonly" })
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" >
+                <div class="form-group" hidden>
+                    <label>बाँकी बजेट रकमः</label>@Html.TextBoxFor(model => model.BudgetAmountTo, new { @class = "form-control", @id = "BudgetAmountTo", @placeholder = "0", @readonly = "readonly" })
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6" >
+                <div class="form-group">
+                    <label>रकमः</label>
+                    @Html.TextBoxFor(model => model.BudgetTransferAmount, new
+           {
+               @class = "form-control",
+               @required = "required",
+               @placeholder = "0" @*, @onchange = "checkBankiKharchaRakam()"*@ })
+                    @Html.ValidationMessageFor(model => model.BudgetTransferAmount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>नयाँ रकम सारिएपछीः</label>@Html.TextBoxFor(model => model.NewBudgetAmountFrom, new { @class = "form-control", @id = "NewBudgetAmountFrom", @placeholder = "0", @readonly = "readonly" })
+
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>नयाँ रकम थपिएपछीः</label>@Html.TextBoxFor(model => model.NewBudgetAmountTo, new { @class = "form-control", @id = "NewBudgetAmountTo", @placeholder = "0", @readonly = "readonly" })
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>कैफियतः</label>@Html.TextAreaFor(model => model.Kaifiyat_BudgetTransfer, new { @class = "form-control", @id = "Kaifiyat_BudgetTransfer" })
+
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label"></label>
+                <div class="col-lg-7 col-md-7">
+                    <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to Transfer Budget Fund?')">सुरक्षित गर्नुहोस </button>
+                </div>
+            </div>
+        </div>
+   
+   }
+<script>
+    $("#BudgetTransferDate").nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script> 
+<script>
+    $("#BudgetEntryIdFrom").on('change',function(){
+        var val = $("#BudgetEntryIdFrom option:selected").val();
+        BudgetChange();
+        $("#BudgetEntryIdTo option:selected").val(0);
+        $("#BudgetEntrySourceFrom option:selected").val(0);
+        $("#BudgetAmountFrom").val(0);
+        $("#BudgetEntryIdTo option").show();
+       //alert(val);
+        if (val != "") {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("BudgetEntrySourceList", "FundTransfer")',
+                data: { budgetEntryId: val },
+                //cache: false,
+                success: function (result) {
+                   // $("#Transfer").empty();
+                    //alert(result);
+                    //$("#Transfer").append(result);
+                    //alert(result);
+                    $("#BudgetEntrySourceFrom").empty();
+                    $("#BudgetEntrySourceFrom").append("<option value>-- छान्नुहोस --</option>");
+                    $(result).each(function (index,item) {
+                       // alert(item.Text + item.Value);
+                        $("#BudgetEntrySourceFrom").append($("<option></option>").attr("value",item.Value).text(item.Text));
+                    });
+                    //console.log(result);
+                }
+            });
+
+            $("#BudgetEntryIdTo option[value="+val+"]").hide();
+        }
+    });
+    $("#BudgetEntryIdTo").on('change', function () {
+        var val = $("#BudgetEntryIdTo option:selected").val();
+        BudgetChange();
+        $("#BudgetEntrySourceFrom option:selected").val(0);
+        $("#BudgetEntryIdFrom option").show();
+        //alert(val);
+        if (val != "") {
+              $.ajax({
+                type: 'GET',
+                url: '@Url.Action("BudgetEntrySourceList", "FundTransfer")',
+                data: { budgetEntryId: val },
+                //cache: false,
+                success: function (result) {
+                   // $("#Transfer").empty();
+                    //alert(result);
+                    //$("#Transfer").append(result);
+                    //alert(result);
+                    $("#BudgetEntrySourceTo").empty();
+                    $("#BudgetEntrySourceTo").append("<option value>-- छान्नुहोस --</option>");
+                    $(result).each(function (index,item) {
+                       // alert(item.Text + item.Value);
+                        $("#BudgetEntrySourceTo").append($("<option></option>").attr("value",item.Value).text(item.Text));
+                    });
+                    //console.log(result);
+                }
+            });
+            $("#BudgetEntryIdFrom option[value=" + val + "]").hide();
+        }
+    });
+</script>
+<script>
+    $("#BudgetEntrySourceFrom").on('change', function () {
+        var val = $("#BudgetEntrySourceFrom option:selected").val();
+        BudgetChange();
+        $("#BudgetEntrySourceTo option").show();
+        //alert(val);
+        if (val != "") {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("RemainingBudgetAmountBySource", "FundTransfer")',
+                data: { BudgetSourceDetailId: val },
+                //cache: false,
+                success: function (result) {
+                   // alert(result.KharchaSourceList[0].budgetAmount);
+                   // alert(result.KharchaSourceList[0].RemainingAmount);
+                   // console.log(result.KharchaSourceList[0]);
+                    $("#BudgetAmountFrom").val(result.KharchaSourceList[0].RemainingAmount);
+                }
+            });
+
+            $("#BudgetEntrySourceTo option[value=" + val + "]").hide();
+        }
+        else {
+            $("#BudgetAmountFrom").val(0);
+        }
+    });
+    $("#BudgetEntrySourceTo").on('change', function () {
+        var val = $("#BudgetEntrySourceTo option:selected").val();
+        $("#BudgetEntrySourceFrom option").show();
+        //alert(val);
+        if (val != "") {           
+            $("#BudgetEntrySourceFrom option[value=" + val + "]").hide();
+        }
+    });
+</script>
+
+<script>
+    //function NewBudgetAmount() {
+    //    debugger;
+    //    var sum = 0;
+    //    var bhuktani = $("#BhuktaniAmount").val();
+    //    //var technical = $("#TechnicalAssessmenet").val();
+    //    var tax = $("#TaxAmount").val();
+    //    if (bhuktani == "") { bhuktani = 0; };
+    //    //if (technical == "") { technical = 0; };
+    //    if (tax == "") { tax = 0; };
+    //    var sum = parseFloat(bhuktani) - parseFloat(tax);
+    //    //alert(sum);
+    //    $("#ActualBhuktaniAmount").val(sum);
+    //}
+    $("#BudgetTransferAmount").on('change', function () {
+        debugger;
+        var remainingAmount = $("#BudgetAmountFrom").val();
+        var amount = $("#BudgetTransferAmount").val();
+        var budgetEntryIdFrom = $("#BudgetEntryIdFrom").val();
+        var budgetSourceIdFrom = $("#BudgetEntrySourceFrom").val();
+        var budgetEntryIdTo = $("#BudgetEntryIdTo").val();
+        //alert(amount);
+        //alert(remainingAmount);
+        if (parseFloat(amount)>parseFloat(remainingAmount)) {
+            alert("Transfer Amount should not be greater than Remaining Budget");
+            $("#BudgetTransferAmount").val(0);
+        }
+        else {
+            //alert("hello ");
+            $.ajax({
+                type:'Get',
+                url:'@Url.Action("GetAmountsAfterTransfer","FundTransfer")',
+                data: {
+                    budgetEntryIdFrom: budgetEntryIdFrom,
+                    budgetSourceIdFrom: budgetSourceIdFrom,
+                    budgetEntryIdTo: budgetEntryIdTo
+                },
+                success: function (result) {
+                    //alert(result);
+                   // console.log(result);
+                    //alert(result.KharchaSourceList[0].RemainingAmount);
+                    // console.log(result.KharchaSourceList[0].RemainingAmount);
+                    if(result!=""){
+                    var newbudgetAmountTo = parseFloat(result.KharchaSourceList[0].RemainingAmount) + parseFloat(amount);
+                    var newbudgetAmountFrom = parseFloat(remainingAmount)-parseFloat(amount);
+                    $("#NewBudgetAmountFrom").val(newbudgetAmountFrom);
+                    $("#NewBudgetAmountTo").val(newbudgetAmountTo);
+                    }
+                    else {
+                        var newbudgetAmountTo = parseFloat(0) + parseFloat(amount);
+                        var newbudgetAmountFrom = parseFloat(remainingAmount) - parseFloat(amount);
+                        $("#NewBudgetAmountFrom").val(newbudgetAmountFrom);
+                        $("#NewBudgetAmountTo").val(newbudgetAmountTo);
+                    }
+                }
+            });
+        }
+        //alert("checking");
+        //NewBudgetAmount();
+    });
+</script>
+<script>
+   function  BudgetChange() {
+        //alert('change in budget');
+        $("#BudgetTransferAmount").val(0);
+        $("#NewBudgetAmountFrom").val(0);
+        $("#NewBudgetAmountTo").val(0);
+    }
+</script>

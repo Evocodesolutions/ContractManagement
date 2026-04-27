@@ -1,0 +1,230 @@
+﻿
+@model Planning.Areas.Admin.Models.NewUserRegisterViewModel
+
+@{
+    ViewBag.Title = "नयाँ प्रयोगकर्ता दर्ता गर्नुहोस";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["NewUser"] != null)
+{
+    <script>alert("@TempData["NewUser"]");</script>
+}
+
+@using (Html.BeginForm("NewUserRegister", "Home", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <h4 style="padding-left:5%;">नयाँ प्रयोगकर्ता दर्ता गर्नुहोस ।</h4>
+    <hr />
+    @*@Html.ValidationSummary("", new { @class = "text-danger" })*@
+
+    <div class="row" style="padding:10px">
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.FullName, new { @class = "col-md-12 " })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.FullName)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group ">
+                @Html.LabelFor(m => m.Code, new { @class = "col-md-12 " })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.Code, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Code)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.PostId, new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.DropDownListFor(m => m.PostId, Planning.Utility.CommonUtility.GetAllPostList(), "--पद रोज्नुहोस्!--", new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.PhoneNo, new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.PhoneNo, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.PhoneNo)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Address, new { @class = "col-md-12 " })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.Address, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Address)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group ">
+                @Html.LabelFor(m => m.NiyuktiMiti, new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.NiyuktiMiti, new { @class = "form-control" })
+                    @Html.HiddenFor(m => m.NiyuktiMitiEng, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.NiyuktiMiti)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Email, new { @class = "col-md-12 " })
+                <div class="col-md-12">
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Role, new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.DropDownListFor(m => m.Role, Planning.Utility.CommonUtility.GetAllRolesList(), "--भूमिका रोज्नुहोस्!--", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Role)
+                </div>
+            </div>
+        </div>
+
+        @*<div class="form-group" id="wardshow">
+                @Html.LabelFor(m => m.Ward, new { @class = "col-md-12 control-label" })
+                <div class="col-md-12">
+                    @Html.DropDownListFor(m => m.Ward, Planning.Utility.CommonUtility.GetAllWardList(), "--वडा रोज्नुहोस्!--", new { @class = "form-control" })
+                </div>
+            </div>*@
+
+        <div class="col-lg-4 col-md-4 col-12">
+            @*//wardId = OfficeId*@
+            <div class="form-group" id="wardshow">
+                @Html.Label("Office", new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.DropDownListFor(m => m.Ward, Planning.Utility.CommonUtility.GetOfficeList(), "--वडा रोज्नुहोस्!--", new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group" id="adminshow">
+                @Html.Label("स्थान", new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    <div class="form-control">विभाग</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.Label("Password", new { @class = "col-md-12" })
+                <div class="col-md-12">
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-12">
+            <div class="form-group">
+                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-12 " })
+                <div class="col-md-12">
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-1 col-md-11">
+            <input type="submit" class="btn btn-success" value="दर्ता गर्नुहोस्" />
+        </div>
+    </div>
+}
+
+
+
+<link href="https://nepalidatepicker.sajanmaharjan.com.np/nepali.datepicker/css/nepali.datepicker.v4.0.1.min.css" rel="stylesheet" type="text/css" />
+<script src="https://nepalidatepicker.sajanmaharjan.com.np/nepali.datepicker/js/nepali.datepicker.v4.0.1.min.js" type="text/javascript"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#wardshow").hide();
+        $("#adminshow").hide();
+    });
+    $("#Role").change(function () {
+        var role = $("#Role").val();
+        if (role == "User") {
+            $("#wardshow").show();
+            $("#adminshow").hide();
+        }
+        else if (role == "Admin") {
+            $("#adminshow").show();
+            $("#wardshow").hide();
+        }
+        else {
+            $("#wardshow").hide();
+            $("#adminshow").hide();
+        }
+    });
+</script>
+
+<script>
+    function GetNepaliCurrentDate() {
+        var selectedDate = NepaliFunctions.GetCurrentBsDate();
+        var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetADDate() {
+        var selectedDate = NepaliFunctions.GetCurrentAdDate();
+        var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetNepaliDateFromEnglishDate(adYear = 1, adMonth, adDay) {
+        if (parseInt(adYear) > 1800) {
+            var selectedDate = NepaliFunctions.AD2BS({ year: adYear, month: adMonth, day: adDay });
+            var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        } else
+            return GetNepaliCurrentDate();
+    }
+    function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+        var cDate = GetNepaliCurrentDate();
+        NpDate.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                AdDate.value = a.ad;
+            }
+        });
+        //NpDate.value = NpDate.value || cDate;
+        //AdDate.value = AdDate.value || GetADDate();
+    }
+
+    function AdDateToNpDate(AdDate, NpDate) {
+        var adValue = new Date(AdDate.value);
+        // Get the year
+        var year = adValue.getFullYear();
+        // Get the month (Note: January is 0, February is 1, ..., December is 11)
+        var month = adValue.getMonth() + 1; // Adding 1 to adjust for human-readable month numbering
+        // Get the day of the month
+        var day = adValue.getDate();
+
+        var npDateValue = GetNepaliDateFromEnglishDate(year, month, day);
+        NpDate.value = npDateValue;
+    }
+
+    NepaliDatePickerCalWithAdDateConverter(document.getElementById('NiyuktiMiti'), document.getElementById('NiyuktiMitiEng'));
+</script>

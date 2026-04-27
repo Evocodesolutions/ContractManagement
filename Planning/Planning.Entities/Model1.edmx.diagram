@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1856d0b0adaf4a1d8d2f7f19bcdb7d0b" Name="Diagram1">
+        <EntityTypeShape EntityType="PLANNINGModel.C__MigrationHistory" Width="1.5" PointX="5.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Action_Records" Width="1.5" PointX="3" PointY="14.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Action_Roles_Records" Width="1.5" PointX="5.25" PointY="14" />
+        <EntityTypeShape EntityType="PLANNINGModel.Additional_Source" Width="1.5" PointX="0.75" PointY="9.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Anumanit_Aaye_Source" Width="1.5" PointX="3" PointY="77.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.AspNetRole" Width="1.5" PointX="9.75" PointY="2.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.AspNetUserClaim" Width="1.5" PointX="14.25" PointY="3.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.AspNetUserLogin" Width="1.5" PointX="14.25" PointY="1" />
+        <EntityTypeShape EntityType="PLANNINGModel.AspNetUser" Width="1.5" PointX="12" PointY="1.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Bank_Setup" Width="1.5" PointX="12.75" PointY="45.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.BankGuarantee" Width="1.5" PointX="23.25" PointY="76" />
+        <EntityTypeShape EntityType="PLANNINGModel.Beneficiaries_Group_Setup" Width="1.5" PointX="15" PointY="58.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.BgType" Width="1.5" PointX="21" PointY="82" />
+        <EntityTypeShape EntityType="PLANNINGModel.Bhuktani" Width="1.5" PointX="14.75" PointY="6.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.BhuktaniBankDetail" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.BhuktaniDetail" Width="1.5" PointX="16.75" PointY="3.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.BhuktaniDocument" Width="1.5" PointX="16.75" PointY="7.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.BhuktaniTaxDeduction" Width="1.5" PointX="22.5" PointY="72.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.BidSecurity" Width="1.5" PointX="15" PointY="43.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.BidSecurityConsultant" Width="1.5" PointX="17.25" PointY="53" />
+        <EntityTypeShape EntityType="PLANNINGModel.BodharthForReport" Width="1.5" PointX="9" PointY="98.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Budget_Entry" Width="1.5" PointX="3" PointY="65.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Budget_Entry_Source_Detail" Width="1.5" PointX="5.25" PointY="59.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Budget_Setup" Width="1.5" PointX="0.75" PointY="63.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.BudgetAllocation" Width="1.5" PointX="7.75" PointY="14" />
+        <EntityTypeShape EntityType="PLANNINGModel.BudgetUpasirshak" Width="1.5" PointX="9.75" PointY="17.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.BudgetUpasirshakDetail" Width="1.5" PointX="17.75" PointY="10.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.CompanyDetail" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Consultant" Width="1.5" PointX="12" PointY="53.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Contract" Width="1.5" PointX="9" PointY="69.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.ContractBhuktani" Width="1.5" PointX="17.25" PointY="71.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.ContractConsultant" Width="1.5" PointX="14.25" PointY="70" />
+        <EntityTypeShape EntityType="PLANNINGModel.ContractDoc" Width="1.5" PointX="14.25" PointY="72.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.ContractEmployee" Width="1.5" PointX="11.25" PointY="65.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.ContractThapDate" Width="1.5" PointX="11.25" PointY="79" />
+        <EntityTypeShape EntityType="PLANNINGModel.Controller_Records" Width="1.5" PointX="0.75" PointY="14.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.DateConversion_TblNepaliCalender" Width="1.5" PointX="17.75" PointY="16.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Demand_NoDemand" Width="1.5" PointX="3" PointY="50.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Department_Setup" Width="1.5" PointX="12.75" PointY="14.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Department_Unit_Setup" Width="1.5" PointX="15" PointY="14" />
+        <EntityTypeShape EntityType="PLANNINGModel.District" Width="1.5" PointX="6.75" PointY="90.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.District_Setup" Width="1.5" PointX="3.75" PointY="107.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.Document" Width="1.5" PointX="7.5" PointY="5.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.DocumentType" Width="1.5" PointX="12" PointY="87.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.DPRFile" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Employee" Width="1.5" PointX="12" PointY="7.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Ethnic_Setup" Width="1.5" PointX="0.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Executer_Setup" Width="1.5" PointX="3.75" PointY="93.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.FiscalYearRecord" Width="1.5" PointX="0.75" PointY="71.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.FundTransfer_Budget" Width="1.5" PointX="2.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.FundTransfer_Kharcha" Width="1.5" PointX="18.75" PointY="4.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Insurance" Width="1.5" PointX="4.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.JointVenture" Width="1.5" PointX="14.25" PointY="51.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.Karkati" Width="1.5" PointX="20.25" PointY="62.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Karyakram_Setup" Width="1.5" PointX="3.75" PointY="36.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Karyanawan" Width="1.5" PointX="6.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Kharcha_Entry" Width="1.5" PointX="3" PointY="137.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Kharcha_Entry_Source_Detail" Width="1.5" PointX="5.25" PointY="137.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.Kriyakalap_Setup" Width="1.5" PointX="12" PointY="99.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.LegalComplaint" Width="1.5" PointX="11.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Loan_Grant" Width="1.5" PointX="3" PointY="55" />
+        <EntityTypeShape EntityType="PLANNINGModel.Meeting" Width="1.5" PointX="14.25" PointY="76.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.Milestone" Width="1.5" PointX="11.25" PointY="93.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Municipality_Setup" Width="1.5" PointX="3.75" PointY="101.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.MunicipalityType_Setup" Width="1.5" PointX="1.5" PointY="102.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.Nirwachan_Chetra_Setup" Width="1.5" PointX="18" PointY="56.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.OfficeAddress" Width="1.5" PointX="13.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.OfficeSetup" Width="1.5" PointX="19.75" PointY="9.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.OfficeUser" Width="1.5" PointX="19.75" PointY="14.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Organiation_Type_Setup" Width="1.5" PointX="1.5" PointY="92.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Organization_Detail_SetUp" Width="1.5" PointX="0.75" PointY="82.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Organization_Header_Setup" Width="1.5" PointX="15.75" PointY="19.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Organization_Member_Detail" Width="1.5" PointX="19.75" PointY="17.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Organization_Upabhokta_Member_List" Width="1.5" PointX="3" PointY="112.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Orgination_Bank_Details" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Palika" Width="1.5" PointX="6.75" PointY="54.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Payment_Record" Width="1.5" PointX="3" PointY="71.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Payment_Record_Source_Detail" Width="1.5" PointX="14.25" PointY="62.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Payment_Type_Setup" Width="1.5" PointX="15" PointY="85.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.PIU_PUDBC" Width="1.5" PointX="21.75" PointY="4.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.PIU_PUDBC_Kramgat" Width="1.5" PointX="6.75" PointY="21.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.PIU_PUDBC_New_Karyakarm" Width="1.5" PointX="8.75" PointY="21.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.PlaningEntry_karkat" Width="1.5" PointX="8.25" PointY="79.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry" Width="1.5" PointX="6" PointY="67.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Acceptance_BausiNo" Width="1.5" PointX="17.25" PointY="61.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Beneficiaries_Detail" Width="1.5" PointX="17.25" PointY="66" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Budget_Acceptance" Width="1.5" PointX="8.25" PointY="120" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Budget_Detail" Width="1.5" PointX="11.25" PointY="60.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Contract_Financial_Source_Detail" Width="1.5" PointX="20.25" PointY="71.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Kriyakalap_Detail" Width="1.5" PointX="14.25" PointY="80.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Nirwachan_Chetra_Detail" Width="1.5" PointX="20.25" PointY="67.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Shratha" Width="1.5" PointX="8.25" PointY="123.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Source_Detail" Width="1.5" PointX="11.25" PointY="83.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_Ward_Detail" Width="1.5" PointX="20.25" PointY="77.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Entry_WastugatAnudanDetails" Width="1.5" PointX="21.75" PointY="10.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_ExtendedDate" Width="1.5" PointX="8.25" PointY="58.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Setup" Width="1.5" PointX="1.5" PointY="36.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Planning_Source_Approval" Width="1.5" PointX="18" PointY="84.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.PlanningEntryDate" Width="1.5" PointX="10.75" PointY="21.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Post" Width="1.5" PointX="9.75" PointY="9" />
+        <EntityTypeShape EntityType="PLANNINGModel.Pratibadhta" Width="1.5" PointX="11.25" PointY="96.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Priman" Width="1.5" PointX="12.75" PointY="21.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Additional_source" Width="1.5" PointX="8.25" PointY="127" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Contract_BasicInfo" Width="1.5" PointX="8.25" PointY="60.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Contract_Financial" Width="1.5" PointX="17.25" PointY="78.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Setup" Width="1.5" PointX="1.5" PointY="30.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Technical" Width="1.5" PointX="8.25" PointY="85.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.Project_Technical_Karyakram" Width="1.5" PointX="21.75" PointY="13.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectConstructionDetail" Width="1.5" PointX="5.25" PointY="8" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectEntry" Width="1.5" PointX="21.75" PointY="18.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectEntry_SharthaMemberDeatail" Width="1.5" PointX="8.25" PointY="116.125" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectGeneralDetail" Width="1.5" PointX="3" PointY="3" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectHistory" Width="1.5" PointX="5.25" PointY="4.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.ProjectType" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Shratha_Setup" Width="1.5" PointX="21.75" PointY="21.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Source_Setup" Width="1.5" PointX="3" PointY="83.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.Source_Sub_Type" Width="1.5" PointX="3" PointY="60.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.Source_Type_Setup" Width="1.5" PointX="3" PointY="42.875" />
+        <EntityTypeShape EntityType="PLANNINGModel.State" Width="1.5" PointX="4.5" PointY="90.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.State_Setup" Width="1.5" PointX="1.5" PointY="107.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Sub_Budget_Setup" Width="1.5" PointX="0.75" PointY="77.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.Sub_Work_Area_Setup" Width="1.5" PointX="3.75" PointY="26.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Target_Group_Setup" Width="1.5" PointX="22.75" PointY="0.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.ThekkaType" Width="1.5" PointX="6.75" PointY="94" />
+        <EntityTypeShape EntityType="PLANNINGModel.Unit_Ikai_Setup" Width="1.5" PointX="3.75" PointY="97.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.UserExtraInfo" Width="1.5" PointX="12" PointY="9.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.VariationDetail" Width="1.5" PointX="11.25" PointY="72.375" />
+        <EntityTypeShape EntityType="PLANNINGModel.Ward_Setup" Width="1.5" PointX="18" PointY="90.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.WardUser" Width="1.5" PointX="17.75" PointY="22.75" />
+        <EntityTypeShape EntityType="PLANNINGModel.Work_Area_setup" Width="1.5" PointX="1.5" PointY="26.25" />
+        <EntityTypeShape EntityType="PLANNINGModel.WorkAreaWiseBudgetAllocation" Width="1.5" PointX="10" PointY="14.625" />
+        <EntityTypeShape EntityType="PLANNINGModel.YojanaSetup" Width="1.5" PointX="6.75" PointY="96.5" />
+        <EntityTypeShape EntityType="PLANNINGModel.YojanaShrot" Width="1.5" PointX="9" PointY="96.125" />
+        <AssociationConnector Association="PLANNINGModel.FK_Action_Records_Controller_Records" />
+        <AssociationConnector Association="PLANNINGModel.FK_Action_Roles_Records_Action_Records" />
+        <AssociationConnector Association="PLANNINGModel.FK_Action_Roles_Records_Controller_Records" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_Source_Sub_Type" />
+        <AssociationConnector Association="PLANNINGModel.FK_Anumanit_Aaye_Source_Source_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="PLANNINGModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
+        <AssociationConnector Association="PLANNINGModel.FK_BankGuarantee_Bank_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_BidSecurity_Bank_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_BankGuarantee_BgType" />
+        <AssociationConnector Association="PLANNINGModel.FK_BankGuarantee_Consultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_BankGuarantee_YojanaSetup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Beneficiaries_Detail_Beneficiaries_Group_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_BhuktaniTaxDeduction_ContractBhuktani" />
+        <AssociationConnector Association="PLANNINGModel.FK_BhuktaniTaxDeduction_Karkati" />
+        <AssociationConnector Association="PLANNINGModel.FK_BidSecurity_YojanaSetup" />
+        <AssociationConnector Association="PLANNINGModel.FK_BidSecurityConsultant_BidSecurity" />
+        <AssociationConnector Association="PLANNINGModel.FK_BidSecurityConsultant_Consultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_BodharthForReport_YojanaSetup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Budget_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Sub_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Source_Sub_Type" />
+        <AssociationConnector Association="PLANNINGModel.FK_Budget_Entry_Source_Detail_Source_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Budget_Detail_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Sub_Budget_Setup_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_WorkAreaWiseBudgetAllocation_BudgetAllocation" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractConsultant_Consultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_JointVenture_Consultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_ProjectHistory_Consultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_District" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_Palika" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_State" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_ThekkaType" />
+        <AssociationConnector Association="PLANNINGModel.FK_Contract_YojanaSetup" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractBhuktani_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractConsultant_ContractConsultant" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractDocs_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractEmployee_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractThapDate_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_Meeting_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_Milestone_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_Pratibadhta_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_VariationDetails_Contract" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractBhuktani_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractBhuktani_Payment_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_ContractDocs_DocumentType" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Source_Type_Setup_Demand_NoDemand" />
+        <AssociationConnector Association="PLANNINGModel.FK_Department_Unit_Setup_Department_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_District_State_StateId" />
+        <AssociationConnector Association="PLANNINGModel.FK_Palika_District_DistrictId" />
+        <AssociationConnector Association="PLANNINGModel.FK_District_Setup_State_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Municipality_Setup_District_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_District_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Documents_ProjectConstructionDetails" />
+        <AssociationConnector Association="PLANNINGModel.FK_Documents_ProjectGeneralDetails" />
+        <AssociationConnector Association="PLANNINGModel.FK_Documents_ProjectHistory" />
+        <AssociationConnector Association="PLANNINGModel.FK_Employee_Post" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Executer_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Meeting_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_FiscalYearRecords" />
+        <AssociationConnector Association="PLANNINGModel.FK_Karyakram_Setup_Planning_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Karyakram_Setup_Project_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kriyakalap_Setup_Karyakram_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Karyakram_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Kharcha_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Source_Sub_Type" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kharcha_Entry_Source_Detail_Source_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kriyakalap_Setup_Planning_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Kriyakalap_Setup_Project_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Kriyakalap_Detail_Kriyakalap_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Source_Type_Setup_Loan_Grant" />
+        <AssociationConnector Association="PLANNINGModel.FK_Municipality_Setup_MunicipalityType_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Municipality_Setup_State_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Nirwachan_Chetra_Setup_Municipality_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Municipality_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Ward_Setup_Municipality_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Nirwachan_Chetra_Detail_Nirwachan_Chetra_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Organization_Detail_SetUp_Organiation_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Organization_Upabhokta_Member_List_Organization_Detail_SetUp" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Organization_Detail_SetUp" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Payment_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Payment_Record" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Sub_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Source_Sub_Type" />
+        <AssociationConnector Association="PLANNINGModel.FK_Payment_Record_Source_Detail_Source_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Contract_Financial_Payment_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_PlaningEntry_karkat_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Acceptance_BausiNo_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Budget_Acceptance_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Planning_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Project_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Shratha_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_State_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Unit_Ikai_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Work_Area_setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_ExtendedDate_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Additional_source_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Contract_BasicInfo_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Contract_Financial_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Beneficiaries_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Budget_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Kriyakalap_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Nirwachan_Chetra_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Source_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Ward_Detail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Technical_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_ProjectEntry_SharthaMemberDeatail_Planning_Entry" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Acceptance_BausiNo_Sub_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Planning_Source_Approval" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Source_Type_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Entry_Contract_Financial_Source_Detail_Sub_Budget_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Source_Detail_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Entry_Ward_Detail_Ward_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Planning_Setup_Project_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_UserExtraInfo_Post" />
+        <AssociationConnector Association="PLANNINGModel.FK_Project_Setup_Work_Area_setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_ProjectConstructionDetails_ProjectGeneralDetails" />
+        <AssociationConnector Association="PLANNINGModel.FK_ProjectGeneralDetails_ProjectGeneralDetails" />
+        <AssociationConnector Association="PLANNINGModel.FK_ProjectGeneralDetails_ProjectType" />
+        <AssociationConnector Association="PLANNINGModel.FK_Source_Sub_Type_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Source_Type_Setup_Source_Setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_Source_Type_Setup_Source_Sub_Type" />
+        <AssociationConnector Association="PLANNINGModel.FK_Sub_Work_Area_Setup_Work_Area_setup" />
+        <AssociationConnector Association="PLANNINGModel.FK_YojanaShrot_YojanaSetup" />
+        <AssociationConnector Association="PLANNINGModel.AspNetUserRoles" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

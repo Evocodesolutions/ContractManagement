@@ -1,0 +1,188 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.SourceSubTypeSetupViewModel
+
+<div class="row">
+
+    @*<div class="col-lg-4 col-md-6" id="selectSourceName">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Source_Id)
+            @Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetNewSourceName()" })
+            @Html.ValidationMessageFor(model => model.Source_Id, "", new { @class = "text-danger" })
+            <div class="input-group-btn">
+                <span data-toggle="modal" data-target="#setModalSourceName">
+                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ स्राेत थप्नुहोस्" data-toggle="tooltip" onclick="getNewSourceName()"><i class="glyphicon glyphicon-plus"></i></button>
+                </span>
+            </div>
+        </div>
+    </div>*@
+
+
+
+
+    <div class="col-lg-4 col-md-6">
+        @Html.LabelFor(model => model.Source_Id)
+        <div class="selectContainer input-group control-group">
+            @Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new{@class = "form-control",@required = "required"@*, @OnChange = "GetNewSourceName()"*@ })
+            <div class="input-group-btn">
+                <span data-toggle="modal" data-target="#setModalSourceName">
+                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ स्राेत थप्नुहोस्" data-toggle="tooltip" onclick="getNewSourceName()"><i class="glyphicon glyphicon-plus"></i></button>
+                </span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    @*<div class="col-lg-4 col-md-6 addNewSourceName">
+        <div class="form-group">
+            <label>नयाँ स्रोत राख्नुहोस्</label>
+            @Html.EditorFor(model => model.Source_Name_Nepali, new { htmlAttributes = new { @class = "form-control", @placeholder = "नयाँ स्रोत राख्नुहोस्" } })
+            @Html.ValidationMessageFor(model => model.Source_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            <label>उप स्रोत</label>
+            @Html.EditorFor(model => model.Source_Sub_Type_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Source_Sub_Type_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Source_Sub_Type_Name_English)
+            @Html.EditorFor(model => model.Source_Sub_Type_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Source_Sub_Type_Name_English, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status)
+           @Html.CheckBoxFor(model => model.Status, new { @class = "" })
+        @Html.ValidationMessageFor(model => model.Status)
+        </div>
+    </div>*@
+
+    <div class="clearfix"></div>
+   
+    </div>
+
+@* For Source *@
+<div class="modal fade" id="setModalSourceName" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">नयाँ स्राेत थप्नुहोस्</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getsourcename"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="reset" class="btn btn-info">Clear</button>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewSourceName">Save</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewSourceName() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetSourceView", "SourceSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getsourcename').empty();
+                $('#getsourcename').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script>
+
+    $('#setModalSourceName').on('click', '#AddNewSourceName', function () {
+        $('#setModalSourceName').modal('hide');
+       values = {
+           'Source_Name_Nepali': $('#Source_Name_Nepali').val(),
+       };
+
+       $.post("@Url.Action("GetSourceView", "SourceSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#Source_Id").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+
+
+    <script>
+    $(document).ready(function () {
+        $('.addNewSourceName').hide();
+    })
+
+    function GetNewSourceName() {
+        debugger;
+        var value = $('#Source_Id option:selected').val();
+
+        if(value==7)
+        {
+            $('.addNewSourceName').show();
+        }
+        else
+        {
+            $('.addNewSourceName').hide();
+        }
+
+        @*$.ajax({
+            url: '@Url.Action("GetNewSourceName", "SourceSubTypeSetup")',
+            type: 'GET',
+            data: {
+                id: value,
+            },
+            success: function (result) {
+
+            },
+            error: function () {
+            }
+        });*@
+    }
+
+    </script>
+
+
+

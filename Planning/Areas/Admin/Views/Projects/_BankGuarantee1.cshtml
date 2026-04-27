@@ -1,0 +1,79 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BankGuaranteeViewModel
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+
+
+<link href="~/SweetAlert/dist/sweetalert2.min.css" rel="stylesheet" />
+<script src="~/SweetAlert/dist/sweetalert2.min.js"></script>
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div class="row">
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.Bank_guarantee_Name)
+            @Html.TextBoxFor(model => model.Bank_guarantee_Name, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Bank_guarantee_Name, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.Amount)
+            @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.Bank_guarantee_Name)
+            @Html.TextBoxFor(model => model.Bank_guarantee_Name, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Bank_guarantee_Name, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.FromDate)
+            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.Todate)
+            @Html.TextBoxFor(model => model.Todate, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Todate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => Model.IssueDate)
+            @Html.TextBoxFor(model => model.IssueDate, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.IssueDate, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+</div>
+
+
+<script>
+
+    $('#FromDate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#Todate').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+
+
+</script>
+
+

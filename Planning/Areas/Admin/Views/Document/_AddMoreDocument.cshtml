@@ -1,0 +1,42 @@
+﻿
+@model Planning.Areas.Admin.Models.ContractManagementViewModel.DocumentViewModel
+@using Planning.Helpers
+
+
+@using (Html.BeginCollectionItem("List"))
+{
+    <div class="row" id="more">
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.ProjectGendetailId)
+        <div class="col-md-2">
+            @Html.DropDownListFor(model => model.DoucmentTypeId, Planning.Utility.CommonUtility.GetDocumentType(), "छान्नुहोस्", new { @class = "form-control", required = "required" })
+        </div>
+        <div class="col-md-6">
+            @Html.TextBoxFor(model => model.File, new { @class = "form-control", @type = "file" })
+            @Html.HiddenFor(model => model.ImagePath)
+        </div>
+        <div class="btn-delete col-md-1">
+            <div><a href='javascript:;' class="btn btn-danger btn-sm remove"><span class='fa fa-minus fa-1x'></span></a></div>
+        </div>
+        @if (Model.Id > 0)
+        {
+            <div class="col-lg-4 col-md-8">
+                <a href="@Url.Action("DownloadPlanningDocumentFiles", "Document", new { @pid = Model.ProjectGendetailId, @docId=Model.Id })" style="color:forestgreen"><i class="fa fa-download">&nbsp;</i> डाउनलोड गर्नुहोस्</a><span>&nbsp;&nbsp;</span>
+                <a href="@Url.Action("PreviewPlanningDocumentFile", "Document", new { @pid = Model.ProjectGendetailId, @docId = Model.Id })" target="_blank" style="color:cornflowerblue"> <i class="fa fa-file">&nbsp;</i> पूर्वावलोकन</a><span>&nbsp;&nbsp;</span>
+            </div>
+        }
+
+    </div>
+}
+@if (Model.Id > 0)  
+{
+    @Model.File  <h2>as</h2>
+}
+<p>&nbsp;</p>
+
+
+<script>
+    $(".remove").click(function () {
+        $(this).parents("#more").remove();
+    });
+</script>

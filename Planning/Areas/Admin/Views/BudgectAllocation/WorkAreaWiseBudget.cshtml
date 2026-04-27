@@ -1,0 +1,35 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.BudgetWorkAreaViewModel
+
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("BudgetWorkAreaViewModellist"))
+{
+    <div id="SourceFormgroup" class="SourceForm">
+        <div class="form-group">
+            @*<label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.WorkAreaId)</label>*@
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-8">@Html.LabelFor(model => model.WorkAreaId)@Html.DropDownListFor(model => model.WorkAreaId, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control Source_Id", @required = "required" }) </div>
+              @*      <div class="col-md-4">@Html.LabelFor(model => model.Amount)@Html.TextBoxFor(model => model.Amount, new { @class = "form-control Source_Sub_Type_Id", @required = "required" }) </div>*@
+                    <div class="col-md-4">@Html.LabelFor(model => model.AmountString)@Html.TextBoxFor(model => model.AmountString, new { @class = "form-control Source_Sub_Type_Id", @required = "required" }) </div>
+                    <div class="clearfix"></div>
+                </div>
+
+
+
+            </div>
+            <div class="btn-delete col-md-1">
+                <label>&nbsp;</label>
+                <div><a href='javascript:;' class="btn btn-danger btn-sm removesource"><span class='fa fa-minus fa-1x'></span></a></div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+}
+<script>
+
+  $(".removesource").click(function () {
+        $(this).parents("#SourceFormgroup").remove();
+    });
+</script>

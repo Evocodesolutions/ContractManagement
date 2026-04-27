@@ -1,0 +1,237 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractTab1ViewModel
+
+<div>
+    <h3 class="step_ttl">सम्झौता</h3>
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+    {
+        @Html.ValidationSummary()
+
+        <fieldset>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.HiddenFor(model => model.Id)
+                        @Html.DisplayNameFor(model => model.FiscalYearId)
+                        @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.SamjhautaNo)
+                        @Html.TextBoxFor(model => model.SamjhautaNo, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SamjhautaNo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ProjectId)
+                        @Html.DropDownListFor(model => model.ProjectId, Planning.Utility.CommonUtility.GetYojanaList(), "--छान्नुहोस्--", new { @class = "form-control", @onchange = "GetYojanaAmt()" })
+                        @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.EstimatedAmount)
+                        @Html.TextBoxFor(model => model.EstimatedAmount, new { @class = "form-control", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.EstimatedAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ThekkaNumber)
+                        @Html.TextBoxFor(model => model.ThekkaNumber, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ThekkaNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.BolpatraDate)
+                        @Html.TextBoxFor(model => model.BolpatraDate, new { @class = "form-control", @placeHolder = "____/__/__", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.BolpatraDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="position-relative form-group">
+                        @Html.DisplayNameFor(model => model.StateId)
+                        @Html.DropDownListFor(model => model.StateId, Planning.Utility.CommonUtility.GetProvinceList(), "--Select--", new { Onchange = "GetDistrict(this)", @class = "form-control state1", @id = "state" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="position-relative form-group">
+                        @Html.DisplayNameFor(model => model.DistrictId)
+                        @Html.DropDownListFor(model => model.DistrictId, Planning.Utility.CommonUtility.GetDistrict(), "--Select--", new { Onchange = "GetPalika(this)", @class = "form-control district1", @id = "district" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-4 col-6">
+                    <div class="position-relative form-group">
+                        @Html.DisplayNameFor(model => model.PalikaId)
+                        @Html.DropDownListFor(model => model.PalikaId, Planning.Utility.CommonUtility.GetVDC(Model.DistrictId), "--Select--", new { @class = "form-control palika1", @id = "palika" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.WardId)
+                        @Html.DropDownListFor(model => model.WardId, Planning.Utility.CommonUtility.GetAllWardList(), new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.WardId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ProjectAddress)
+                        @Html.TextBoxFor(model => model.ProjectAddress, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ProjectAddress, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ContractAmt)
+                        @Html.TextBoxFor(model => model.ContractAmt, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ContractAmt, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ProjectStartDate)
+                        @Html.TextBoxFor(model => model.ProjectStartDate, new { @class = "form-control", @placeHolder = "____/__/__", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ProjectStartDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ProjectEndDate)
+                        @Html.TextBoxFor(model => model.ProjectEndDate, new { @class = "form-control", @placeHolder = "____/__/__", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ProjectEndDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.ContractDate)
+                        @Html.TextBoxFor(model => model.ContractDate, new { @class = "form-control", @placeHolder = "____/__/__", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ContractDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        @Html.DisplayNameFor(model => model.Rahobar)
+                        @Html.TextBoxFor(model => model.Rahobar, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Rahobar, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        बोलपत्र दाता
+                        @Html.ListBoxFor(model => model.ConIds, Planning.Utility.CommonUtility.GetConsultantList(), new { @class = "form-control", })
+                    </div>
+                </div>
+
+                <br />
+                <div class="clearfix"></div>
+                <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                    <button type="submit" class="btn btn-success btnNext">सुरक्षित गर्नुहोस</button>
+                </div>
+            </div>
+        </fieldset>
+    }
+
+</div>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $("#ConIds").select2({
+        placeholder: "छान्नुहोस्",
+        allowClear: true
+    });
+     function GetYojanaAmt() {
+        var data = $("#ProjectId").val();
+        $.ajax({
+            url: "@Url.Action("GetYojanaAmt", "CommonAjax", new { area = "Admin" })",
+            type: 'GET',
+            contentType: "application/json; charset = utf-8",
+            data: { id: data },
+            success: function (r) {
+                debugger;
+                $('#EstimatedAmount').val(r);
+                $('#ContractAmt').val(r);
+            },
+            error: function () {
+                alert("error Calling Function");
+            }
+        });
+    }
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+
+    $('#BolpatraDate').nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+
+    $('#ContractDate').nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#ProjectStartDate').nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+
+    $('#ProjectEndDate').nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+
+<script>
+     function GetDistrict(e) {
+         var value = $('#state').val();
+         $.ajax({
+             url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+             data: { id: value },
+             dataType: "json",
+             type: "POST",
+             error: function () {
+                 alert("An error occurred.");
+             },
+             success: function (data) {
+                 var items = "";
+                 $.each(data, function (i, item) {
+                     items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                 });
+                  $("#district").html(items);
+             }
+         });
+    }
+
+    function GetPalika(e) {
+        var value = $("#district option:selected").val();
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                  $("#palika").html(items);
+            }
+        });
+    }
+</script>

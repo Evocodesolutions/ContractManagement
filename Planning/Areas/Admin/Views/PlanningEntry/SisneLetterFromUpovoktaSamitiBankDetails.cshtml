@@ -1,0 +1,195 @@
+﻿@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+@{
+    ViewBag.Title = "SisneLetterFromUpovoktaSamitiBankDetails";
+    int i = 1;
+}
+
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+    <style type="text/css" media="print">
+
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #333333 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                color: #333333 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading2 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading2 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading3 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading3 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            table tr.anusuchiBody {
+                background-color: #eeeeee !important;
+                border-color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+        }
+    </style>
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td width="20%"><img src="~/img/gov-logo.png" style="max-height:150px; max-width:100%;" /></td>
+            <td width="60%">
+                <h2><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong></h2>
+                <h1><strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[1] </strong></h1>
+                <h4><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] </strong></h4>
+            </td>
+                            <td width="20%">
+                                <img src="/img/FB_IMG_1591922305732.jpg" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" />
+
+                            </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td style="text-align:left">
+                <strong> प. सं. :  </strong>
+            </td>
+            <td style="text-align:right">
+                <strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[3] </strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:left">
+                <strong> च. नं. : </strong>
+            </td>
+            <td style="text-align:right">
+                <strong>
+                    मिति : @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.getNepaliDate(DateTime.Now.ToShortDateString()))
+                </strong>
+            </td>
+        </tr>
+    </table>
+    <div class="clearfix"></div>
+    <hr />
+    <h4> @Planning.Utility.CommonUtility.GetOrginationBankName(Convert.ToInt32(Model.Planning_Entry_Id)) </h4>
+    @*<h5> शाखा कार्यालय </h5>*@
+    <h5>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] |</h5>
+    <table width="100%" border="0" style="font-size:14px !important;" cellpadding="8">
+        <tr style="text-align:center">
+            <td> <h2><strong> विषय : <u>उपभोक्ता समितिको खाता सन्चालन सम्बन्धमा</u> </strong></h2> </td>
+        </tr>
+        <tr>
+            <td>
+                <span style="margin-left:30px;"></span>
+                प्रस्तुत विषयमा <strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong>
+                आर्थिक वर्ष <strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle())</strong> को स्वीकृत वार्षिक बजेट तथा कार्यक्रमबाट गाउँपालिकाको <strong>@Planning.Utility.CommonUtility.GetWardNameById(Model.WardID)</strong>
+                मा <strong>
+                    @if (Model.KaryakramId > 0)
+                    {
+                        <span>
+                            @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning) (@Planning.Utility.CommonUtility.GetKaryakramNameNepalibyID(Model.KaryakramId))
+                        </span>
+                    }
+                    else
+                    {
+                        @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning)
+                    }
+                </strong>
+                उपभोक्ता समिति <strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong> <strong>@Planning.Utility.CommonUtility.GetWardNameById(Model.WardID)</strong>
+                रुकुम (पूर्व) | को नाममा योजना कार्यान्वयन गर्ने प्रयोजनको लागि देहाय बमोजिम खाता सन्चलकहरुको संयुक्त दस्तखतबाट खाता सन्चालनको व्यवस्थाको लागि सिफारिश साथ अनुरोध छ |
+               
+            </td>
+        </tr>
+    </table>
+    <table border="1" style="margin-left:5%;">
+        <thead style="text-align:center;">
+            <tr>
+                <th>क्रम. स.</th>
+                <th>नाम थर </th>
+                <th>पद</th>
+                <th width="50%">दस्तखत</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.objOrganization_Detail_SetUpViewModel.SadashyaSamitiList)
+            {
+                if (item.Position != null)
+                {
+                    <tr>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                        <td>@item.Padadhikari_Name</td>
+                        <td>@Planning.Utility.CommonUtility.getmemberbyid(Convert.ToInt32(item.Position))</td>
+                        <td width="50%">@item.Remarks</td>
+                    </tr>
+                    i++;
+                }
+            }
+        </tbody>
+    </table>
+
+
+</div>
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>

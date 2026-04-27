@@ -1,0 +1,93 @@
+﻿@using Planning.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "प्रयोगकर्ता लगइन";
+}
+
+
+    <div class="header-title">
+        <div class="col-md-4">
+            <img src="~/img/nepal.gif" height="60px" class="pull-right"/>
+        </div>
+        <div>
+            <h1 style="padding-left:30%; color:white">योजना प्रबन्ध प्रणाली</h1>
+        </div>
+    </div>
+
+    <hr />
+<br /><br /><br />
+    <h3 style="padding-left:30%; color:white">@ViewBag.Title</h3>
+    <br />
+
+    <div class="row" style="padding-left:30%;">
+        <div class="col-md-8">
+            <section id="loginForm">
+                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                    @Html.AntiForgeryToken()
+
+                    @*<hr />*@
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label", @style = "color:white" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder= "प्रयोगकर्ताको इमेल " })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label", @style = "color:white" })
+                        <div class="col-md-10">
+                            <span class="add-on">
+                                <i class="fa fa-envelope"></i>
+                            </span>
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "प्रयोगकर्ताको पासवर्ड" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+</div>
+                    </div>
+
+                    
+
+                    @*<div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <a href="@Url.Action("ForgotPassword","Account")" style="color:red">पासवर्ड भुल्नुभयो ?</a>
+                            </div>
+                        </div>*@
+
+
+                    @*<div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <div class="checkbox">
+                                    @Html.CheckBoxFor(m => m.RememberMe)
+                                    @Html.LabelFor(m => m.RememberMe)
+                                </div>
+                            </div>
+                        </div>*@
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="लगइन गर्नुहोस्" class="btn btn-info" />
+                        </div>
+                    </div>
+                    @*<p>
+                            @Html.ActionLink("नयाँ प्रयोगकर्ता दर्ता गर्नुहोस्", "Register")
+                        </p>*@
+                    @* Enable this once you have account confirmation enabled for password reset functionality
+                        <p>
+                            @Html.ActionLink("Forgot your password?", "ForgotPassword")
+                        </p>*@
+                }
+            </section>
+        </div>
+        @*<div class="col-md-4">
+                <section id="socialLoginForm">
+                    @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+                </section>
+            </div>*@
+    </div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

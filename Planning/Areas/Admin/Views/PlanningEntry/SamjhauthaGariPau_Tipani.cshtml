@@ -1,0 +1,331 @@
+﻿
+
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<style>
+    .cotract_letter {
+        border: 1px solid #ccc;
+        margin: 30px 0px;
+        padding: 30px;
+    }
+
+        .cotract_letter header-sec img {
+            max-width: 100%;
+            max-height: 100px;
+        }
+
+    .header-section h1 {
+        font-size: 72px;
+        letter-spacing: 5px;
+    }
+
+    .header-section h2 {
+        font-size: 48px;
+    }
+
+    .header-section h3, .subject h3 {
+        font-size: 36px;
+    }
+
+    .header-section h4 {
+        font-size: 30px;
+        margin-top: 15px;
+    }
+
+    .header-section h1, .header-section h2, .header-section h3,
+    .header-section h4, .subject h3, .letter_footer h3, .letter_content h4 {
+        font-weight: 600;
+    }
+
+    .subject h3 {
+        margin-top: 60px;
+    }
+
+    .letter_footer {
+        margin-top: 60px;
+    }
+
+        .letter_footer, .letter_footer strong, .letter_content {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+            .letter_footer ul {
+                margin-top: 15px;
+            }
+
+                .letter_footer ul li {
+                    list-style-type: none;
+                }
+
+                    .letter_footer ul li span {
+                        padding-left: 20px;
+                        vertical-align: middle;
+                        display: inline-block;
+                        position: relative;
+                        margin-top: -14px;
+                    }
+
+    .personName {
+        border-style: none;
+    }
+
+        .personName:hover {
+            border-style: none;
+        }
+
+        .personName:focus {
+            border-style: none;
+        }
+
+    .btn.btn-primary.pull-right {
+        margin-top: 15px;
+        margin-right: 15px;
+    }
+
+    .table tbody > tr {
+        border: none !important;
+    }
+
+    .table tr td {
+        border: none !important;
+        border-color: #f9f9f9 !important;
+        padding: 0px;
+    }
+
+    @@media print {
+        .table tr td {
+            border: none !important;
+            border-color: #fff !important;
+            padding: 0px !important;
+        }
+
+        .table tbody > tr {
+            border: none !important;
+        }
+
+        .table, .table tbody > tr, td {
+            border: 0 !important;
+        }
+    }
+</style>
+
+
+
+
+<div class="container">
+    @*<input type="button" id="planningentry_@Model.Planning_Entry_Id" class="btn btn-primary pull-right karyadeshapproval" value="कार्यदेश स्वीकृत गर्नुहोस" formtarget="_blank" style="background:#3c8dbc" />*@
+
+    @*@if (Model.isverified == true)
+        {*@
+    <input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+    @*}*@
+
+    <div class="cotract_letter" id="printdiv">
+
+        <style>
+            .table tbody > tr {
+                border: none !important;
+            }
+
+            .table tr td {
+                border: none !important;
+                border-color: #f9f9f9 !important;
+                padding: 0px !important;
+            }
+
+            @@media print {
+                .table tr td {
+                    border: none !important;
+                    border: 0 !important;
+                    border-color: #fff !important;
+                    padding: 0px !important;
+                }
+
+                .table tbody > tr {
+                    border: none !important;
+                    border: 0 !important;
+                }
+
+                .table, .table tbody > tr, td {
+                    border: none !important;
+                    border: 0 !important;
+                }
+            }
+        </style>
+
+        <table class="table" border="0" style="border:0px !important;" cellpadding="0" cellspacing="0">
+            <tbody>
+                <tr>
+                    @*<td rowspan="2" style="border:none !important; border:0px !important;">
+                        <img src="~/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                    </td>
+
+                    <td rowspan="4" style="text-align:center; border:none !important; border:0px !important;">
+                        <h1 style="font-weight:bold; font-size:30px;">@Model.Organization_Name</h1>
+                        <h2 style="font-weight:bold; font-size:24px; margin-top:0px;">@Model.Organization_Type </h2>
+                        <h3 style="font-weight:bold; font-size:18px; margin-top:0px;"> @Model.District_Name </h3>
+                        <h4 style="font-weight:bold; font-size:14px;">@Model.State_Country</h4>
+                    </td>*@
+                    <td style="border:none !important; border:0px !important;">
+                        <img src="" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" />
+                    </td>
+
+                </tr>
+                <tr>
+                    <td style="border:none !important; border:0px !important;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td style="border:none !important; border:0px !important;"><p><h5><strong></strong></h5></p></td>
+                    <td style="border:none !important; border:0px !important;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td style="border:none !important; border:0px !important;"><p><h5><strong></strong></h5></p></td>
+                    <td style="border:none !important; border:0px !important;">
+                        @{ var date = DateTime.Now;
+                            var currentEnglishDate = date.ToShortDateString();
+                            var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+                        }
+                        <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;"><strong>मितिः @Planning.Utility.CommonUtility.GetSamjhauthaGariPaudate(Model.Planning_Entry_Id ?? 0)</strong></p>
+                    </td>
+                </tr>
+                <tr>
+
+                    <td colspan="1" style="font-size:16px; border:none !important;"><b style="margin-top:10px; display:block;">श्रीमान प्रमुख प्रशसकीय  अधिक्र्ट ज्यु</b></td>
+                </tr>
+                <tr>
+                    <td colspan="1" style=" font-size:16px; border:none !important;"><b style="margin-top:10px; display:block;">@Model.Organization_Name @Model.Organization_Type </b></td>
+                </tr>
+                <tr>
+                    <td colspan="1" style=" font-size:16px; border:none !important;"><b style="margin-top:10px; display:block;">@Model.District_Name |</b></td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="text-align:center; font-size:24px; border:none !important;"><b style="margin-top:10px; display:block;"><u>विषय: सम्झौता गरि पाउ भनने सम्बनधमा । </u> </b></td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+        <table class="table" border="0" style="border:0px !important;" cellpadding="0" cellspacing="0">
+            <tbody>
+                <tr>
+                    <td style="margin-top:0px;">
+                        <h4 style="margin-bottom:0px;">  &nbsp;&nbsp;</h4><br />
+                        <h4 style="margin-bottom:0px; margin-top:0px !important;">&nbsp;<strong></strong>&nbsp;&nbsp;</h4>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+
+                        <p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:16px; padding-top:15px; text-align:justify !important;">
+                            प्रस्तुत बिषयमा एस <strong>@Model.Organization_Name</strong> अन्तर्गत वडा न.      @if (Model.PlaningEntTypess == "O")
+                            {
+                                <strong>
+                                    @Planning.Utility.CommonUtility.GetWardNameById(@Model.WardID)
+                                </strong>
+                            }
+                            else if (Model.PlaningEntTypess == "N")
+                            {
+                                foreach (var item in ViewBag.wardlist)
+                                {
+                                    <span>
+                                        <strong>
+
+                                            @Planning.Utility.CommonUtility.GetWardNameById(@item.Ward_Id) &nbsp; &nbsp;
+                                        </strong>
+                                    </span>}
+                            }
+
+                            को <strong>
+                                @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(@Model.palnning) &nbsp;&nbsp;
+                            </strong>    @if (@Model.KaryakramId > 0)
+                            {
+                                <span>
+                                    (
+                                </span>
+                                <strong>
+                                    @Planning.Utility.CommonUtility.GetKaryakramNameNepalibyID(@Model.KaryakramId)
+
+                                </strong>
+                                <span>
+                                    )
+                                </span>
+                            } योजना निर्माण /मर्मत सुधारको लागि रकम  रु। <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.Amount.ToString("#,##0.00")) </strong> विनियोजन भएकोले उक्त रकमबाट उल्लेखित योजना/ निर्माण /मर्मत सुधार कार्यकम संचालन गर्न उपभोक्ता समिति गठन भई निर्णय समेत भएकोले सम्झौथाको लागि भेलाको प्रतिलिपि
+                            ,  समिति बैठकको निर्णय प्रतिलिपि , समितिका पदाधिकारीको नागरिकताको प्रमाण पत्रको प्रतिलिपि ,
+                            वडाको सिफारिस  पत्र समेतक कगजाताहरु संकलन राखी  पेश गरेको छु ,सम्झौता गराई  दिनु अनिरोध छ।
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="text-align: ifnte">
+
+
+
+        </div>
+
+
+        <br />
+        <br />
+        <br />
+        <table class="table" border="0" style="border:0 !important; width:100%;">
+            <tbody>
+                <tr>
+                    <td> &nbsp; </td>
+                    <td> &nbsp; </td>
+
+                    <td style="font-size:16px; text-align:right;">
+                        निवेदक &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    </td>
+                </tr>
+                <tr>
+                    <td> &nbsp; </td>
+                    <td> &nbsp; </td>
+                    <td style="font-size:16px; text-align:right;"><br />
+                        नाम :- .................................................
+                    </td>
+                </tr>
+                <tr style="">
+                    <td> &nbsp; </td>
+                    <td> &nbsp; </td>
+                    <td style="font-size:16px; text-align:right; margin-bottom:50px;">
+                        पद :- .................................................
+                    </td>
+                </tr>
+                <tr>
+                    <td> &nbsp; </td>
+                    <td> &nbsp; </td>
+                    <td style="font-size:16px; text-align:right;">
+                        हस्ताक्षर :- .................................................
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+        <div class="clearfix"></div>
+    </div>
+
+</div>
+
+
+}
+
+<script language="javascript" type="text/javascript">
+        function printDiv(divID) {
+            var divElements = document.getElementById(divID).innerHTML;
+            var oldPage = document.body.innerHTML;
+            document.body.innerHTML =
+                "<html><head><title></title></head><body>" +
+                divElements + "</body>";
+            window.print();
+            document.body.innerHTML = oldPage;
+        }
+</script>

@@ -1,0 +1,184 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    @@media print {
+        .paraStyle {
+            margin: 0 30px 0 90px;
+        }
+
+        .printpage {
+            width: 26cm;
+            padding: 0cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+        }
+
+        p {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            @Html.Partial("_HeaderWithLogo")
+
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FiscalYearName)
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                च.न.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;">
+                            <strong>मितिः <b class="ViewPrintDate"></b> </strong>
+                            </p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>म्याद थप गरिएको सम्बन्धमा</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p><b> श्री @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) </b></p>
+                    <p><b>  @Model.ConsultantList.Select(x => x.Address).FirstOrDefault() </b></p>
+                    <br />
+                    <p style="text-align: justify; line-height: 28px">
+                        प्रस्तुत विषयमा तहा बोलपत्र दाताको मिति <b> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate) </b>   को निवेदन
+                        अनुसार कार्यालयको मिति <b> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThapDateList.OrderByDescending(x=> x.NirnayDateEng).Select(x=> x.NirnayDate).FirstOrDefault()) </b> गतेको निर्णय बमोजिम सम्झौतामा
+                        उल्लेखित बाँकी कार्यहरू सम्पन्न गर्ने गरी मिति <b> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThapDateList.OrderByDescending(x => x.ThapDateEng).Select(x => x.ThapDate).FirstOrDefault()) </b>
+                        गते सम्म भित्र कार्य सम्पन्न गर्ने श्री @Model.ThapDateList.OrderByDescending(x => x.ThapDateEng).Select(x => x.NirnayAdikari).FirstOrDefault() मार्फत म्याद थप गरिएको व्यहोरा अनुरोध छ । उक्त अवधि भित्र कार्य सम्पन्न गरी भुक्तानीको
+                        लागी कार्यालयमा निवेदन पेश गर्नु हुन अन्यथा नियामानुसार भइ जाने समेत
+                        जानकारी गराइन्छ ।
+                    </p>
+                    <br />
+
+                    <p class="text-right">
+                        <b>@Model.SwikritGarne.Name</b>
+                    </p>
+                    <p class="text-right">
+                        <b>
+                            @Model.SwikritGarne.Post
+                        </b>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-12 col-12" style="font-size: 16px; line-height: 32px" id="BodharthViewDiv">
+                <p><b>वोधार्थः</b></p>
+            </div>
+        </div>
+    </div>
+</div>

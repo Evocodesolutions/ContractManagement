@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Planning.Models.ControllerActionName>
+
+@{
+    ViewBag.Title = "Index";
+}
+<style>   
+    .table{
+        margin-right:10px;
+        background-color:grey;
+        width:800px;
+        color:black;
+    }
+</style>
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Controller)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Action)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.Attributes)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ReturnType)
+        </th>*@
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Controller)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Action)
+        </td>
+        @*<td>
+            @Html.DisplayFor(modelItem => item.Attributes)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ReturnType)
+        </td>*@
+    </tr>
+}
+
+</table>

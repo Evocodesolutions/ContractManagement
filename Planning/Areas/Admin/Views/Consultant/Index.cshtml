@@ -1,0 +1,130 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ConsultantViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+    var value = "";
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बोलपत्र दाता सेटअप </li>
+    </ul>
+</div><!-- breadcrumb -->
+
+@if (TempData["SuccessMsg"] != null)
+{
+    <script>alert("@TempData["SuccessMsg"]");</script>
+}
+
+@if (TempData["Msg"] != null)
+{
+    <script>alert("@TempData["Msg"]");</script>
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>बोलपत्र दाता </h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ राख्नुहोस", "Createconsultant", null, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>SN</th>
+                            <th>@Html.DisplayNameFor(model => model.Name)</th>
+                            @*<th>JointVenture</th>*@
+                            <th>@Html.DisplayNameFor(model => model.MainPerson)</th>
+                            <th>@Html.DisplayNameFor(model => model.Address)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContactNumber)</th>
+                            <th>@Html.DisplayNameFor(model => model.Email)</th>
+
+                            <th>
+                                कार्य
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        @foreach (var item in Model.ConsultantList)
+                        {
+                            <tr>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString())
+                                </td>
+                                @*<td>
+                                    @item.JointVentureList
+                                </td>*@
+                                <td>
+                                    @item.Name
+                                </td>
+                                <td>
+                                    @item.MainPerson
+                                </td>
+                                <td>
+                                    @item.Address
+                                </td>
+                                <td>
+                                    @item.ContactNumber
+                                </td>
+                                <td>
+                                    @item.Email
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("CreateConsultant", "Consultant", new { id = item.Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-primary btn-sm" title="Details" href="@Url.Action("Details", "Consultant", new { id = item.Id })"><i class="fa fa-list-alt"></i> विवरण</a>
+
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @* For WorkArea *@
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">अफिस विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

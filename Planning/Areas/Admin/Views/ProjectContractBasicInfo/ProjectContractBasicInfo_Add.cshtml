@@ -1,0 +1,118 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.ProjectContractBasicInfoViewModel
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<link href="~/css/NepaliDatePicker.css" rel="stylesheet" />
+<script src="~/Scripts/NepaliDatePicker.js"></script>
+<style>
+    .hidden {
+        display: none !important;
+    }
+</style>
+<div class="panel panel-default">
+    <div class="panel-heading"><h4>@(ViewBag.edit != null ? "परियोजना अनुबंध मूल जानकारी सच्याउनुहोस्" : "परियोजना अनुबंध मूल जानकारी राख्नुहोस")</h4></div>
+    <div class="panel-body">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Entry_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Planning_Entry_Id, Planning.Utility.CommonUtility.GetPlanningEntry(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Planning_Entry_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Organization_Detail_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Organization_Detail_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contract_Type_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Contract_Type_Id, Planning.Utility.CommonUtility.GetContractType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Contract_Type_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Start_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Start_Date, new { htmlAttributes = new { @class = "form-control", id = "start-date-form", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.Start_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.End_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.End_Date, new { htmlAttributes = new { @class = "form-control", id = "end-date-form", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.End_Date, "", new { @class = "text-danger" })
+            </div>
+        </div><div class="clearfix"></div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contract_Name_Nepali, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Contract_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contract_Name_Nepali, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contract_Name_English, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Contract_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contract_Name_English, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contract_Number, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Contract_Number, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contract_Number, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <button type="submit" class="btn btn-success btn-sm">सुरक्षित गर्नुहोस</button>&nbsp;@Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-sm btn-warning" })
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        dynamicDatePicker(".end-date-picker", "#end-date-form");
+        dynamicDatePicker(".start-date-picker", "#start-date-form");
+
+    });
+
+    function dynamicDatePicker(datePickerClass, datePickerForm) {
+        $(datePickerClass).nepaliDatePicker({
+            //dateFormat: "%D, %M %d, %y",
+            dateFormat: "%M %d, %y",
+            closeOnDateSelect: true,
+            //minDate: "सोम, जेठ १०, २०७०",
+            //maxDate: "मंगल, जेठ ३२, २०७९"
+        });
+        $(datePickerClass).on("dateSelect", function (event) {
+            eventLog(event);
+        });
+        function eventLog(event) {
+            var datePickerData = event.datePickerData;
+            var outputData = {
+                "type": event.type,
+                "message": event.message,
+                "datePickerData": datePickerData
+            };
+            var output = '<p><code>▸ ' + JSON.stringify(outputData) + '</code></p>';
+            var endDateValue = calendarFunctions.getAdDateByBsDate(datePickerData.bsYear, datePickerData.bsMonth, datePickerData.bsDate);
+            var day = ("0" + endDateValue.getDate()).slice(-2);
+            var month = ("0" + (endDateValue.getMonth() + 1)).slice(-2);
+            var exactDate = endDateValue.getFullYear() + "-" + (month) + "-" + (day);
+            $(datePickerForm).val(exactDate);
+        }
+    }
+</script>

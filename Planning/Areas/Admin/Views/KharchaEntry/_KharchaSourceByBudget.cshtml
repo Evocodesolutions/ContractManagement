@@ -1,0 +1,14 @@
+﻿@model Planning.Areas.Admin.Models.KharchaEntryViewModel.KharchaEntryViewModel
+
+<div class="table">
+    <table class="table table-bordered table-hover table-striped">
+        <tr>
+            @foreach (var item in Model.KharchaSourceList)
+            {
+
+                @Html.Partial("_KharchaSource", item)
+
+            }
+        </tr>
+    </table>
+</div>

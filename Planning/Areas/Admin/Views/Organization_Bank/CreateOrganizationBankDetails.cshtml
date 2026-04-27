@@ -1,0 +1,66 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Orgination_Bank_DetailsViewModel
+
+@{
+    ViewBag.Title = "CreateOrganizationBankDetails";
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">प्रविष्टि योजना सच्याउनुहोस्</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">प्रविष्टि योजना सच्याउनुहोस् </h3>
+
+                            @using (Html.BeginForm())
+                            {
+                                @Html.AntiForgeryToken()
+
+                                <div class="form-horizontal">
+                                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                                    @Html.HiddenFor(model => model.Orgination_Bank_Id)
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Orgination_Bank_Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.Orgination_Bank_Name, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.Orgination_Bank_Name, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    
+                                    <div class="form-group">
+                                        <div class="col-md-10" style="text-align:center;">
+                                            <input type="submit" value="सुरक्षित गर्नुहोस" class="btn btn-success" />
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,59 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.ProjectSetupViewModel
+
+@*<fieldset>*@
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Work_Area_ID)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.DropDownListFor(model => model.Work_Area_ID, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Work_Area_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Project_Name_Nepali)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Project_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Project_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Project_Name_Englsih)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Project_Name_Englsih, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Project_Name_Englsih, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Project_Code)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Project_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Project_Code, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Status)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.CheckBox("Status", new { @class = "" })
+            @Html.ValidationMessageFor(model => model.Status)
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+        </div>
+    </div>*@
+
+@*</fieldset>*@
+
+

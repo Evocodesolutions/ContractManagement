@@ -1,0 +1,63 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractDocViewModel
+@{
+    ViewBag.Title = "InsertContractDocs";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">Docs</li>
+    </ul>
+</div>
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <h3 class="step_ttl">@Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId) Docs</h3>
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                        {
+                            @Html.ValidationSummary()
+
+                            <fieldset>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6" hidden>
+                                        <div class="form-group">
+                                            @Html.HiddenFor(model => model.Id)
+                                            @Html.HiddenFor(model => model.ContractId)
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.DocTypeId)
+                                            @Html.DropDownListFor(model => model.DocTypeId, Planning.Utility.CommonUtility.GetDocumentType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-2 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.Docs)
+                                            @Html.TextBoxFor(m => m.DocsFile, new { type = "file", @class = "form-control", @placeholder = "छान्नुहोस", accept = ".jpg, .jpeg, .png" })
+                                            @Html.ValidationMessageFor(model => model.DocsFile, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="clearfix"></div>
+                                    <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                        <button class="btn btn-primary btn-sm" onclick="history.back()" style="text-align:right;"><span class="fa fa-arrow-left"></span> पछाडि फर्कनुहोस्</button>
+                                        <button type="submit" class="btn btn-success btnNext">सुरक्षित गर्नुहोस</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

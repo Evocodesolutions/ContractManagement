@@ -1,0 +1,25 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BodharthForReportViewModel
+@using Planning.Helpers
+
+<div class="newRow">
+    @using (Html.BeginCollectionItem("BodharthForReportList"))
+    {
+        <div class="row">
+            <div class="col-lg-5 col-md-5">
+                <div class="form-group">                   
+                    @Html.HiddenFor(model => Model.Id)
+                    @*@Html.LabelFor(model => Model.Name)*@
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @required = "required"})
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="btn-delete col-lg-1 col-md-1">
+                <button type="button" onclick="RemoveRow(this, '@Model.Id')" class="btn btn-danger btn-sm"><span class='fa fa-trash-o fa-1x'></span></button>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+
+    }
+
+</div>
+

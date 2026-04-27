@@ -1,0 +1,88 @@
+﻿
+@model Planning.Areas.Admin.Models.BudgetEntryViewModel.BudgetEntryViewModel
+
+
+
+
+
+              
+
+
+@{
+    decimal i = 00;
+}
+
+
+             <div class="asd">
+                 <table class="table table-bordered table-condensed table-hover table-striped" >
+                     <thead>
+                         <tr class="success">
+                             @*<th>क्र.स.</th>*@
+                             <th>@Html.DisplayNameFor(model => model.FiscalYearRecord)</th>
+                             <th>@Html.DisplayNameFor(model => model.BudgetName)</th>
+                             <th>@Html.DisplayNameFor(model => model.SubBudgetName)</th>
+                             <th>@Html.DisplayNameFor(model => model.ChaluPunji)</th>
+                             <th>@Html.DisplayNameFor(model => model.Amount)</th>
+
+                         </tr>
+                     </thead>
+                     <tbody>
+                         @foreach (var item in Model.BudgetEntryViewModelList)
+                         {
+                             <tr>
+                                 @*<td>@i</td>*@
+                                 <td>@Html.DisplayFor(modelItem => item.FiscalYearRecord)</td>
+                                 <td>@Html.DisplayFor(modelItem => item.BudgetName)</td>
+                                 <td>@Html.DisplayFor(modelItem => item.SubBudgetName)</td>
+                                 <td>
+                                     @if (item.Chalu_Punji == 1)
+                                     { <span>चालु्</span>}
+                                     else
+                                     { <span>पुँजि</span>}
+                                 </td>
+                                 <td>@Html.DisplayFor(modelItem => item.Amount)</td>
+
+                             </tr>
+                             //i++;
+                             i = i + Convert.ToDecimal(item.Amount);
+                         }
+                         <tr>
+                             <td></td>
+                             <td> </td>
+                             <td> </td>
+                             <td>
+                                <strong>
+                                    कुल
+                                 </strong> 
+                             </td>
+                             <td>@i</td>
+                         </tr>
+                     </tbody>
+                 </table >
+             </div>
+
+
+               
+  
+
+
+
+@*<div class="modal fade" id="myModalBudget" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Modal Header</h4>
+                </div>
+                <div class="modal-body">
+                    <p>Some text in the modal.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+
+

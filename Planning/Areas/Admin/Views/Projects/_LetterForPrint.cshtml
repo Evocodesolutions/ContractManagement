@@ -1,0 +1,343 @@
+﻿@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+<div class="tab-content">
+    @*@Html.LabelFor(x=>x.End_Date) @Model.End_Date*@
+    <div class="tab-pane fade in active" id="fiscalYearRecord">
+        <input type="button" class="btn btn-primary pull-right" value="सम्झौता प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+        <div class="main-content" id="printdiv">
+
+
+
+
+            <div class="header-section">
+                <table class="table" border="0" style="border:0px !important; margin-top: 0px;margin-bottom: 0px;" cellpadding="0" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td width="20%" style="border:none !important; border:0px !important;">
+                                <img src="/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                            </td>
+                            <td width="60%" style="text-align:center; border:none !important; border:0px !important;">
+                                <h2 style="margin-bottom: 8px; margin-top: 17px;">चाैरपाटी गाउँपालिका</h2>
+                                <h3 style="margin-top: 0px; margin-bottom: 3px;">गाउँ कार्यपालिकाकाे कार्यालय</h3>
+                                <h4 style="margin-top: 0px; margin-bottom: 3px;">चाैरपाटी अछाम</h4>
+                                <h5 style="margin-top: 0px; margin-bottom: 0px;">सुदुरपश्चिम  प्रदेश, नेपाल</h5>
+                            </td>
+                            <td width="20%" style="border:none !important; border:0px !important;">
+                                <img src="/img/nagarpalika_logo.jpg" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-md-12">
+                <div style="text-align:center; font-weight:bold;">
+                    <h4 style="text-align:center; font-weight:bold; margin-top:10px;">विषय: योजना सम्झौता ।</h4>
+                </div>
+            </div>
+            <div class="letter_content">
+                <p style="letter-spacing:1px; line-height:22px; font-weight:500; font-size:12px; text-align:justify;">
+                    &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; चाैरपाटी गाउँपालिकाको आ.ब.  &nbsp;&nbsp;<strong>०७५/०७६</strong>&nbsp;&nbsp; को स्वीकृत वजेट, नीति कार्यक्रम/मिति &nbsp;&nbsp;<strong>
+                        <span> २०७५-१०-१५</span>
+                    </strong>&nbsp;&nbsp; को न.पा.को
+                    निर्णय नं. ........अनुसार चाैरपाटी गाउँपालिका वडा नं. &nbsp;&nbsp;<strong>
+                        <span> १</span>
+                    </strong>&nbsp;&nbsp; स्वीकृत &nbsp;&nbsp;<strong>
+                        <span>तावाताल निर्माण</span>
+                    </strong>&nbsp;&nbsp; गर्ने योजना/कार्यक्रम अनुसार यस कार्यालय र &nbsp;&nbsp;<strong>सगरमाथा कन्स्ट्रक्सन</strong>&nbsp;&nbsp;
+                    उपभोक्ता समिति बीच तपसिल बमोजिमको शर्तमा रही उक्त योजना/कार्यक्रम कार्यान्वयन गर्न सम्झाेेता गरिएको छ ।
+                </p>
+            </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:18px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:0px; margin-bottom:0px;">तपसिल</b> </div>
+                </div>
+            </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;font-weight:bold;">
+                        <b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">चाैरपाटी गाउँपालिका कार्यालय र उपभोक्ता समिति बीचको सम्झौता</b>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">आर्थिक वर्षः<span> ०७५/०७६ </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        वजेट श्रोत: <span>वितिय समानिकरण </span>
+                    </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        वडा स्तरिय/नगर स्तरिय:  <span> वडा स्तरिय</span>
+                    </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">वडा नं.:<span> १ </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        कार्यक्षेत्र: <span>पूर्वाधार</span>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                सम्झौता गर्ने संस्थाको नामः सगरमाथा कन्स्ट्रक्सन
+            </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">१. सम्झौत गर्ने पक्ष र आयोजनाः</b> </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(क) उपभोक्त समिति /समुदायमा आधारीत संस्था /गेेर सरकारी संस्थाको विवरण : सम्झौता गर्ने संस्थाको प्रतिनिधीको,</b> </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१. नामः <span> ए </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२. पदः <span> अध्यक्ष </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३. ठेगानाः <span> खाेटाङ</span></div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(ख) आयोजनाको विवरणः</b> </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१. नामः <span> तावाताल निर्माण </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२. स्थानः <span> साकेला ३ </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३. उदेश्य: <span> ताल निर्माण गर्ने </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४. आयोजना स्वीकृत गर्ने निकायः <span>  </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        ५.आयोजना शुरु हुने मितिः <span> २०७५-१०-२० </span>
+                    </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        ६.आयोजना सम्पन्न हुने मितिः <span> २०७५-१२-२० </span>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">(क) लागत अनुमान रुः <span> 200000</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">(ख) लागत व्यहोर्ने श्रोतहरुः <span></span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१. नेपाल सरकार <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२. नगरपालिकावाट <span> रु.200000 </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३. प्रदेश <span> रु. </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४. गेेर सरकारी संघ संस्थाबाट <span> रु. </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">५. समुदायमा आधारित संस्थाबाट <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">६. विदेशी दातृ संघ संस्थाबाट <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">७. उपभोक्ता समितिवाट नगद <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">श्रमदान <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">८. अन्यवाट <span> रु.</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>जम्मा रु. <span id="TotalSum"></span></b></div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">२. आयोजनावाट लाभान्वित हुने (प्रतिशतमा):</b> </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१. घर संख्याः <span> 200 </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२. जनसंख्याः <span> महिला:- 1600 जना</span>&nbsp;&nbsp;&nbsp;<span>पुरुष:- 1800 जना</span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३. समुदायः <span> </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४. अन्यः- समुदायमा आधारीत / गेेर सरकारी संस्थाः <span> </span></div>
+
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="clearfix"></div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">३. उपभोक्त समिति /गैर सरकारी संस्था /समुदायमा आधारीत संस्था सम्बन्धि विवरण :</b> </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                        <b>(क) समिति गठन भएको मितिः</b> <span>२०७५-१०-०१</span>
+                    </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(ख) पदाधिकारीको नाम र ठेगानाः</b> </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१. अध्यक्षः <span> ए </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२. सचिवः <span> बि </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३. कोषाध्यक्षः <span> सि</span></div>
+
+
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४. सदस्य: <span> डि</span></div>
+
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(ग) समिति गठन गर्दा उपस्थित लाभान्वितको संख्याः</b> <span>२००</span> </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(घ) समिति गठन गर्दा अनुपस्थित लाभान्वितको संख्याः</b> <span>४०</span> </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">४. आयोजना सञ्चालन सम्वन्धित अनुभवः</b> </div>
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">५. उपभोक्त समिति समिदायमा आधारित संस्था गैर सरकारी संस्थाले प्राप्त गर्ने किस्ता विवरणः</b> </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">कन्टिजेनसी वापत कट्टिहुने रकम ५ % : <span> १०००० </span></div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">मर्मत सम्भार कोष वापत कट्टिहुने रकम ० % : <span> ० </span></div>
+
+
+
+
+                </div>
+                <div class="clearfix"></div>
+            </div>
+
+            <div class="col-lg-12 col-md-12  body-section" style="font-size:12px; font-weight:500; padding:0px 30px;">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>किस्ता क्रम</th>
+                            <th>मिति</th>
+                            <th>किस्ता रकम</th>
+                            <th>निर्माण सामाग्री</th>
+                            <th>कैफियत</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>पहिलो</td>
+                            <td>
+                                <span>२०७५-१०-१५</span>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>दोश्राे</td>
+                            <td>
+                                <span>२०७५-१०-१५</span>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>तेश्रो</td>
+                            <td>
+                                <span>२०७५-११-१५</span>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold; text-align:center"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">सम्झौताका शर्तहरुः</b> </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">उपभोक्ता समितिको जिम्मेवारी तथा पालना गरिने शर्तहरु : </b> </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                        १. आयोजना मिति &nbsp; <strong>
+                            <span> २०७५-१०-२० </span>
+                        </strong> &nbsp; देखि शुरु गरी मिति &nbsp; <strong>
+                            <span> २०७५-१२-२० </span>
+                        </strong> &nbsp; सम्ममा पुरा गर्नु पर्नेछ ।
+                    </div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२.	प्राप्त रकम तथा निर्माण सामाग्री सम्बन्धित आयोजनाको उद्देश्यका लागि मात्र प्रयोग गर्नुपर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३.	नगदी, जिन्सी सामानको प्राप्ती, खर्च र बाँकी तथा आयोजनाको प्रगति विवरण राख्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४.	आम्दानी खर्चको विवरण र कार्यप्रगतिको जानकारी उपभोक्ता समूहमा छलफल गरी अर्को किस्ता माग गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">५.	आयोजनाको कुल लागत भन्दा घटी लागतमा आयोजना सम्पन्न भएको अवस्थामा सो मुताविकनै अनुदान र श्रमदानको प्रतिशत निर्धारण गरी भुक्तानी लिनु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">६.	उपभोक्ता समितिले प्राविधिकको राय, परामर्श एवं निर्देशन अनुरुप काम गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">७.	उपभोक्ता समितिले आयोजनासंग सम्बन्धित विल, भरपाईहरु, डोर हाजिरी फारामहरु, जिन्सी नगदी खाताहरु, समिति-समुहको निर्णय पुस्तिका आदि कागजातहरु कार्यालयले मगेको बखत उपलब्ध गराउनु पर्नेछ र त्यसको लेखापरीक्षण पनि गराउनु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">८.	कुनै सामाग्री खरिद गर्दा आन्तरिक राजस्व कार्यालयबाट स्थायी लेखा नम्बर र मुल्य अभिबृद्धि कर दर्ता प्रमाण पत्र प्राप्त व्यक्ति वा फर्म संस्था वा कम्पनीबाट खरिद गरी सोही अनुसारको विल भरपाई आधरकारीक व्यक्तिबाट प्रमाणित गरी पेश गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">९.	मूल्य अभिबृद्धि कर (VAT) लाग्ने बस्तु तथा सेवा खरिद गर्दा रु २०,०००।– भन्दा बढी मूल्यको सामाग्रीमा अनिवार्य रुपमा मूल्य अभिबृद्धि कर दर्ता प्रमाणपत्र प्राप्त गरेका व्यक्ति फर्म संस्था वा कम्पनीबाट खिरद गर्नु पर्नेछ । साथै उक्त विलमा उल्लिखित मु.अ.कर बाहेकको रकममा १.५% अग्रीम आयकर बापत करकट्टि गरी बाँकी रकम मात्र सम्बन्धित सेवा प्रदायकलाई भुक्तानी हुनेछ । रु २०,०००।– भन्दा कम मूल्यको सामाग्रफ खरिदमा पान नम्बर लिएको व्यक्ति वा फर्मबाट खरिद गर्नु पर्नेछ । अन्यथा खरिद गर्ने पदाधिकारी स्वयम् जिम्मेवार हुनेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१०.	डोजर रोलर लगायतका मेशिनरी सामान भाडामा लिएको एवम् घर बहालमा लिई विल भरपाई पेश भएको अवस्थामा १०% प्रतिशत घर भाडा कर एबम् बहाल कर तर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">११.	प्रशिक्षकले पाउने पारिश्रमिक एवम् सहभागीले पाउने भत्तामा प्रचलित नियमानुसार कर लाग्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१२.	निर्माण कार्यको हकमा शुरु लागत अनुमानका कुनै आईटमहरुमा परिवर्तन हुने भएमा अधिकार प्राप्त व्यक्ति-कार्यालयबाट लागत अनुमान संसोधन गरे पश्चात मात्र कार्य गराउनु पर्नेछ । यसरी लागत अनुमान संसोधन नगरी कार्य गरेमा उपभोक्ता समिति-समुहनै जिम्मेवार हुनेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१३.	उपभोक्ता समितिले काम सम्पन्न गरिसकेपछि बाँकी रहन गएका खप्ने सामानहरु मर्मत संभार समिति गठन भएको भए सो समितिलाई र सो नभए सम्बन्धित कार्यालयलाई बुझाउनु पर्नेछ । तर मर्मत समितिलाई बुझाएको सामानको विवरण एक प्रति सम्बन्धित कार्यालयलाई जानकारीको लागि बुझाउनु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१४.	सम्झौता बमोजिम आयोजना सम्पन्न भएपछि अन्तिम भुक्तानिको लागि कार्यसम्पन्न प्रतिवेदन, नापी किताब, प्रमाणित बिल भरपाई, योजनाको फोटो, सम्बन्धित उपभोक्ता समितिले आयोजना संचालन गर्दा भएको आय व्ययको अनुमोदन सहितको निर्णय, उपभोक्ता भेलाबाट भएको सार्वजिनक लेखा परिक्षणको निर्णयको प्रतिलिपी तथा सम्बन्धित कार्यालयको वडा कार्यालयको वडा कार्यालयको सिफारिस सहित अन्तिम किस्ता भुक्तानीको लागि निवेदन पेश गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१५.	आयोजना सम्पन्न भएपछि कार्यालयबाट जाँचपास गरी फरफारकको प्रमाणपत्र लिनु पर्नेछ । साथै आयोजनाको आवश्यक मर्मत संभारको व्यवस्था सम्बन्धित उपभोक्ताहरुले नै गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१६.	आयोजना कार्यान्वयन गर्ने समूह वा उपभोक्ता समितिले आयोजनाको भौतिक तथा वित्तीय प्रगती प्रतिवेदन अनुसूची ६ को ढाँचामा सम्झौतामा तोकिए बमोजिम कार्यालयमा पेश गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१७.	आयोजनाको दीगो सञ्चालन तथा मर्मत संभारको व्यवस्था गर्न पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१८.	आयोजनाको सबै काम उपभोक्ता समिति-सुहको निर्णय अनुसार गर्नु गराउनु पर्नेछ ।</div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:0px; margin-bottom:0px;">कार्यालयको जिम्मेवारी तथा पालना गरिने शर्तहरु : </b> </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">१.	आयोजनाको बजेट, उपभोक्ता समितिका काम, कर्तव्य तथा अधिकार, खरिद, लेखाङ्कन, प्रतिवेदन आदि विषयमा उपभोक्ता समितिका पदाधिकारीहरुलाई अनुशिक्षण कार्यक्रम सञ्चालन गरिनेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">२.	आयोजनामा आवश्यक प्राविधिक सहयोग कार्यालयबाट उपलब्ध गराउन सकिने अवस्थामा गराईनेछ र नसकिने अवस्थामा भएमा उपभोक्ता समितिले बाह्य बजारबाट सेवा परामर्श अन्तर्गत सेवा लिन सक्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">३.	आयोजनाको प्राविधिक सुपरिवेक्षणका लागि कार्यालयको तर्फबाट प्राविधिक खटाईनेछ । उपभोक्ता समितिबाट भएको कामको नियमित सुपरिवेक्षण गर्ने जिम्मेवारी निज प्राविधिकको हुनेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">४.	पेश्की लिएर लामो समयसम्म आयोजना नगर्ने उपभोक्ता समितिलाई कार्यालयले नियम अनुसार कारवाही गर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">५.	श्रममुलक प्रविधिबाट कार्य गराउने गरी लागत अनुमान स्वीकृत गराई सोही बमोजिम सम्झौता गरी मेशिनरी उपकरणको प्रयोगबाट कार्य गरेको पाईएमा त्यस्तो उपभोक्ता समितिसंग सम्झौता रद्ध गरी उपभोक्ता समितिलाई भुक्तानी गरिएको रकम मुल्यांकन गरी बढी भएको रकम सरकारी बाँकी सरह असुल उपर गरिनेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">६.	आयोजना सम्पन्न भएपछि कार्यालयबाट जाँच पास गरी फरफारक गर्नु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">७.	आवश्यक कागजात संलग्न गरी भुक्तानी उपलब्ध गराउन सम्बन्धित उपभोक्ता समितिबाट अनुरोध भई आएपछि उपभोक्ता समितिको बैंक खातामा भुक्तानी दिनु पर्नेछ ।</div>
+                    <div class="col-lg-12 col-md-12" style="font-size:12px;">८.	यसमा उल्लेख नभएका कुराहरु प्रचलित कानून बमोजिम हुनेछ ।</div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">उपयुक्त बमोजिम गर्न हामी मञ्जुर छौ ।</b> </div>
+            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:30px;">
+                <div class="row">
+                    <div class="col-md-6" style="display:inline-block; position:relative; vertical-align:top; line-height:22px;">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                            <b style="font-weight:bold;">चाैरपाटी गाउँपालिका तर्फवाटः</b>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">नामः <span> रबिन मगर </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">दर्जा: <span> प्रमूख प्रशासकीय अधिकृत </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span>  </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            मिति: <span> २०७५-१०-१५</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="display:inline-block;position:relative; line-height:22px;">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>उपभोक्ता समितिको तर्फवाटः</b> </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">अध्यक्षको नामः <span> ए </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span>  </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">सचिवको नामः <span> बि </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span>  </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">रोहवरः <span> सि </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span>  </span></div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="clearfix"></div>
+
+
+
+
+
+<a href="" id="scroll-to-top" class="hidden-print"><i class="fa fa-chevron-up"></i></a>
+
+
+<div class="modal fade" id="logoutModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center" style="color:dodgerblue">योजना प्रबन्ध प्रणाली</h3>
+            </div>
+            <div class="modal-body">
+                <p><h4 class="text-center" style="color:red">के तपाइँ लगआउट गर्न चाहानुहुन्छ ?</h4></p>
+            </div>
+            <div class="modal-footer text-center" style="text-align:center !important">
+                <form action="/Account/LogOff" method="post">
+                    <input name="__RequestVerificationToken" type="hidden" value="e72BhR8wKn9-CPoakaeXcMjjU7cjSVb7N2KMU5q_eCvg8ZOquFxLGlrXPhWjUf_IUGGIVKltVwfemxpRT7LLiIQKKU9oYwJ6dbeCXVmWjzqLHvVluyG5NS6KMKcjano_d-BJ69YZdMb8Uq8_VrsVUA2" />                        <input type="submit" value="चाँहान्छु" class="btn btn-success m-right-sm" />
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">चाँहादिन</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

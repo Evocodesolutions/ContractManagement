@@ -1,0 +1,14 @@
+﻿@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.Planning_Entry_WastugatAnudanDetailsViewModel
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("WastugatAnudanDetailsList"))
+{
+    @Html.HiddenFor(model => model.Planning_Entry_ID)
+    @Html.HiddenFor(model => model.Id)
+    <div class="col-md-4">@Html.TextBoxFor(model => model.WastugatDetails, new { @class = "form-control" })</div>
+    <div class="col-md-4">@Html.TextBoxFor(model => model.WastuName, new { @class = "form-control" })</div>
+    <div class="col-md-4">@Html.TextBoxFor(model => model.Unit, new { @class = "form-control" })</div>
+
+    <div class="clearfix"></div>
+}
+

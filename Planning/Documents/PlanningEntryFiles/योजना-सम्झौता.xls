@@ -1,0 +1,163 @@
+
+                    <table class="table table-bordered table-condensed table-hover table-striped" id="divPrint">
+                        <thead>
+                            <tr class="success">
+                                <th>क्र.स.</th>
+                                <th>आर्थिक वर्ष</th>
+                                <th>वजेट श्रोत</th>
+                                <th>वडा/नगर</th>
+                                <th>आयोजनाको नाम</th>
+                                <th>आयोजनाको स्थल</th>
+                                <th>सम्झौता गर्ने संस्थाको नाम</th>
+                                <th>शुरु हुने मिति</th>
+                                <th>सम्पन्न हुने मिति</th>
+                                <th>लागत अनुमान</th>
+                                <th>कनटिनजेन्सी(%)</th>
+                                <th style="text-align:center;">मर्मत सम्भार(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <th>१</th>
+                                    <td>०७५/०७६</td>
+                                    <td>वितिय समानिकरण</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सुरक्षा प्रतिभुति</td>
+                                    <td>सल्लेरी-५</td>
+                                    <td>निर्माण उपभोक्ता समिति</td>
+                                    <td>
+२०७५-०९-२८                                    </td>
+                                    <td>
+२०७५-१०-२९                                    </td>
+                                    <td>१०००००</td>
+                                    <td>
+                                        ४०००
+                                    </td>
+                                    <td>
+                                            <span>८०० (१%)</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>२</th>
+                                    <td>०७५/०७६</td>
+                                    <td>वितिय समानिकरण</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सडक वरपर वृक्षारोपन </td>
+                                    <td>मैतिदेवि</td>
+                                    <td>वृक्षारोपन</td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td>२०००००</td>
+                                    <td>
+                                        ४५००
+                                            <span>(३%)</span>
+                                    </td>
+                                    <td>
+                                            <span>१५०० (१%)</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>३</th>
+                                    <td>०७५/०७६</td>
+                                    <td>आन्तरिक श्रोत</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सिलाई बुनाई</td>
+                                    <td>बालाजु</td>
+                                    <td>उधमि संस्था</td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td>२०००००</td>
+                                    <td>
+                                        ६०००
+                                    </td>
+                                    <td>
+                                            <span>१००० (१%)</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>४</th>
+                                    <td>०७३/०७४</td>
+                                    <td>वितिय समानिकरण</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>ढल निर्माण</td>
+                                    <td>लाजिम्पाट</td>
+                                    <td>राम्रो</td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td>३०००००</td>
+                                    <td>
+                                        २००००
+                                    </td>
+                                    <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>५</th>
+                                    <td>072/073</td>
+                                    <td>वितिय समानिकरण</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सम्मान कार्यक्रम</td>
+                                    <td>बालाजु</td>
+                                    <td>कार्यशिध्धि</td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td>५०००००</td>
+                                    <td>
+                                        ५००००
+                                            <span>(५%)</span>
+                                    </td>
+                                    <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>६</th>
+                                    <td>074/075</td>
+                                    <td>वितिय समानिकरण</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>बाटो निर्माण११</td>
+                                    <td>लाजिम्पाट</td>
+                                    <td>कालिका कस्ट्रकसन्</td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td></td>
+                                    <td>
+                                        6000.00
+                                    </td>
+                                    <td>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td colspan="7"></td>
+                                    <td colspan="2" style="text-align:center;"><strong>कुल टेक्स रकम</strong></td>
+                                    <td><strong>१३०००००</strong></td>
+                                    <td><strong>९०५००.००</strong></td>
+                                    <td><strong>३३००</strong></td>
+                                </tr>
+                        </tbody>
+                    </table>
+                    <br>
+                    Page 1 of 1
+                    <div class="pagination-container"><ul class="pagination"><li class="active"><a>1</a></li></ul></div>
+                

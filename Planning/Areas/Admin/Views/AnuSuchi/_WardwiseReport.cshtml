@@ -1,0 +1,106 @@
+﻿@model Planning.Areas.Admin.Models.AnuSuchiViewModel.AnuSuchiViewModel
+
+@{
+    int i = 1;
+ }
+<div class="col-md-2 pull-right hidden-print">
+
+    <input type="button" name="printbtn" id="printbtn" value="excel" onclick="tableToExcel('exceltable', ' रिपोर्ट')" class="btn btn-info " />
+</div>
+<div class="padding-md">
+    <div class="row">
+        <div class="header-list" style="text-align: center">
+            <div class="header-section">
+                <table class="table" border="0" style="border:0px !important; margin-top: 0px;margin-bottom: 0px;" cellpadding="0" cellspacing="0">
+                    <tbody>
+                        <tr>
+                            <td width="20%" style="border:none !important; border:0px !important;">
+                                <img src="/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                            </td>
+                            <td width="60%" style="text-align:center; border:none !important; border:0px !important;">
+                                <h2 style="margin-bottom: 8px; margin-top: 17px;">@Model.Organization_Name</h2>
+                                <h3 style="margin-top: 0px; margin-bottom: 3px;">@Model.Organization_Type</h3>
+                                <h5 style="margin-top: 0px; margin-bottom: 3px;">आ.व.@Planning.Utility.CommonUtility.GetFiscalYearById(Model.Fiscal_Year_Record_Id) वडास्तरीय योजना तथा कार्यक्रम </h5>
+                                @*<h5 style="margin-top: 0px; margin-bottom: 0px;">@Model.State_Country</h5>*@
+                            </td>
+                            <td width="20%" style="border:none !important; border:0px !important;">
+                              @*  <img src="/img/nagarpalika_logo.jpg" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" />*@
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div>
+            <table class="table" id="exceltable">
+                <thead>
+                    <tr>
+                        <th>
+                            सि.न
+                        </th>
+                        <th>
+                            वडा न
+                        </th>
+                        <th>
+                            योजनाको नाम
+                        </th>
+                        <th>
+                            कार्येकम
+                        </th>
+                        <th>
+                            रकम
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal total = 00;
+
+                     }
+
+                    @foreach (var item in Model.WardwiseList)
+                    {
+                        <tr>
+                            <td>
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString())
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.GetWardNameById(@item.wardid)
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(@item.planningid)
+
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.GetKaryakramNameNepalibyID(@item.KaryakramId)
+                            </td>
+
+                            <td>
+                                @item.TotalSpendinKhracha
+                            </td>
+
+                        </tr>
+                        total += Convert.ToDecimal(@item.TotalSpendinKhracha);
+                        i++;
+                    }
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td align="right" colspan="4">
+                           <span >
+                             <strong>
+                                 कुल रकम
+                               </strong>  
+                            </span>  
+                        </td>
+                        <td>
+                            @total
+                        </td>
+                    </tr>
+                </tfoot>
+                 
+                
+            </table>
+        </div>
+        </div>
+</div>

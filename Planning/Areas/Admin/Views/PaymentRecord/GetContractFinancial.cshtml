@@ -1,0 +1,68 @@
+﻿@model Planning.Areas.Admin.Models.PaymentRecordViewModel.PaymentRecordViewModel
+
+@using Planning.Helpers
+
+@{
+    Layout = null;
+}
+
+
+    <div class="col-md-1">किस्ता क्रम </div>
+    <div class="col-md-2">किस्ता रकम</div>
+    <div class="col-md-2">मिति</div>
+    <div class="col-md-2">पेश्की / भुक्तानी</div>
+    <div class="col-md-2">शर्त</div>
+    <div class="col-md-3">केेफियत</div>
+    <div class="clearfix"></div>
+
+@using (Html.BeginCollectionItem("PaymentSourceList"))
+{
+    <div id="SourceFormgroup">
+        <div class="form-group">
+            <div class="col-lg-12 col-md-12 inputGroupContainer">
+                <div class="row">
+                    @if (Model.ProjectContractFinancialViewModelList1.Count() > 0 || Model.ProjectContractFinancialViewModelList2.Count() > 0 || Model.ProjectContractFinancialViewModelList3.Count() > 0 || Model.ProjectContractFinancialViewModelList4.Count() > 0)
+                    {
+                        if (Model.ProjectContractFinancialViewModelList1.Count() > 0)
+                        {
+                            foreach (var item in Model.ProjectContractFinancialViewModelList1)
+                            {
+                                @Html.Partial("_FirstKista", item)
+                            }
+                        }
+                        if (Model.ProjectContractFinancialViewModelList2.Count() > 0)
+                        {
+                            foreach (var item in Model.ProjectContractFinancialViewModelList2)
+                            {
+                                @Html.Partial("_SecondKista", item)
+                            }
+                        }
+                        if (Model.ProjectContractFinancialViewModelList3.Count() > 0)
+                        {
+                            foreach (var item in Model.ProjectContractFinancialViewModelList3)
+                            {
+                                @Html.Partial("_ThirdKista", item)
+                            }
+                        }
+                        if (Model.ProjectContractFinancialViewModelList4.Count() > 0)
+                        {
+                            foreach (var item in Model.ProjectContractFinancialViewModelList4)
+                            {
+                                @Html.Partial("_LastKista", item)
+                            }
+                        }
+                    }
+                    else
+                    {
+                        @Html.Partial("_FirstKista")
+                        @Html.Partial("_SecondKista")
+                        @Html.Partial("_ThirdKista")
+                        @Html.Partial("_LastKista")
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+}

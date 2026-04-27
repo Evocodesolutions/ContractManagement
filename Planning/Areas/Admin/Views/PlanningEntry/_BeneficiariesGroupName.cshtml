@@ -1,0 +1,99 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("BeneficiariesGroupList"))
+{
+
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            <label class="control-label">@Html.LabelFor(model => model.Municipality_Id)</label>
+            <div class="selectContainer">
+                @Html.DropDownListFor(model => model.Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetMunicipalityWardByMunicipalityId()" })
+                @Html.ValidationMessageFor(model => model.Municipality_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </div>*@
+
+    <div id="BeneficiariesFormgroup">
+        <div class="form-group">
+            @*<label class="col-lg-2  col-md-3 control-label">@Html.LabelFor(model => model.BeneficiariesGroupName)</label>*@
+            <div class="col-lg-12 col-md-12 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.BeneficiariesGroupId)
+                        <div class="selectContainer input-group control-group">
+                            @Html.DropDownListFor(model => model.BeneficiariesGroupId, Planning.Utility.CommonUtility.GetBeneficiariesGroupNepali(), "-- छान्नुहोस --", new { @class = "form-control Beneficiariesdd" })
+                            <div class="input-group-btn">
+                                <span data-toggle="modal" data-target="#setModalBeneficiariesGroup">
+                                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ लाभान्वित समुह थप्नुहोस्" data-toggle="tooltip" onclick="getNewBeneficiariesGroup(this)"><i class="glyphicon glyphicon-plus"></i></button>
+                                </span>
+                               
+                               
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">@Html.LabelFor(model => model.GharDhuri)@Html.TextBoxFor(model => model.GharDhuri, new { @class = "form-control" ,@id="ghardhuri"}) </div>
+                    <div class="col-md-2">@Html.LabelFor(model => model.TotalMale)@Html.TextBoxFor(model => model.TotalMale, new { @class = "form-control male",@id="male" }) </div>
+                    <div class="col-md-2">@Html.LabelFor(model => model.TotalFemale)@Html.TextBoxFor(model => model.TotalFemale, new { @class = "form-control female",@id="female" }) </div>
+                    <div class="col-md-2">@Html.LabelFor(model => model.TotalPopulation)@Html.TextBoxFor(model => model.TotalPopulation, new { @class = "form-control totPop", @id = "Total_Population", @readonly = "readonly" }) </div>
+                    <div class="btn-delete col-md-1">
+                        <label>&nbsp;</label>
+                        @*<div><a href='javascript:;' class="btn btn-danger btn-sm" onclick=javascript:removeSource()><span class='fa fa-minus fa-1x'></span></a></div>*@
+                        <div><a href='javascript:;' class="btn btn-danger btn-sm removebeneficiaries"><span class='fa fa-minus fa-1x'></span></a></div>
+                    </div>
+                    <div class="clearfix"></div>
+
+                </div>
+            </div>
+
+            @*<div class="btn-delete col-lg-2">
+                <a href='javascript:;' onclick=javascript:removeSource()><span class='fa fa-minus-square fa-2x'></span></a>
+            </div>*@
+        </div>
+        <div class="clearfix"></div>
+    </div>
+}
+
+<script>
+    //function removeSource() {
+    //    $("#BeneficiariesFormgroup").remove();
+    //}
+    $(".removebeneficiaries").click(function () {
+        $(this).parents("#BeneficiariesFormgroup").remove();
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('input').change(function () {
+            debugger;
+            var row=$(this).closest('.row');
+            var totalMale = $(row).find('.male').val();
+            var totalFemale = $(row).find('.female').val();
+            var male = parseInt(totalMale);
+            var female = parseInt(totalFemale);
+            var Total = parseInt(male + female);
+            //$('#Total_Population').attr('value', Total);
+            $(row).find('.totPop').attr('value', Total);
+        });
+    });
+</script>
+
+
+
+
+@*@{Layout = null;}
+
+<label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.BeneficiariesGroupName)</label>
+<div class="col-lg-7 col-md-7 inputGroupContainer">
+    <div class="input-group">
+        @Html.DropDownListFor(model => model.District_Id, Planning.Utility.CommonUtility.GetDistrictTypeListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetDistrictMunicipalityByDistrictId()" })
+        @Html.ValidationMessageFor(model => model.District_Id, "", new { @class = "text-danger" })
+        <span class="input-group-addon"><a href="@Url.Action("AddMoreBeneficiariesGroup","PlanningEntry")" class="">Add <i class="glyphicon glyphicon-plus"></i></a></span>
+    </div>
+</div>
+<div class="btn-delete">
+    <input type="button" class="Remove row-button" value="हटाउनुहोस्" id="Remove" />
+</div>*@

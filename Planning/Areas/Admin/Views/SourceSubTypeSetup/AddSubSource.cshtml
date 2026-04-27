@@ -1,0 +1,53 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.SourceSubTypeSetupViewModel
+
+@using (Html.BeginForm("Create", "SourceSubTypeSetup", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+{
+    @Html.ValidationSummary()
+    @*<input type="text" id="ASD" />*@
+    <fieldset>
+       @*@Html.DropDownList("Sample", new System.Web.Mvc.SelectList(ViewBag.SampleDropdown, "Value", "Text"), new { @class = "form-control" })*@
+
+                  
+        <div class="clearfix"></div>
+        <p>&nbsp;</p>
+        <div class="form-group">
+
+            <div class="col-lg-4 col-md-6">
+                @Html.LabelFor(model => model.Source_Id)
+                <div class="selectContainer input-group control-group">
+                    @*@Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new
+       {
+           @class = "form-control",
+           @required = "required"@*, @OnChange = "GetNewSourceName()" })*@
+
+
+                    @Html.DropDownListFor(model => model.Source_Id, new System.Web.Mvc.SelectList(ViewBag.SampleDropdown2, "Value", "Text"), new
+                  {
+                      @class = "form-control",
+                      @required = "required"@*, @OnChange = "GetNewSourceName()"*@ })
+
+
+                    @*<div class="input-group-btn">
+                        <span data-toggle="modal" data-target="#setModalSourceName">
+                            <button type="button" class="btn btn-success" data-placement="top" title="नयाँ स्राेत थप्नुहोस्" data-toggle="tooltip" onclick="getNewSourceName()"><i class="glyphicon glyphicon-plus"></i></button>
+                        </span>
+                    </div>*@
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    <label>उप स्रोत</label>
+                    @Html.EditorFor(model => model.Source_Sub_Type_Name_Nepali, new { htmlAttributes = new { @class = "form-control", required = "required" } })
+                    @Html.ValidationMessageFor(model => model.Source_Sub_Type_Name_Nepali, "", new { @class = "text-danger" })
+                </div>
+            </div>
+          
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+              
+            </div>
+        </div>
+    </fieldset>
+}

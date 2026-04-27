@@ -1,0 +1,661 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BankGuaranteeViewModel
+@{
+    ViewBag.Title = "बैंक ग्यारेन्टी";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/NepaliDatePicker/nepali.datepicker.v3.7.min.css" rel="stylesheet" />
+<script src="~/NepaliDatePicker/nepali.datepicker.v3.7.min.js"></script>
+<link href="~/css/select2.css" rel="stylesheet" />
+<script src="~/Scripts/select2.js"></script>
+@* For Date and partial load *@
+<script>
+    function GetNepaliCurrentDate() {
+        var selectedDate = NepaliFunctions.GetCurrentBsDate();
+        var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetADDate() {
+        var selectedDate = NepaliFunctions.GetCurrentAdDate();
+        var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+        var cDate = GetNepaliCurrentDate();
+        NpDate.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                AdDate.value = a.ad;
+            }
+        });
+    }
+
+    function NepaliDatePickerCalForClassName(date) {
+        date.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+        });
+    }
+
+    function NepaliDatePickerCalForPartialViewWithADDate(date) {
+        date.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                for (var i = 0; i < date.length; i++) {
+                    if (date[i].value === a.bs) {
+                        date[i].closest('div').getElementsByClassName('AdDate')[0].value = a.ad;
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+@*  *@
+<script>
+    function CheckFukua(a, value) {
+        var fukuwaDiv = $(a).closest('fieldset');
+
+        if ($(a).prop("checked")) {
+            fukuwaDiv.find('.fukuwaDiv')[0].style.display = 'block';
+
+            fukuwaDiv.find('.NirnayDate')[0].required = true;
+            fukuwaDiv.find('.NirnayAdikari')[0].required = true;
+            fukuwaDiv.find('.FukwaDate')[0].required = true;
+            fukuwaDiv.find('.FukuwaType')[0].required = true;
+            fukuwaDiv.find('.FukwaAmount')[0].required = true;
+        } else {
+            fukuwaDiv.find('.fukuwaDiv')[0].style.display = 'none';
+            fukuwaDiv.find('.NirnayDate')[0].required = false;
+            fukuwaDiv.find('.NirnayAdikari')[0].required = false;
+            fukuwaDiv.find('.FukwaDate')[0].required = false;
+            fukuwaDiv.find('.FukuwaType')[0].required = false;
+            fukuwaDiv.find('.FukwaAmount')[0].required = false;
+        }
+    }
+
+    function BGTypePartial(a) {
+        var id = $(a).val();
+        var currentFieldset = $(a).closest('fieldset');
+        if (id === '2') {
+            var PaymentType = currentFieldset.find('.PaymentType');
+            PaymentType[0].required = true;
+            PaymentType[0].closest('div').parentElement.style.display = 'block';
+            var PaskiDate = currentFieldset.find('.PaskiDate');
+            PaskiDate[0].required = false;
+            PaskiDate[0].closest('div').parentElement.style.display = 'none';
+            var PaskiAmount = currentFieldset.find('.PaskiAmount');
+            PaskiAmount[0].required = false;
+            PaskiAmount[0].closest('div').parentElement.style.display = 'none';
+            var PaskiRemaining = currentFieldset.find('.PaskiRemaining');
+            PaskiRemaining[0].required = false;
+            PaskiRemaining[0].closest('div').parentElement.style.display = 'none';
+            PaymentTypePartial(PaymentType[0])
+        } else {
+            var PaymentType = currentFieldset.find('.PaymentType');
+            PaymentType[0].required = false;
+            PaymentType[0].closest('div').parentElement.style.display = 'none';
+            var PaskiDate = currentFieldset.find('.PaskiDate');
+            PaskiDate[0].required = true;
+            PaskiDate[0].closest('div').parentElement.style.display = 'block';
+            var PaskiAmount = currentFieldset.find('.PaskiAmount');
+            PaskiAmount[0].required = true;
+            PaskiAmount[0].closest('div').parentElement.style.display = 'block';
+            var PaskiRemaining = currentFieldset.find('.PaskiRemaining');
+            PaskiRemaining[0].required = true;
+            PaskiRemaining[0].closest('div').parentElement.style.display = 'block';
+            PaymentTypePartial(PaymentType[0])
+        }
+    }
+
+    function PaymentTypePartial(a) {
+        var value = $(a).val();
+        var currentFieldset = $(a).closest('fieldset');
+        if (value === 'नगद') {
+            var BGNumber = currentFieldset.find('.BGNumber');
+            BGNumber[0].required = false;
+            BGNumber[0].closest('div').parentElement.style.display = 'none';
+
+            var BankAccount = currentFieldset.find('.BankAccount');
+            BankAccount[0].required = true;
+            BankAccount[0].closest('div').parentElement.style.display = 'block';
+            var JammaDate = currentFieldset.find('.JammaDate');
+            JammaDate[0].required = true;
+            JammaDate[0].closest('div').parentElement.style.display = 'block';
+            //var FromDate = currentFieldset.find('.FromDate');
+            //FromDate[0].required = false;
+            //FromDate[0].closest('div').parentElement.style.display = 'none';
+            //var ToDate = currentFieldset.find('.ToDate');
+            //ToDate[0].required = false;
+            //ToDate[0].closest('div').parentElement.style.display = 'none';
+
+        } else if (value === 'बैंक') {
+            var BGNumber = currentFieldset.find('.BGNumber');
+            BGNumber[0].required = true;
+            BGNumber[0].closest('div').parentElement.style.display = 'block';
+
+            var BankAccount = currentFieldset.find('.BankAccount');
+            BankAccount[0].required = false;
+            BankAccount[0].closest('div').parentElement.style.display = 'none';
+            var JammaDate = currentFieldset.find('.JammaDate');
+            JammaDate[0].required = false;
+            JammaDate[0].closest('div').parentElement.style.display = 'none';
+            //var FromDate = currentFieldset.find('.FromDate');
+            //FromDate[0].required = true;
+            //FromDate[0].closest('div').parentElement.style.display = 'block';
+            //var ToDate = currentFieldset.find('.ToDate');
+            //ToDate[0].required = true;
+            //ToDate[0].closest('div').parentElement.style.display = 'block';
+        } else {
+            var BankAccount = currentFieldset.find('.BankAccount');
+            BankAccount[0].required = false;
+            BankAccount[0].closest('div').parentElement.style.display = 'none';
+            var JammaDate = currentFieldset.find('.JammaDate');
+            JammaDate[0].required = false;
+            JammaDate[0].closest('div').parentElement.style.display = 'none';
+            //var FromDate = currentFieldset.find('.FromDate');
+            //FromDate[0].required = false;
+            //FromDate[0].closest('div').parentElement.style.display = 'none';
+            //var ToDate = currentFieldset.find('.ToDate');
+            //ToDate[0].required = false;
+            //ToDate[0].closest('div').parentElement.style.display = 'none';
+        }
+    }
+</script>
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बैंक ग्यारेन्टी</li>
+    </ul>
+</div>
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="">
+                <div class="board">
+                    <div class="tab-content">
+                        <h3 class="step_ttl">बैंक ग्यारेन्टी राख्नुहोस</h3>
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                        {
+                            @Html.ValidationSummary()
+
+                            <fieldset>
+                                <div class="row" style="display: flex; flex-wrap: wrap;">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.HiddenFor(model => model.Id)
+                                            @Html.LabelFor(model => Model.YojanaId)
+                                            @Html.DropDownListFor(model => model.YojanaId, Planning.Utility.CommonUtility.GetYojanaList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.ConsultantId)
+                                            @Html.DropDownListFor(model => model.ConsultantId, new List<SelectListItem>(), "-- छान्नुहोस --", new { @class = "form-control", })
+                                            @Html.ValidationMessageFor(model => model.ConsultantId, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.BGType)
+                                            @Html.DropDownListFor(model => model.BGType, Planning.Utility.CommonUtility.GetBGList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.BGType, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.PaymentType)
+                                            @Html.DropDownListFor(model => model.PaymentType, Planning.Utility.CommonUtility.GetBidPaymentType(), "छनुहोस", new { @class = "form-control", })
+                                            @Html.ValidationMessageFor(model => model.PaymentType, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.Bank_Id)
+                                            @Html.DropDownListFor(model => model.Bank_Id, Planning.Utility.CommonUtility.GetBankList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.Bank_Id, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.BGNumber)
+                                            @Html.TextBoxFor(model => model.BGNumber, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.BGNumber, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.BankAccount)
+                                            @Html.TextBoxFor(model => model.BankAccount, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.BankAccount, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.JammaDate)
+                                            @Html.TextBoxFor(model => model.JammaDate, new { @class = "form-control nepaliDate", @required = "required" })
+                                            @Html.EditorFor(model => model.JammaDateEng, new { htmlAttributes = new { @class = "form-control", @type = "hidden" } })
+                                            @Html.ValidationMessageFor(model => model.JammaDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.Currency)
+                                            @Html.TextBoxFor(model => model.Currency, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.Currency, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.Amount)
+                                            @Html.TextBoxFor(model => model.Amount, new { @class = "form-control", @type = "number", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.JariMiti)
+                                            @Html.TextBoxFor(model => model.JariMiti, new { @class = "form-control nepaliDate" })
+                                            @Html.EditorFor(model => model.JariMitiEng, new { htmlAttributes = new { @type = "hidden" } })
+                                            @Html.ValidationMessageFor(model => model.JariMiti, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.FromDate)
+                                            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control nepaliDate", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.ToDate)
+                                            @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control nepaliDate", @required = "required" })
+                                            @Html.EditorFor(model => model.ToDateEng, new { htmlAttributes = new { @type = "hidden" } })
+                                            @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.PaskiDate)
+                                            @Html.TextBoxFor(model => model.PaskiDate, new { @class = "form-control nepaliDate" })
+                                            @Html.EditorFor(model => model.PaskiDateEng, new { htmlAttributes = new { @type = "hidden" } })
+                                            @Html.ValidationMessageFor(model => model.PaskiDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.PaskiAmount)
+                                            @Html.TextBoxFor(model => model.PaskiAmount, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.PaskiAmount, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.PaskiRemaining)
+                                            @Html.TextBoxFor(model => model.PaskiRemaining, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.PaskiRemaining, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.Remarks)
+                                            @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.FileUpload)
+                                            @Html.TextBoxFor(m => m.BankFile, new { type = "file", @class = "form-control", @placeholder = "बैंक ग्यारेन्टी छान्नुहोस", accept = ".jpg, .jpeg, .png" })
+                                            @Html.ValidationMessageFor(model => model.FileUpload, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12 col-md-12">
+                                        <div class="form-group">
+                                            <input type="checkbox" id="fukuaCheck" class="form-check-input" /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            <label class="form-check-label">फुकुवा</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" id="fukuwaDiv" style="display: flex; flex-wrap: wrap;">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.NirnayDate)
+                                            @Html.TextBoxFor(model => model.NirnayDate, new { @class = "form-control nepaliDate" })
+                                            @Html.HiddenFor(model => model.NirnayDateEng)
+                                            @Html.ValidationMessageFor(model => model.NirnayDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.NirnayAdikari)
+                                            @Html.TextBoxFor(model => model.NirnayAdikari, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.NirnayAdikari, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.FukwaDate)
+                                            @Html.TextBoxFor(model => model.FukwaDate, new { @class = "form-control nepaliDate" })
+                                            @Html.HiddenFor(model => model.FukwaDateEng)
+                                            @Html.ValidationMessageFor(model => model.FukwaDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.FukwaAmount)
+                                            @Html.TextBoxFor(model => model.FukwaAmount, new { @class = "form-control", @type = "number" })
+                                            @Html.ValidationMessageFor(model => model.FukwaAmount, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.FukuwaType)
+                                            @Html.DropDownListFor(model => model.FukuwaType, Planning.Utility.CommonUtility.GetFukwaType(), "छनुहोस", new { @class = "form-control", })
+                                            @Html.ValidationMessageFor(model => model.FukuwaType, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div class="row" style="padding: 10px 0px;">
+                                    <div class="col-lg-1 col-lg-offset-10">
+                                        <button type="button" onclick="AddPartialThapDate()" class="btn btn-primary btn-sm fa fa-plus"> म्याद थप मिति</button>
+                                    </div>
+                                </div>
+                                <div id="AddPartialThapDateDiv">
+                                    @foreach (var item in Model.BankGuaranteeList)
+                                    {
+                                        @Html.Partial("_PartialThapDate", item);
+                                    }
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 col-lg-offset-9">
+                                        <button class="btn btn-primary btn-sm" onclick="history.back()"><span class="fa fa-arrow-left"></span> पछाडि फर्कनुहोस्</button>
+                                        <button type="submit" class="btn btn-success btn-sm"><span class='fa fa-check fa-1x'></span> सुरक्षित गर्नुहोस</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+    $('#YojanaId').change(function () {
+        var yojanid = $(this).val();
+        GetConsultantIdByYojanId(yojanid, 0)
+        });
+        function GetConsultantIdByYojanId(yojanid, id) {
+            $.ajax({
+                url: "@Url.Action("GetConsultantListForBankGuarentee")",
+                type: 'GET',
+                data: { yojanaId: yojanid, id: id },
+                success: function (data) {
+                    var items = "<option>छान्नुहोस</option>";
+                    $.each(data, function (i, item) {
+                        items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                    });
+                    $('#ConsultantId').html(items);
+                    if ('@Model.ConsultantId' != '0') {
+                        $('#YojanaId').select2('destroy');
+                        $('#YojanaId').css('pointer-events', 'none');
+                        $("#ConsultantId").val('@Model.ConsultantId').trigger('change');
+                        $('#ConsultantId').select2('destroy');
+                        $('#ConsultantId').css('pointer-events', 'none');
+                    }
+                },
+                error: function () {
+                    alert("error Calling Function");
+                }
+            });
+        }
+    </script>
+
+    <script>
+        $(function () {
+            BGType();
+            PaymentTypeFn();
+            CalRemainingPaski();
+            var BankFile = document.getElementById('BankFile');
+            BankFile.required = parseFloat('@Model.Id') === 0 ? true : false;
+        });
+        $('#BGType').change(function () {
+            BGType()
+        });
+        function BGType() {
+            var id = $('#BGType').val();
+            if (id === '2') {
+                var PaymentType = document.getElementById('PaymentType');
+                PaymentType.required = true;
+                PaymentType.closest('div').parentElement.style.display = 'block';
+                var PaskiDate = document.getElementById('PaskiDate');
+                PaskiDate.required = false;
+                PaskiDate.closest('div').parentElement.style.display = 'none';
+                var PaskiAmount = document.getElementById('PaskiAmount');
+                PaskiAmount.required = false;
+                PaskiAmount.closest('div').parentElement.style.display = 'none';
+                var PaskiRemaining = document.getElementById('PaskiRemaining');
+                PaskiRemaining.required = false;
+                PaskiRemaining.closest('div').parentElement.style.display = 'none';
+                PaymentTypeFn()
+            } else {
+                var PaymentType = document.getElementById('PaymentType');
+                PaymentType.required = false;
+                PaymentType.closest('div').parentElement.style.display = 'none';
+                var PaskiDate = document.getElementById('PaskiDate');
+                PaskiDate.required = true;
+                PaskiDate.closest('div').parentElement.style.display = 'block';
+                var PaskiAmount = document.getElementById('PaskiAmount');
+                PaskiAmount.required = true;
+                PaskiAmount.closest('div').parentElement.style.display = 'block';
+                var PaskiRemaining = document.getElementById('PaskiRemaining');
+                PaskiRemaining.required = true;
+                PaskiRemaining.closest('div').parentElement.style.display = 'block';
+            }
+        }
+        $('#PaymentType').change(function () {
+            PaymentTypeFn()
+        });
+        function PaymentTypeFn() {
+            var value = $('#PaymentType').val();
+            if (value === 'नगद') {
+                var BGNumber = document.getElementById('BGNumber');
+                BGNumber.required = false;
+                BGNumber.closest('div').parentElement.style.display = 'none';
+
+                var BankAccount = document.getElementById('BankAccount');
+                BankAccount.required = true;
+                BankAccount.closest('div').parentElement.style.display = 'block';
+                var JammaDate = document.getElementById('JammaDate');
+                JammaDate.required = true;
+                JammaDate.closest('div').parentElement.style.display = 'block';
+                //var FromDate = document.getElementById('FromDate');
+                //FromDate.required = false;
+                //FromDate.closest('div').parentElement.style.display = 'none';
+                //var ToDate = document.getElementById('ToDate');
+                //ToDate.required = false;
+                //ToDate.closest('div').parentElement.style.display = 'none';
+
+            } else if (value === 'बैंक') {
+                var BGNumber = document.getElementById('BGNumber');
+                BGNumber.required = true;
+                BGNumber.closest('div').parentElement.style.display = 'block';
+
+                var BankAccount = document.getElementById('BankAccount');
+                BankAccount.required = false;
+                BankAccount.closest('div').parentElement.style.display = 'none';
+                var JammaDate = document.getElementById('JammaDate');
+                JammaDate.required = false;
+                JammaDate.closest('div').parentElement.style.display = 'none';
+                //var FromDate = document.getElementById('FromDate');
+                //FromDate.required = true;
+                //FromDate.closest('div').parentElement.style.display = 'block';
+                //var ToDate = document.getElementById('ToDate');
+                //ToDate.required = true;
+                //ToDate.closest('div').parentElement.style.display = 'block';
+            } else {
+                var BankAccount = document.getElementById('BankAccount');
+                BankAccount.required = false;
+                BankAccount.closest('div').parentElement.style.display = 'none';
+                var JammaDate = document.getElementById('JammaDate');
+                JammaDate.required = false;
+                JammaDate.closest('div').parentElement.style.display = 'none';
+                //var FromDate = document.getElementById('FromDate');
+                //FromDate.required = false;
+                //FromDate.closest('div').parentElement.style.display = 'none';
+                //var ToDate = document.getElementById('ToDate');
+                //ToDate.required = false;
+                //ToDate.closest('div').parentElement.style.display = 'none';
+            }
+        }
+
+        $('#FukwaAmount').keyup(function () {
+            CalRemainingPaski();
+        });
+        $('#PaskiAmount').keyup(function () {
+            CalRemainingPaski();
+        });
+        function CalRemainingPaski() {
+            var remaingAmt = parseInt($('#FukwaAmount').val() || 0) - parseInt($('#PaskiAmount').val() || 0);
+            $('#PaskiRemaining').val(remaingAmt || 0)
+        }
+    </script>
+
+    <script type="text/javascript">
+        $("select").select2({
+            placeholder: "छान्नुहोस्",
+            allowClear: true
+        });
+    </script>
+
+    <script type="text/javascript">
+        $(function () {
+            if ('@Model.YojanaId' != '0' && '@Model.ConsultantId' != '0') {
+                GetConsultantIdByYojanId('@Model.YojanaId',  '@Model.ConsultantId')
+            }
+
+            if (parseInt($("#FukwaAmount").val()) > 0) {
+                $("#fukuaCheck").prop("checked", true);
+            }
+            fukuwaDivCall();
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('FromDate'), document.getElementById('FromDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('ToDate'), document.getElementById('ToDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('JariMiti'), document.getElementById('JariMitiEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('JammaDate'), document.getElementById('JammaDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('NirnayDate'), document.getElementById('NirnayDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('PaskiDate'), document.getElementById('PaskiDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('FukwaDate'), document.getElementById('FukwaDateEng'));
+        });
+    </script>
+
+    <script type="text/javascript">
+        $("#fukuaCheck").change(function () {
+            fukuwaDivCall();
+        });
+        function fukuwaDivCall() {
+            var fukuwaDiv = document.getElementById('fukuwaDiv');
+            if ($("#fukuaCheck").prop("checked")) {
+                fukuwaDiv.style.display = 'block';
+
+                document.getElementById('NirnayDate').required = true;
+                document.getElementById('NirnayAdikari').required = true;
+                document.getElementById('FukwaDate').required = true;
+                document.getElementById('FukuwaType').required = true;
+                document.getElementById('FukwaAmount').required = true;
+            } else {
+                fukuwaDiv.style.display = 'none';
+                document.getElementById('NirnayDate').required = false;
+                document.getElementById('NirnayAdikari').required = false;
+                document.getElementById('FukwaDate').required = false;
+                document.getElementById('FukuwaType').required = false;
+                document.getElementById('FukwaAmount').required = false;
+            }
+        }
+    </script>
+
+    <script>
+        function AddPartialThapDate() {
+            $.ajax({
+                url: "@Url.Action("PartialThapDate")",
+                type: 'GET',
+                success: function (result) {
+                    if (result) {
+                        $('#AddPartialThapDateDiv').append(result)
+                        setValueOfParent()
+                    }
+                },
+                error: function () {
+                    alert("error Calling Function");
+                }
+            });
+        }
+        function RemovePartial(a) {
+            var partialDiv = $(a).closest('.newRow');
+            if (partialDiv) {
+                partialDiv.remove();
+            }
+        }
+
+        function setValueOfParent() {
+            var newRowClasses = document.getElementsByClassName('newRow');
+            var setValueIndexNo = (parseInt(newRowClasses.length)) - 1;
+            if (setValueIndexNo >= 0) {
+                var firstElement = newRowClasses[setValueIndexNo];
+                $(firstElement).find('.BGType').val($('#BGType').val()).trigger('change');
+                $(firstElement).find('.PaymentType').val($('#PaymentType').val()).trigger('change');
+                $(firstElement).find('.Bank_Id').val($('#Bank_Id').val()).trigger('change');
+                $(firstElement).find('.BGNumber').val($('#BGNumber').val());
+                $(firstElement).find('.BankAccount').val($('#BankAccount').val());
+                $(firstElement).find('.JammaDate').val($('#JammaDate').val());
+                $(firstElement).find('.JammaDateEng').val($('#JammaDateEng').val());
+                $(firstElement).find('.Currency').val($('#Currency').val());
+                $(firstElement).find('.Amount').val($('#Amount').val());
+                $(firstElement).find('.FromDate').val($('#FromDate').val());
+                $(firstElement).find('.ToDate').val($('#ToDate').val());
+                $(firstElement).find('.ToDateEng').val($('#ToDateEng').val());
+                $(firstElement).find('.JariMiti').val($('#JariMiti').val());
+                $(firstElement).find('.JariMitiEng').val($('#JariMitiEng').val());
+                $(firstElement).find('.PaskiDate').val($('#PaskiDate').val());
+                $(firstElement).find('.PaskiDateEng').val($('#PaskiDateEng').val());
+                $(firstElement).find('.PaskiAmount').val($('#PaskiAmount').val());
+                $(firstElement).find('.PaskiRemaining').val($('#PaskiRemaining').val());
+                $(firstElement).find('.Remarks').val($('#Remarks').val());
+                $(firstElement).find('.NirnayDate').val($('#NirnayDate').val());
+                $(firstElement).find('.NirnayDateEng').val($('#NirnayDateEng').val());
+                $(firstElement).find('.NirnayAdikari').val($('#NirnayAdikari').val());
+                $(firstElement).find('.FukwaAmount').val($('#FukwaAmount').val());
+                $(firstElement).find('.FukwaDate').val($('#FukwaDate').val());
+                $(firstElement).find('.FukwaDateEng').val($('#FukwaDateEng').val());
+                $(firstElement).find('.FukuwaType').val($('#FukuwaType').val()).trigger('change');
+            }
+        }
+
+    </script>
+}
+

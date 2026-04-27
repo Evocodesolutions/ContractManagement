@@ -1,0 +1,99 @@
+﻿@model Planning.Areas.Admin.Models.PlaningEntryViewModel.EndDtaeExtended
+
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+    <link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery.maskedinput.js"></script>
+
+
+
+@*@using (Ajax.BeginForm("PlanningEndDateExtendForm", "PlanningEntry", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess", OnFailure = "OnFailure" }))
+*@
+@using (Ajax.BeginForm("PlanningEndDateExtendForm", "PlanningEntry", new { area = "Admin" }, new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess", OnFailure = "OnFailure" }, new { id = "FormName" }))
+
+{
+    <fieldset>
+
+        <fieldset>
+            <legend>योजनाको समाप्ति मिति </legend>
+            <div class="box-tools col-md-12">
+                <button type="button" id="btn-Add" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; मिति थप्नुहोस</button>
+            </div>
+            @Html.HiddenFor(x => x.Planning_Entry_Id)
+
+            @{
+                var count = 0;
+                if (Model.EndDtaeExtendedList == null)
+                {
+                    count = 0;
+                }
+                else
+                {
+                    count = Model.EndDtaeExtendedList.Count;
+                }
+
+            }
+            @if (count == 0)
+            {
+                @Html.Partial("_AddEndDates")
+            }
+            else
+            {
+                foreach (var item in Model.EndDtaeExtendedList)
+                {
+                    @Html.Partial("_AddEndDates", item)
+                }
+            }
+
+            <div id="SamitiSadashya">
+            </div>
+
+
+        </fieldset>
+
+
+        <div class="clearfix"></div>
+        @*<div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label"></label>
+                <div class="col-lg-7 col-md-7">
+                    <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                    @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+                </div>
+            </div>*@
+
+    </fieldset>
+    @*<input type="submit" class="btn-primary btn-lg " style="float:right" />*@
+}
+
+<script type="text/javascript">
+    //jQuery(function ($) {
+    //    $("#Registration_Date").mask("9999/99/99");
+    //});
+</script>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-Add').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMoreEndDates", "PlanningEntry")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#SamitiSadashya').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+</script>
+
+
+
+
+

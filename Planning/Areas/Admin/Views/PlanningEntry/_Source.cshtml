@@ -1,0 +1,61 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@using Planning.Helpers
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+@using (Html.BeginCollectionItem("SourceList"))
+{
+    <div id="SourceFormgroup">
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.SourceName)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-3">@Html.DropDownListFor(model => model.SourceId, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSourceSubTypeBySourceId()" }) </div>
+                    <div class="col-md-3">@Html.DropDownListFor(model => model.SourceTypeId, Planning.Utility.CommonUtility.GetSourceTypeList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" }) </div>
+                    <div class="col-md-3">@Html.DropDownListFor(model => model.LoanGrantId, Planning.Utility.CommonUtility.GetLoanGrantTypeNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" }) </div>
+                    <div class="col-md-3">@Html.DropDownListFor(model => model.DemandNoDemandId, Planning.Utility.CommonUtility.GetDemandNoDemandNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" }) </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-delete">
+            <a href='javascript:;' onclick=javascript:removeSource()><span class='fa fa-minus-square fa-2x'></span></a>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+}
+<script>
+    function removeSource() {
+        $("#SourceFormgroup").remove();
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId() {
+        //debugger;
+        var value = $('#SourceId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#SourceTypeId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#SourceTypeId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>

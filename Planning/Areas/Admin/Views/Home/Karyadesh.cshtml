@@ -1,0 +1,176 @@
+﻿
+@model Planning.Areas.Admin.Models.TriyougaNagarpalikaViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .cotract_letter {
+        border: 1px solid #ccc;
+        margin: 30px 0px;
+        padding: 30px;
+    }
+
+        .cotract_letter header-sec img {
+            max-width: 100%;
+            max-height: 100px;
+        }
+
+    .header-section h1 {
+        font-size: 50px;
+        /*letter-spacing: 5px;*/
+    }
+
+    .header-section h2 {
+        font-size: 32px;
+    }
+
+    .header-section h3, .subject h3 {
+        font-size: 28px;
+    }
+
+    .header-section h4 {
+        font-size: 30px;
+        margin-top: 15px;
+    }
+
+    .header-section h1, .header-section h2, .header-section h3,
+    .header-section h4, .subject h3, .letter_footer h3, .letter_content h4 ,.letter-bodartha h3 {
+        font-weight: 600;
+    }
+
+    .subject h3 {
+        margin-top: 60px;
+    }
+
+    .letter_footer {
+        margin-top: 60px;
+    }
+
+        .letter_footer, .letter_footer strong, .letter_content {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+            .letter_footer ul {
+                margin-top: 15px;
+            }
+
+                .letter-bodartha ul li {
+                    list-style-type: none;
+                }
+
+                    .letter_footer ul li span {
+                        padding-left: 20px;
+                        vertical-align: middle;
+                        display: inline-block;
+                        position: relative;
+                        margin-top: -14px;
+                    }
+
+                    .letter-bodartha, .letter-bodartha strong, .letter-bodartha {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+
+</style>
+
+
+<style>
+    .personName {
+        border-style: none;
+    }
+
+        .personName:hover {
+            border-style: none;
+        }
+
+        .personName:focus {
+            border-style: none;
+        }
+</style>
+
+
+
+<div class="container">
+    <div class="cotract_letter">
+        <div class="row header-section">
+            <div class="col-md-2">
+                <img src="~/img/gov-logo.png" /><br /><br />
+                <p><h5><strong>पत्र संख्या :</strong></h5></p>
+                <p><h5><strong>चलानी नम्बर :</strong></h5></p>
+            </div>
+            <div class="col-md-10 text-center">
+                <div class="col-md-10">
+                    <h1>त्रियुगा नगरपालिका</h1>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-md-10">
+                    <h2>नगर कार्यपालिकाको कार्यालय</h2>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-md-9">
+                    <h3>गाईघाट, उदयपुर</h3>
+                </div>
+                <div class="col-md-3">
+                    <p><h5><strong>१ नं. प्रदेश, नेपाल</strong></h5></p>
+                    <br /><br />
+                    @{ var date = DateTime.Now;}
+                    <p><strong>मितिः @date.ToShortDateString()</strong></p>
+                </div>
+                </div>
+        </div>
+
+        <div class="text-center subject"><h3> विषय: कार्यदेश बारे । </h3></div>
+        <br />                                        
+        <br />
+        <div class="letter_content">
+            <h4>श्री..............</h4>
+            अध्यक्ष
+            <br /><br /><br />
+            <p>
+               &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; उपरोक्त विषयमा आ.व..................को.....................कार्यक्रमवाट
+                ............उ.स.त्रि.न.पा ......................कार्यको लागि मिति :..........
+                मा भएको सम्झोेता बमोजिम यस कार्यलयको प्राविधिकको प्रत्यक्ष निर्देशनमा गुणस्तरीय र सम्झोेतामा उल्लेख भएको
+                समय भित्र नै योजना सम्पन्न गर्न हुन कार्यदेश दिइएको छ ।
+            </p>
+        </div>
+
+        <div class="letter_footer">
+            <div class="row">
+                <div class="col-lg-8 col-md-6">
+                    
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    ...............................................
+                    <p>योजना अनुगमन तथा तथ्याङ्क शाखा</p>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <div class="letter-bodartha">
+            <div class="row">
+                <div class="col-lg-8 col-md-6">
+                    <h3>वोधार्थ</h3>
+                    <ul>
+                        <li>१. &nbsp;श्री आर्थिक प्रशासन शाखा </li>
+                        <li>२. &nbsp;वडा कार्यालय वडा नं. .......आवश्यक निरीक्षण हुन </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+    </div>
+</div>
+
+

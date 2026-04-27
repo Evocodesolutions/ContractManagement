@@ -1,0 +1,1081 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCViewModel
+@{
+    ViewBag.Title = "PIU/PUDBC";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    decimal totalApprovedBudget = 0;
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.js"></script>
+
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">PIU/PUDBC</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">कार्यक्रम तर्जुमा राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>१.आर्थिक वर्ष</label>
+                                                @*@Html.DropDownListFor(model => model.FiscalYearRecordId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @disabled = "disabled" })*@
+
+                                                @Html.DropDownListFor(model => model.FiscalYearRecordId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.FiscalYearRecordId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>२.ब.उ.शि.नं.</label>
+                                                @Html.DropDownListFor(model => model.BudgetUpasirshakId, Planning.Utility.CommonUtility.GetBudgetUpasirshakList(), new { @class = "form-control budgetsirskak" })
+
+                                                @Html.ValidationMessageFor(model => model.BudgetUpasirshakId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>चालु</label>
+                                                @Html.RadioButtonFor(model => model.ChaluOrPunjigat, "1", new { @class = "chalu", @onclick = "chaluOrPunjigat(this)" }) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                <label>पुँजीगत</label>
+                                                @Html.RadioButtonFor(model => model.ChaluOrPunjigat, "2", new { @class = "punjigat", @onclick = "chaluOrPunjigat(this)" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>अफिसको नाम</label>
+                                                @Html.DropDownListFor(model => model.OfficeId, Planning.Utility.CommonUtility.GetOfficeList(), new { @class = "form-control", @onchange = "chaluOrPunjigat(this)" })
+                                                @Html.ValidationMessageFor(model => model.OfficeId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label> सिलिंग रकम(हजार मा)</label>
+                                                @*@Html.TextBoxFor(model => model.BudgetAmount, new { @class = "form-control amount", @readonly = "readonly" })
+                                                    @Html.ValidationMessageFor(model => model.BudgetAmount, "", new { @class = "text-danger" })*@
+                                                <input type="text" class="form-control" id="BudgetAmount1" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>कुल बजेट रकम रु(हजार मा)</label>
+                                                @Html.TextBoxFor(model => model.BudgetAmount, new { @class = "form-control", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.BudgetAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6" hidden>
+                                            <div class="form-group">
+                                                <label>अयोजना फाइल अपलोड</label>
+                                                @if (Model.FilePath == null)
+                                                {
+                                                    <input type="file" name="FilePath" id="FilePath" class="form-control" placeholder="Choose File" />
+                                                }
+                                                else if (Model.FilePath != null)
+                                                {
+                                                    var fileName = Path.GetFileName(Model.FilePath);
+
+                                                    @Html.TextBoxFor(m => m.FilePath, new { type = "file", @class = "form-control", @placeholder = "Choose File" })
+
+                                                    @*<input type="file" name="FilePath" id="FilePath" class="form-control" placeholder="Choose File" value="@fileName" />*@
+
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <fieldset>
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-6" id="ne">
+                                            <div class="form-group">
+                                                <label>३.१ नया</label>
+                                                @Html.CheckBoxFor(model => model.KaryaKaramMag_Naya, new { @class = "form-control", @id = "naya" })
+                                                @Html.ValidationMessageFor(model => model.BudgetAmount, "", new { @class = "text-danger" })
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group" id="new1" hidden>
+                                            <div>
+                                                <button type="button" id="btn-AddNew" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp;नया थप्नुहोस्</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6" id="kram">
+                                            <div class="form-group">
+                                                <label>३.२ क्रमागत</label>
+                                                @Html.CheckBoxFor(model => model.KaryaKaramMag_Kramagat, new { @class = "form-control", @id = "kramagat" })
+                                                @Html.ValidationMessageFor(model => model.KaryaKaramMag_Kramagat, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group" id="kramgat1" hidden>
+                                            <div>
+                                                <button type="button" id="btn-AddKramgat" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp;नया क्रमागत थप्नुहोस्</button>
+                                            </div>
+                                        </div>
+                                        <!--<div class="form-group" id="Excel" hidden>
+                                            <div>-->
+                                        <!--<button type="button" id="btn-Excel" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp;Excel थप्नुहोस्</button>
+                                            </div>
+                                        </div>-->
+                                    </div>
+                                </fieldset>
+                                // added for additional
+
+                                @*if (Model.karmgatlist.Count > 0)
+                                    {
+                                        foreach (var item in Model.karmgatlist)
+                                        {
+                                            @Html.Partial("_AddKramgat", item);
+                                        }
+
+                                    }
+                                    if (Model.karyaKaramlist.Count > 0)
+                                    {
+                                        foreach (var item in Model.karyaKaramlist)
+                                        {
+                                            @Html.Partial("_AddNayaKaryakaram", item);
+                                        }
+
+                                    }*@
+                                <fieldset id="getNew">
+                                </fieldset>
+                                <fieldset id="getKramgat">
+                                </fieldset>
+
+                                <div class="clearfix"></div>
+                                <fieldset style="margin-top:4px;">
+                                    <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                        <button type="submit" class="btn btn-success">Save</button>
+                                    </div>
+                                </fieldset>
+
+
+
+
+                            }
+                            @if (Model.karyaKaramlist.Count > 0)
+                            {
+                                var i = 1;
+                                <fieldset>
+                                    <table id="table_id" class="table table-bordered display">
+                                        <thead>
+                                            <tr>
+                                                <th>S.N. </th>
+                                                <th>कार्यक्रम </th>
+                                                <th>खर्च शीर्षक </th>
+                                                <th>रकम </th>
+
+                                                <th>Approve/Disapproved</th>
+                                                <th>कार्य </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.karyaKaramlist)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    @*<td>@item.Karyakaram</td>
+                                                        <td>@item.KarchaSirshak</td>
+                                                        <td>@item.Rakam</td>*@
+
+                                                    <td>
+                                                        <text>
+                                                            <div class="edit1234" data-id="@item.Id" data-propertyname="KaryaKaram">@item.Karyakaram</div>
+                                                        </text>
+                                                    </td>
+                                                    <td>@item.KarchaSirshak</td>
+                                                    <td>
+                                                        <text>
+                                                            <div class="edit111" data-id="@item.Id" data-propertyname="Rakam">@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Rakam)</div>
+                                                        </text>
+                                                    </td>
+                                                    <td>
+                                                        @if (item.IsApprove == true)
+                                                        {
+                                                            totalApprovedBudget = totalApprovedBudget + Convert.ToDecimal(item.Rakam ?? "0");
+                                                            <span>Approved</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span>Disapproved</span>
+                                                        }
+
+                                                    </td>
+                                                    <td>
+                                                        <a class="btn btn-success btn-sm" title="Edit" data-id="@item.Id" onclick="editNayaKaryaKaram(this)"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                                        <a class="btn btn-danger btn-sm" title="delete" @*href="@Url.Action("Delete", "PIU_PUDBC", new { id = item.Id})"*@ onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                                        <a class="btn btn-blue-grey btn-sm" target="_blank" title="विवरण" href="@Url.Action("DetailNew", "PIU_PUDBC", new { id = item.Id})"><i class="fa fa-book"></i> विवरण</a>
+                                                        @if (!User.IsInRole("User") && item.IsApprove == true)
+                                                        {
+                                                            <a class="btn btn-info btn-sm" data-id="@item.Id" data-Naya="Naya" data-ChaluPunjigat=@Model.ChaluOrPunjigat data-work="@item.IsApprove" onclick="updateApproveDisapprove(this)">Disapprove</a>
+                                                        }
+                                                        @if (!User.IsInRole("User") && item.IsApprove == false)
+                                                        {
+                                                            <a class="btn btn-info btn-sm" data-id="@item.Id" data-Naya="Naya" data-ChaluPunjigat=@Model.ChaluOrPunjigat data-work="@item.IsApprove" onclick="updateApproveDisapprove(this)">Approve</a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th>जम्मा</th>
+                                                <th> </th>
+                                                <th> </th>
+                                                <th>रु.<span>@Planning.Utility.NepaliEnglishNumber.English_Nepali(totalApprovedBudget.ToString())</span></th>
+                                                <th> </th>
+                                                <th> </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </fieldset>
+                            }
+                            @if (Model.karmgatlist.Count > 0)
+                            {
+                                var i = 1;
+                                <fieldset>
+                                    <table id="table_id" class="table table-bordered display">
+                                        <thead>
+                                            <tr>
+                                                <th>S.N.</th>
+                                                <th>कार्यक्रम </th>
+                                                <th>खर्च शीर्षक </th>
+                                                <th>प्रस्तावित बजेट</th>
+                                                <th>स्वीकृत</th>
+                                                <th>कार्य </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.karmgatlist)
+                                            {
+                                                <tr>
+                                                    <td>@i</td>
+                                                    <td>
+                                                        <text>
+                                                            <div class="edit12" data-id="@item.Id" data-propertyname="KaryaKaram">@item.KaryaKaram</div>
+                                                        </text>
+                                                    </td>
+                                                    <td>@item.KarchaSirshark</td>
+                                                    <td>
+                                                        @*<text>
+                                                                <div class="edit1" data-id="@item.Id" data-propertyname="SamjhautaRakam">@item.SamjhautaRakam</div>
+                                                            </text>*@
+                                                        <text>
+                                                            <div class="edit1" data-id="@item.Id" data-propertyname="Budget">@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget)</div>
+                                                        </text>
+                                                    </td>
+                                                    <td>
+                                                        @if (item.IsApprove == true)
+                                                        {
+                                                            totalApprovedBudget = totalApprovedBudget + Convert.ToDecimal(item.Budget ?? "0");
+                                                            <span>स्वीकृत भएको</span>
+                                                        }
+                                                        else
+                                                        {
+                                                    <span>स्वीकृत नभएको</span>
+                                                        }
+
+                                                    </td>
+                                                    <td>
+                                                        <a class="btn btn-success btn-sm" title="Edit" data-id="@item.Id" onclick="editKramgat(this)"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                                        <a class="btn btn-danger btn-sm" title="delete" @*href="@Url.Action("Delete", "PIU_PUDBC", new { id = item.Id})"*@ onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                                        <a class="btn btn-blue-grey btn-sm" target="_blank" title="विवरण" href="@Url.Action("DetailKramgat", "PIU_PUDBC", new { id = item.Id})"><i class="fa fa-book"></i> विवरण</a>
+
+                                                        @if (!User.IsInRole("User") && item.IsApprove == true)
+                                                        {
+                                                            <a class="btn btn-dark btn-info" data-id="@item.Id" data-kramgat="Kramgat" data-chaluPunjigat=@Model.ChaluOrPunjigat data-work="@item.IsApprove " onclick="updateApproveDisapprove1(this)">अस्वीकृत</a>
+                                                        }
+                                                        @if (!User.IsInRole("User") && item.IsApprove == false)
+                                                        {
+                                                            <a class="btn btn-dark btn-info" data-id="@item.Id" data-kramgat="Kramgat" data-chaluPunjigat=@Model.ChaluOrPunjigat data-work="@item.IsApprove " onclick="updateApproveDisapprove1(this)">स्वीकृत</a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th>जम्मा </th>
+                                                <th> </th>
+                                                <th> </th>
+                                                <th>रु.<span>@Planning.Utility.NepaliEnglishNumber.English_Nepali(totalApprovedBudget.ToString())</span></th>
+                                                <th> </th>
+                                                <th> </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </fieldset>
+                            }
+                            @*<fieldset>
+                                        <table id="table_id" class="table table-bordered display">
+                                            <thead>
+                                                <tr>
+                                                    <th>S.N. </th>
+                                                    <th>कार्यक्रम </th>
+                                                    <th>खर्च शीर्षक </th>
+                                                    <th>रकम </th>
+                                                    <th>कार्य </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Testing1</td>
+                                                    <td>123</td>
+                                                    <td>१०००००</td>
+                                                    <td>Edit,Delete,Details</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>Testing1</td>
+                                                    <td>123</td>
+                                                    <td>१०००००</td>
+                                                    <td>Edit,Delete,Details</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th>S.N. </th>
+                                                    <th>कार्यक्रम </th>
+                                                    <th>खर्च शीर्षक </th>
+                                                    <th>रकम </th>
+                                                    <th>कार्य </th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </fieldset>
+                                </div>*@
+                            <div class="clearfix"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+<script src="~/Scripts/jeditable.js"></script>
+@*<script>
+        document.getElementById("File").onchange = function () {
+            document.getElementById("uploadFile2").value = this.value;
+        };
+    </script>*@
+<script>
+    $(document).ready(function () {
+        chaluOrPunjigat1();
+        if ( $('#kramagat').prop('checked')) {
+            $("#new1").hide();
+            $("#ne").hide();
+            $("#kramgat1").show();
+            $("#Excel").show();
+            $('#naya').prop('checked', false);
+        }
+        else if  ($('#naya').prop('checked')) {
+            $("#new1").show();
+            $("#kramgat1").hide();
+            $("#kram").hide();
+            $('#kramagat').prop('checked', false);
+
+        }
+        $('#table_id').DataTable();
+
+        var value = "@Html.Raw(Model.ChaluOrPunjigat)";
+        if (parseInt(value) == 1) {
+            $('.chalu').prop('checked');
+        }
+        else {
+            $('.punjigat').prop('checked');
+        }
+
+
+    });
+ //   getCompareChaluOrPunjigat();
+    $('#BudgetUpasirshakId').select2(
+        { width: '100%' });
+    $('#OfficeId').select2(
+        { width: '100%' });
+
+    function GetDistrict(e) {
+        // var value = $("#state option:selected").val();
+         var row = $(e).closest('.naya');
+         var value = $(row).find('.state1').val();
+
+        $.ajax({
+            url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                // $("#district").html(items);
+
+                $(row).find('.district1').html(items);
+            }
+        });
+    }
+
+    function GetPalika(e) {
+       // var value = $("#district option:selected").val();
+        var row = $(e).closest('.naya');
+        var value = $(row).find('.district1').val();
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                //  $("#palika").html(items);
+                $(row).find('.palika1').html(items);
+            }
+        });
+    }
+    function chaluOrPunjigat(e) {
+        debugger;
+        var data = $(e).val();
+        var budgetUpasirshakId = $("#BudgetUpasirshakId").val();
+        var officeId = $("#OfficeId").val();
+        if (parseInt(budgetUpasirshakId) > 0 && ( budgetUpasirshakId != null || budgetUpasirshakId != "")) {
+            $.ajax({
+                url: "@Url.Action("GetBudgetRakamAccToChaluOrPunjigat", "CommonAjax")",
+                data: { value: data, id: budgetUpasirshakId, officeId: officeId },
+                dataType: "json",
+                type: "POST",
+                error: function () {
+                    alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+                },
+                success: function (data) {
+                    $("#BudgetAmount1").val(data);
+                }
+            })
+        }
+        else {
+            alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+        }
+    }
+     function chaluOrPunjigat1() {
+         debugger;
+         var data = "";
+        var value = "@Html.Raw(Model.ChaluOrPunjigat)";
+        if (parseInt(value) == 1) {
+             data = 1;
+        }
+        else {
+             data = 2;
+        }
+
+        var budgetUpasirshakId = $("#BudgetUpasirshakId").val();
+        var officeId = $("#OfficeId").val();
+        if (parseInt(budgetUpasirshakId) > 0 && ( budgetUpasirshakId != null || budgetUpasirshakId != "")) {
+            $.ajax({
+                url: "@Url.Action("GetBudgetRakamAccToChaluOrPunjigat", "CommonAjax")",
+                data: { value: data, id: budgetUpasirshakId, officeId: officeId },
+                dataType: "json",
+                type: "POST",
+                error: function () {
+                    alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+                },
+                success: function (data) {
+                    $("#BudgetAmount1").val(data);
+                }
+            })
+        }
+        else {
+            alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+        }
+    }
+    function getCompareChaluOrPunjigat() {
+        debugger;
+         var data = $("#ChaluOrPunjigat").val();
+        var budgetUpasirshakId = $("#BudgetUpasirshakId").val();
+        var officeId = $("#OfficeId").val();
+        if (parseInt(budgetUpasirshakId) > 0 && ( budgetUpasirshakId != null || budgetUpasirshakId != "")) {
+            $.ajax({
+                url: "@Url.Action("GetBudgetRakamAccToChaluOrPunjigat", "CommonAjax")",
+                data: { value: data, id: budgetUpasirshakId, officeId: officeId },
+                dataType: "json",
+                type: "POST",
+                error: function () {
+                    alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+                },
+                success: function (data) {
+                    $("#BudgetAmount1").val(data);
+                }
+            })
+        }
+        else {
+            alert("बजेट उपशीर्षक नं र अफिस छान्नुहोस्!!");
+        }
+    }
+
+</script>
+<script>
+
+
+    $("#samjhautaMiti").nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+<script>
+    $("#sampannaMiti").nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+<script>
+    $("#bahubarsiyaSamjhautaMiti").nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+<script>
+    $('#naya').change(function () {
+        if (this.checked) {
+            //  $("#naya1").show();
+            $("#new1").show();
+            //   $("#kramagat1").hide();
+            $("#kramgat1").hide();
+            $("#kram").hide();
+            $('#kramagat').prop('checked', false);
+        }
+        //else {
+        // //   $("#naya1").hide();
+        //    $("#new1").hide();
+        //    $("#kramagat1").hide();
+        //    $("#ne").hide();
+        //}
+    });
+
+    $('#kramagat').change(function () {
+        if (this.checked) {
+            $("#new1").hide();
+            $("#ne").hide();
+            $("#kramgat1").show();
+            $("#Excel").show();
+            $('#naya').prop('checked', false);
+        }
+        //else {
+        //    $("#new1").hide();
+        //    $("#kramgat1").hide();
+        //    $("#kram").hide();
+        //}
+    });
+</script>
+<script type="text/javascript">
+                var $ = jQuery.noConflict();
+                $('#btn-AddNew').on('click', function () {
+                    debugger;
+                    $.ajax({
+                        url: '@Url.Action("AddNayaKaryakaram", "PIU_PUDBC")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('#getNew').append(result);
+                        },
+                        error: function () {
+                        }
+                    });
+                });
+</script>
+<script type="text/javascript">
+                var $ = jQuery.noConflict();
+                $('#btn-AddKramgat').on('click', function () {
+                    debugger;
+                    $.ajax({
+                        url: '@Url.Action("AddKramgat", "PIU_PUDBC")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('#getKramgat').append(result);
+                        },
+                        error: function () {
+                        }
+                    });
+                });
+</script>
+<script>
+
+    function getNew(e) {
+        debugger;
+          $.ajax({
+                        url: '@Url.Action("AddDPRFile", "PIU_PUDBC")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('#DPR').append(result);
+                        },
+                        error: function () {
+                        }
+                });
+    }
+
+</script>
+
+<script>
+    function getTotal(e) {
+        debugger;
+        var value = $(".amount").val() ?? 0;
+        if (value == "") {
+            value = 0;
+        }
+        var value1 = $(e).closest('.naya1').find('.rakam').val();
+        var total = parseInt(value) + parseInt(value1);
+        $(".amount").val(total);
+    }
+</script>
+<script>
+    function editKramgat(e) {
+        debugger;
+        var id = $(e).data('id');
+         $.ajax({
+                        url: '@Url.Action("AddKramgat", "PIU_PUDBC")',
+                        type: 'GET',
+                        data: {id:id },
+                        success: function (result) {
+                            SetData(result);
+                        },
+                        error: function () {
+                        }
+                    });
+
+    }
+    function editNayaKaryaKaram(e) {
+         debugger;
+        var id = $(e).data('id');
+         $.ajax({
+                        url: '@Url.Action("AddNayaKaryakaram", "PIU_PUDBC")',
+                        type: 'GET',
+                        data: {id:id },
+                        success: function (result) {
+                            SetData1(result);
+                        },
+                        error: function () {
+                        }
+                    });
+    }
+    function SetData(data) {
+        $("#new1").hide();
+        $("#ne").hide();
+        $('#naya').prop('checked', false);
+        $("#kramgat1").show();
+        $('#kramagat').prop('checked', true);
+     //   $("#kramgat1").html(data);
+        $('#getKramgat').html(data);// HTML DOM replace
+    }
+    function SetData1(data) {
+        $("#new1").show();
+        $("#ne").show();
+        $('#naya').prop('checked', true);
+        $("#kramgat1").hide();
+        $('#kramagat').prop('checked', false);
+        //   $("#kramgat1").html(data);
+        $('#getNew').html(data);// HTML DOM replace
+    }
+</script>
+<script>
+    $(document).ready(function () {
+
+        var oldValue = '';
+        $('.edit1').editable('/Admin/PIU_PUDBC/EditRakam', {
+            cssclass: 'custom-class',
+            tooltip: 'click to edit me...',
+            width: 'none',
+            height: 'none',
+            cancel: '<button class="btn btn-danger btn-sm">Cancel</button>',
+            submit: '<button class="btn btn-success btn-sm">Save</button>',
+            cancelcssclass: 'btn btn-danger',
+            submitcssclass: 'btn btn-success',
+            onsubmit: function (settings, original) {
+                oldValue = original.revert;
+            },
+            submitdata: function () {
+                return {
+                    id: $(this).data('id'),
+                    PropertyName: $(this).data('propertyname')
+                }
+            },
+            callback: function (value, settings) {
+                var jsonData = $.parseJSON(value);
+                if (jsonData.status) {
+                    $(this).text(jsonData.value);
+                }
+                else {
+                    $(this).text(oldValue);
+                }
+                location.reload();
+            }
+        });
+
+        $('.edit12').editable('/Admin/PIU_PUDBC/EditKaryaKaram', {
+            cssclass: 'custom-class',
+            tooltip: 'click to edit me...',
+            width: 'none',
+            height: 'none',
+            cancel: '<button class="btn btn-danger btn-sm">Cancel</button>',
+            submit: '<button class="btn btn-success btn-sm">Save</button>',
+            cancelcssclass: 'btn btn-danger',
+            submitcssclass: 'btn btn-success',
+            onsubmit: function (settings, original) {
+                oldValue = original.revert;
+            },
+            submitdata: function () {
+                return {
+                    id: $(this).data('id'),
+                    PropertyName: $(this).data('propertyname')
+                }
+            },
+            callback: function (value, settings) {
+                var jsonData = $.parseJSON(value);
+                if (jsonData.status) {
+                    $(this).text(jsonData.value);
+                }
+                else {
+                    $(this).text(oldValue);
+                }
+                location.reload();
+            }
+        });
+    });
+</script>
+<script>
+    function updateApproveDisapprove(e) {
+
+            debugger;
+
+            if (confirm('Are you sure?')) {
+                debugger;
+            var PiuId = parseInt(@Html.Raw(Model.Id));
+            var work = $(e).data("work");
+            var id = $(e).data("id");
+            var type = $(e).data("Naya");
+        //  var officeId = $("#OfficeId").data("id");
+            var compareAmount = $("#BudgetAmount1").val();
+            if (PiuId > 0) {
+                var amount = $("#BudgetAmount").val();
+                $.ajax({
+                    url: '@Url.Action("GetTotalAmount", "CommonAjax")',
+                    type: 'GET',
+                    data: { id: id, PiuId: PiuId, amount: amount, work: work, compareAmount: compareAmount,type:type },
+                    success: function (result) {
+
+                        if (result) {
+                            debugger;
+                                  var id = $(e).data("id");
+                                  var data = $(e).data("naya");
+                                  var chaluPunjigat = $(e).data("chalupunjigat");
+                                  var work = $(e).data("work");
+                                  $.ajax({
+                                      url: '@Url.Action("ApproveDisapprove", "PIU_PUDBC")',
+                                      type: 'GET',
+                                      data: { id: id, data: data, chaluPunjigat: chaluPunjigat, work: work },
+                                      success: function (result1) {
+                                         // alert(result.message);
+                                          debugger;
+                                           location.reload();
+                                      },
+                                      error: function () {
+                                      }
+                                  });
+                        }
+                        else {
+                            alert("सिलिंग रकम भन्दा प्रस्तावित बजेट बेसी भयो");
+                        }
+                      //  CompareValues(e);
+                    },
+                    error: function () {
+                    }
+                });
+        }
+
+            } else {
+                //action cancelled
+                console.log('Cancel is clicked.');
+            }
+     //
+    }
+    function CompareValues(e) {
+        debugger;
+        var compareAmount = parseFloat($("#BudgetAmount1").val());
+        var budgetAmount = parseFloat($("#BudgetAmount").val());
+        if (compareAmount > budgetAmount)
+        {
+            alert("Amount Exceeded!!");
+            var PiuId = parseInt(@Html.Raw(Model.Id));
+            var work = true;
+            var id = $(e).data("id");
+            if (PiuId > 0) {
+                var amount = $("#BudgetAmount").val();
+                $.ajax({
+                    url: '@Url.Action("GetTotalAmount", "CommonAjax")',
+                    type: 'GET',
+                    data: { id: id, PiuId: PiuId, amount: amount, work: work },
+                    success: function (result) {
+                        debugger;
+                        //  alert(result.message);
+                        location.reload();
+                    },
+                    error: function () {
+                    }
+                });
+            }
+        }
+    }
+    @*function updateApproveDisapprove1(e) {
+        debugger;
+        if (confirm('Are you sure?')) {
+            debugger;
+            var id = $(e).data("id");
+            var data = $(e).data("kramgat");
+            var chaluPunjigat = $(e).data("chalupunjigat");
+            var work = $(e).data("work");
+             $.ajax({
+                        url: '@Url.Action("ApproveDisapprove", "PIU_PUDBC")',
+                        type: 'GET',
+                  data: { id: id, data: data, chaluPunjigat: chaluPunjigat, work: work },
+                        success: function (result) {
+                            alert(result.message);
+                            location.reload();
+                        },
+                        error: function () {
+                        }
+                    });
+
+        } else {
+            //action cancelled
+            console.log('Cancel is clicked.');
+        }
+    }*@
+</script>
+<script>
+     function updateApproveDisapprove1(e) {
+        debugger;
+       if (confirm('Are you sure?')) {
+                debugger;
+            var PiuId = parseInt(@Html.Raw(Model.Id));
+            var work = $(e).data("work");
+            var id = $(e).data("id");
+            var type = $(e).data("kramgat");
+        //  var officeId = $("#OfficeId").data("id");
+            var compareAmount = $("#BudgetAmount1").val();
+            if (PiuId > 0) {
+                var amount = $("#BudgetAmount").val();
+                $.ajax({
+                    url: '@Url.Action("GetTotalAmount", "CommonAjax")',
+                    type: 'GET',
+                    data: { id: id, PiuId: PiuId, amount: amount, work: work, compareAmount: compareAmount,type:type },
+                    success: function (result) {
+
+                        if (result) {
+                              var id = $(e).data("id");
+                              var data = $(e).data("kramgat");
+                              var chaluPunjigat = $(e).data("chalupunjigat");
+                              var work = $(e).data("work");
+                               $.ajax({
+                                          url: '@Url.Action("ApproveDisapprove", "PIU_PUDBC")',
+                                          type: 'GET',
+                                          data: { id:id, data:data, chaluPunjigat:chaluPunjigat, work:work },
+                                          success: function (result) {
+                                              alert(result.message);
+                                              location.reload();
+                                          },
+                                          error: function () {
+                                          }
+                                      });
+
+
+                        }
+                        else {
+                            alert("सिलिंग रकम भन्दा प्रस्तावित बजेट बेसी भयो!!");
+                        }
+                      //  CompareValues(e);
+                    },
+                    error: function () {
+                    }
+                });
+        }
+
+            } else {
+                //action cancelled
+                console.log('Cancel is clicked.');
+            }
+    }
+</script>
+
+
+<script>
+    $(document).ready(function () {
+
+        var oldValue = '';
+        $('.edit1234').editable('/Admin/PIU_PUDBC/EditNayaRakam', {
+            cssclass: 'custom-class',
+            tooltip: 'click to edit me...',
+            width: 'none',
+            height: 'none',
+            cancel: '<button class="btn btn-danger btn-sm">Cancel</button>',
+            submit: '<button class="btn btn-success btn-sm">Save</button>',
+            cancelcssclass: 'btn btn-danger',
+            submitcssclass: 'btn btn-success',
+            onsubmit: function (settings, original) {
+                oldValue = original.revert;
+            },
+            submitdata: function () {
+                return {
+                    id: $(this).data('id'),
+                    PropertyName: $(this).data('propertyname')
+                }
+            },
+            callback: function (value, settings) {
+                debugger;
+                var jsonData = $.parseJSON(value);
+                if (jsonData.status) {
+                    $(this).text(jsonData.value);
+                }
+                else {
+                    $(this).text(oldValue);
+                }
+                location.reload();
+            }
+        });
+
+        $('.edit111').editable('/Admin/PIU_PUDBC/EditNayaKaram', {
+            cssclass: 'custom-class',
+            tooltip: 'click to edit me...',
+            width: 'none',
+            height: 'none',
+            cancel: '<button class="btn btn-danger btn-sm">Cancel</button>',
+            submit: '<button class="btn btn-success btn-sm">Save</button>',
+            cancelcssclass: 'btn btn-danger',
+            submitcssclass: 'btn btn-success',
+            onsubmit: function (settings, original) {
+                oldValue = original.revert;
+            },
+            submitdata: function () {
+                return {
+                    id: $(this).data('id'),
+                    PropertyName: $(this).data('propertyname')
+                }
+            },
+            callback: function (value, settings) {
+                var jsonData = $.parseJSON(value);
+                if (jsonData.status) {
+                    $(this).text(jsonData.value);
+                }
+                else {
+                    $(this).text(oldValue);
+                }
+                location.reload();
+            }
+        });
+    });
+</script>
+
+<script>
+     function GetDistrict(e) {
+        // var value = $("#state option:selected").val();
+         var row = $(e).closest('.naya1');
+         var value = $(row).find('.state1').val();
+
+         $.ajax({
+             url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+             data: { id: value },
+             dataType: "json",
+             type: "POST",
+             error: function () {
+                 alert("An error occurred.");
+             },
+             success: function (data) {
+                 var items = "";
+
+                 $.each(data, function (i, item) {
+                     items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                 });
+
+                 // $("#district").html(items);
+
+                 $(row).find('.district1').html(items);
+             }
+         });
+    }
+
+    function GetPalika(e) {
+       // var value = $("#district option:selected").val();
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.district1').val();
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                //  $("#palika").html(items);
+                $(row).find('.palika1').html(items);
+            }
+        });
+    }
+
+</script>

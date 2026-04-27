@@ -1,0 +1,30 @@
+﻿
+@{
+    var data = Planning.Utility.CommonUtility.GetOrganization_HeaderData();
+}
+<div>
+    <div class="col-md-12 col-12" style="display: flex; justify-content: space-evenly">
+        <div>
+            @*<img src="~/img/gov-logo.png"*@
+            <img src="~/img/gov-logo.png"
+                 alt="gov_logo"
+                 width="100"
+                 height="100" />
+        </div>
+        <div style="text-align: center; padding-top: 35px">
+            <h2 style="font-size: 28px; color: red; "><b>@data.Organization_Name</b></h2>
+            <h1 style="font-size: 35px; color: red; "><b>@data.Organization_Type</b></h1>
+        </div>
+        <div>
+            <img src="~/img/FB_IMG_1591922305732.jpg"
+                 alt="Logo"
+                 width="100"
+                 height="100" />
+        </div>
+    </div>
+    <div class="col-md-12 col-12" style="border-bottom: 2px solid black">
+        <p style="font-size: 18px;  text-align: right"><b style="color: red !important;">@data.District_Name</b></p>
+        <p class="text-right" style="font-size: 18px;"><b style="color: red!important;">@data.State_Country</b></p>
+    </div>
+</div>
+

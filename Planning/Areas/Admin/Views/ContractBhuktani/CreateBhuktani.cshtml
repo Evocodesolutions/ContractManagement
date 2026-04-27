@@ -1,0 +1,385 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractBhuktaniViewModel
+@{
+    ViewBag.Title = "Consultant";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/NepaliDatePicker/nepali.datepicker.v3.7.min.js"></script>
+<link href="~/NepaliDatePicker/nepali.datepicker.v3.7.min.css" rel="stylesheet" />
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">Consultant</li>
+    </ul>
+</div>
+
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl"><strong style="color:yellow">  @Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId)</strong> को भुक्तानि गर्नुहोस</h3>
+
+                            @using (Html.BeginForm("CreateBhuktani", "ContractBhuktani", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.HiddenFor(model => model.Id)
+                                                @Html.HiddenFor(model => model.ContractId)
+                                                @Html.DisplayNameFor(model => model.FiscalYearId)
+                                                @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PaymentTypeId)
+                                                @Html.DropDownListFor(model => model.PaymentTypeId, Planning.Utility.CommonUtility.GetBhuktaniPrakar(), new { @class = "form-control", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.PaymentTypeId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.GoshwaraVoucherNo)
+                                                @Html.TextBoxFor(model => model.GoshwaraVoucherNo, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.GoshwaraVoucherNo, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.BillNo)
+                                                @Html.TextBoxFor(model => model.BillNo, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.BillNo, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.ContractAmt)
+                                                @Html.TextBoxFor(model => model.ContractAmt, new { @class = "form-control", @type = "number", @step = "0.01", @onchange = "CalKaryDiyekoAmount()" })
+                                                @Html.ValidationMessageFor(model => model.ContractAmt, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.ContractVAT)
+                                                @Html.TextBoxFor(model => model.ContractVAT, new { @class = "form-control", @type = "number", @step = "0.01", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.ContractVAT, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PsAmount)
+                                                @Html.TextBoxFor(model => model.PsAmount, new { @class = "form-control", @type = "number", @step = "0.01", @readonly = "readonly" })
+                                                @Html.ValidationMessageFor(model => model.PsAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.KaryDiyekoAmount)
+                                                @Html.TextBoxFor(model => model.KaryDiyekoAmount, new { @class = "form-control", @type = "number", @step = "0.01" })
+                                                @Html.ValidationMessageFor(model => model.KaryDiyekoAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.RunningBill)
+                                                @Html.TextBoxFor(model => model.RunningBill, new { @class = "form-control", @type = "number", @step = "0.01", @onchange = "CalPrabidhikDetailsAmount()" })
+                                                @Html.ValidationMessageFor(model => model.RunningBill, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.VAT)
+                                                @Html.TextBoxFor(model => model.VAT, new { @class = "form-control", @type = "number", @step = "0.01", @readonly = "readonly", @onchange = "CalPrabidhikDetailsAmount()" })
+                                                @Html.ValidationMessageFor(model => model.VAT, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.RunningBillPs)
+                                                @Html.TextBoxFor(model => model.RunningBillPs, new { @class = "form-control", @type = "number", @step = "0.01", @onchange = "CalPrabidhikDetailsAmount()" })
+                                                @Html.ValidationMessageFor(model => model.RunningBillPs, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PrabidhikDetailsAmount)
+                                                @Html.TextBoxFor(model => model.PrabidhikDetailsAmount, new { @class = "form-control", @type = "number", @step = "0.01", @onchange = "CalBhuktaniAmount()" })
+                                                @Html.ValidationMessageFor(model => model.PrabidhikDetailsAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PaskiAmount)
+                                                @Html.TextBoxFor(model => model.PaskiAmount, new { @class = "form-control", @type = "number", @step = "0.01", @onchange = "CalBhuktaniAmount()" })
+                                                @Html.ValidationMessageFor(model => model.PaskiAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.PrabidhikDetailsMiti)
+                                                @Html.TextBoxFor(model => model.PrabidhikDetailsMiti, new { @class = "form-control" })
+                                                @Html.HiddenFor(model => model.PrabidhikDetailsMitiEng)
+                                                @Html.ValidationMessageFor(model => model.PrabidhikDetailsMiti, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.YojanaMulykanDate)
+                                                @Html.TextBoxFor(model => model.YojanaMulykanDate, new { @class = "form-control" })
+                                                @Html.HiddenFor(model => model.YojanaMulykanDateEng)
+                                                @Html.ValidationMessageFor(model => model.YojanaMulykanDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.DharutiAmount)
+                                                @Html.TextBoxFor(model => model.DharutiAmount, new { @class = "form-control", @type = "number", @step = "0.01" })
+                                                @Html.ValidationMessageFor(model => model.DharutiAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.BhuktaniDate)
+                                                @Html.TextBoxFor(model => model.BhuktaniDate, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.BhuktaniDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.BhuktaniAmount)
+                                                @Html.TextBoxFor(model => model.BhuktaniAmount, new { @class = "form-control", @type = "number", @step = "0.01" })
+                                                @Html.ValidationMessageFor(model => model.BhuktaniAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-12"><button type="button" id="btn-Add" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; करकट्टी थप्नुहोस</button></div>
+                                        <div id="BhukataniTaxPartial" style="min-height:50px; margin: 0px 10px">
+                                            @if (Model.BhuktaniTaxList.Count > 0)
+                                            {
+                                                foreach (var item in Model.BhuktaniTaxList)
+                                                {
+                                                    @Html.Partial("_PartialBhuktaniTax", item)
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <div>
+                                                    @Html.Action("PartialBhuktaniTax")
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button class="btn btn-primary btn-sm" onclick="history.back()" style="text-align:right;"><span class="fa fa-arrow-left"></span> पछाडि फर्कनुहोस्</button>
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function GetNepaliCurrentDate() {
+        var selectedDate = NepaliFunctions.GetCurrentBsDate();
+        var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function GetADDate() {
+        var selectedDate = NepaliFunctions.GetCurrentAdDate();
+        var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+        var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+        var date = selectedDate.year + '-' + month + '-' + day;
+        return date;
+    }
+    function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+        var cDate = GetNepaliCurrentDate();
+        NpDate.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                AdDate.value = a.ad;
+            }
+        });
+    }
+    function NepaliDatePickerCal(date) {
+        date.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+        });
+    }
+    function NepaliDatePickerCalForClassName(date) {
+        date.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+        });
+    }
+
+    function NepaliDatePickerCalForPartialViewWithADDate(date) {
+        date.nepaliDatePicker({
+            ndpYear: true,
+            ndpMonth: true,
+            readOnlyInput: true,
+            onChange: function (a) {
+                for (var i = 0; i < date.length; i++) {
+                    if (date[i].value === a.bs) {
+                        date[i].closest('div').getElementsByClassName('AdDate')[0].value = a.ad;
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<script>
+    function CalPrabidhikDetailsAmount() {
+        var runningBill = $('#RunningBill').val() || 0;
+        var runningBillPs = $('#RunningBillPs').val() || 0;
+        var vatamount = parseFloat(runningBill) * 13 / 100;
+        $('#VAT').val(vatamount.toFixed(2))
+
+        var vat = $('#VAT').val() || 0;
+        var totalAmount = parseFloat(runningBill) + parseFloat(runningBillPs) + parseFloat(vat);
+        $('#PrabidhikDetailsAmount').val(totalAmount.toFixed(2))
+        CalKaryDiyekoAmount()
+        CalBhuktaniAmount()
+    }
+
+    function CalBhuktaniAmount() {
+        var prabidhikAmt = $('#PrabidhikDetailsAmount').val() || 0;
+        var paskiAmount = $('#PaskiAmount').val() || 0;
+        var karkattiAmount = 0;
+        var taxVATAmounts = document.querySelectorAll('.taxVATAmount');
+        for (var i = 0; i < taxVATAmounts.length; i++) {
+            var currentValue = taxVATAmounts[i].value || 0;
+            karkattiAmount += parseFloat(currentValue);
+        }
+        var totalAmount = parseFloat(prabidhikAmt) - parseFloat(paskiAmount) - parseFloat(karkattiAmount);
+        $('#BhuktaniAmount').val(totalAmount.toFixed(2))
+    }
+
+
+    function CalKaryDiyekoAmount() {
+        var contractAmt = $('#ContractAmt').val() || 0;
+        var psAmt = $('#PsAmount').val() || 0;
+        var vatAmt = parseFloat(contractAmt) * 13 / 100;
+        $('#ContractVAT').val(vatAmt.toFixed(2));
+        var totalAmount = parseFloat(contractAmt) + parseFloat(psAmt) + parseFloat(vatAmt);
+        $('#KaryDiyekoAmount').val(totalAmount.toFixed(2))
+    }
+</script>
+
+<script type="text/javascript">
+    $(function () {
+        NepaliDatePickerCalWithAdDateConverter(document.getElementById('PrabidhikDetailsMiti'), document.getElementById('PrabidhikDetailsMitiEng'))
+        NepaliDatePickerCalWithAdDateConverter(document.getElementById('YojanaMulykanDate'), document.getElementById('YojanaMulykanDateEng'))
+        NepaliDatePickerCal(document.getElementById('BhuktaniDate'))
+        CalPrabidhikDetailsAmount()
+    })
+</script>
+<script>
+    $('#btn-Add').click(function () {
+        $.ajax({
+            url: '@Url.Action("PartialBhuktaniTax")',
+            success: function (result) {
+                $('#BhukataniTaxPartial').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+
+    function RemoveRow(a) {
+        $(a).parents(".newRow").remove();
+        CalPrabidhikDetailsAmount();
+    }
+</script>
+
+<script type="text/javascript">
+    function VerifyVatTax(a) {
+        debugger;
+        var id = $(a).val() || 0;
+        if (id === 0) {
+            return;
+        }
+        var taxVATClassess = document.getElementsByClassName('taxVATKarkatiId');
+        var taxVATIDs = new Array();
+        for (var i = 0; i < taxVATClassess.length; i++) {
+            var currentValue = taxVATClassess[i].value || 0;
+            if (currentValue > 0) taxVATIDs.push(currentValue);
+        }
+        if (hasDuplicates(taxVATIDs)) {
+            $(a).val('')
+            $(a).parents(".newRow").find('.taxVATAmount').val('');
+            CalBhuktaniAmount()
+            alert('यो शीर्षकको करकट्टी पहिलानै प्रयोग भैसकेको छ !!!')
+        } else {
+            //var mainAmount = ($('#RunningBill').val() || 0);
+            var mainAmount = id == 7 ? ($('#VAT').val() || 0) : ($('#RunningBill').val() || 0);
+            //var mainAmount = id == 7 ? ($('#VAT').val() || 0) : ($('#VAT').val() || 0);
+            if (mainAmount === 0) {
+                $(a).val('')
+             //   alert(' रनिङ्ग बिल मा रकम राख्नुहोस!!!');
+                alert(' VAT मा रकम राख्नुहोस!!!');
+                return;
+            }
+            $.ajax({
+                url: '@Url.Action("GetKarkatiValueById")',
+                data: { id: id },
+                success: function (data) {
+                    var tax = parseFloat(mainAmount) * parseFloat(data) / 100;
+                    $(a).parents(".newRow").find('.taxVATAmount').val(tax.toFixed(2));
+                    CalBhuktaniAmount()
+                },
+                error: function () {
+                    alert('error in calling ajax !!')
+                }
+            });
+        }
+    }
+    function hasDuplicates(array) {
+        var uniqueArray = $.grep(array, function (value, index) {
+            return array.indexOf(value) === index;
+        });
+
+        return array.length !== uniqueArray.length;
+    }
+</script>

@@ -1,0 +1,66 @@
+﻿@model Planning.Areas.Admin.Models.NewSetupViewModel.BudgetUpasirshakDetailViewModel
+@{
+    ViewBag.Title = "ExcelUpload";
+    var i = 1;
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <h2 style="text-align: center; font-weight: 600;">एक्सेल उपलोड</h2>
+                @if (ViewBag.Message != null)
+                {
+                    <span>@ViewBag.Message</span>
+                }
+                <div class="divider text-left">
+                    @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {                                      
+                        <div class="form-group panel-heading">
+                            <label>फाइल अपलोड</label>
+                            <input type="file" name="file" accept=".xlsx, .xls, .csv" />
+                            <input class="btn btn-success" type="submit" id="Submit" name="Submit" value="Submit" style="margin-top: 5px;" />
+                        </div>
+                    }
+                </div>
+
+                <div>@Html.Raw(ViewBag.error) </div>
+
+                <div id="strid">
+
+                    <table class="table table-bordered table-striped table-responsive table-sort" onmouseover="AcionShow()" style="width:100%;" id="example">
+                        <thead>
+                            <tr>
+                                <th>क्र.स.</th>
+                                <th>बजेट उपाशीर्षक</th>
+                                <th>आफिस</th>
+                                <th>चालु</th>
+                                <th>पुँजीगत</th>
+                                <th>जम्मा</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.list.Count > 0)
+                            {
+                                foreach (var item in Model.list)
+                                {
+                                    <tr>
+                                        <td>@i</td>
+                                        <td>@item.BudgetUpasirsakId</td>
+                                        <td>@item.OfficeId</td>
+                                        <td>@item.ChaluAmount</td>
+                                        <td>@item.Punjigat</td>
+                                        <td>@item.TotalAmount</td>
+                                    </tr>
+                                    i++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

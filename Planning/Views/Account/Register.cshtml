@@ -1,0 +1,88 @@
+﻿
+
+@*<div class="page login-page">
+    <div class="form-outer text-center d-flex align-items-center login_box">
+        <div class="form-inner">
+            <div class="logo text-uppercase row">
+                <div class="col-lg-2 col-md-3 col-sm-4">
+                    <figure> <img src="~/img/nepal.gif" /> </figure>
+                </div>
+                <div class="col-lg-10 col-md-9 col-sm-8">
+                    <span>योजना प्रबन्ध प्रणाली </span>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <form method="get" class="text-left form-validate">
+                <h4><strong>@ViewBag.Title</strong></h4>
+                <div class="form-group">
+                    <label for="login-username">ई-मेल</label>
+                    <input id="login-username" type="text" class="form-control" name="loginUsername" required data-msg="Please enter your username" class="input-material">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">पासवर्ड</label>
+                    <input id="login-password" type="password" class="form-control" name="loginPassword" required data-msg="Please enter your password" class="input-material">
+                </div>
+                <div class="form-group text-center">
+                    <a id="login" href="index.html" class="btn btn-primary">Login</a>
+                </div>
+            </form><a href="javascript:void(0)" class="forgot-pass">Forgot Password?</a><small>Do not have an account? </small><a href="register.html" class="signup">Signup</a>
+        </div>
+        <div class="copyrights text-center">
+            <p>Develop by <a href="javascript:void(0)" class="external">Softech Foundation</a></p>
+        </div>
+    </div>
+</div>*@
+@*<code>Design By: Bikash Bhandari {bikash.433@gmail.com}</code>*@
+
+
+
+@model Planning.Models.RegisterViewModel
+@{
+    ViewBag.Title = "नयाँ प्रयोगकर्ता दर्ता गर्नुहोस्";
+      Layout = "~/Areas/Admin/Views/Shared/_layoutForLogins.cshtml";
+
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    
+    <hr />
+    @Html.ValidationSummary("", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
+        <div class="col-md-8">
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+        <div class="col-md-8">
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+        <div class="col-md-8">
+            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+        </div>
+    </div> 
+    @*<div class="form-group">
+        @Html.LabelFor(m => m.UserType, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.UserType, new { @class = "form-control" })
+        </div>
+    </div>*@
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" class="btn btn-default" value="प्रयोगकर्ता दर्ता गर्नुहोस्" />
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

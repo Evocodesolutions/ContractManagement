@@ -1,0 +1,54 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBC_New_KaryakaramViewModel
+@{
+    ViewBag.Title = "DetailNew";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.js"></script>
+
+
+@*<h2>Detail</h2>*@
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="#"> Home</a></li>
+        <li class="active">Details</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<section style="background:#efefe9;">
+    <div class="container">
+        <div class="row">
+            <div class="board">
+                <div class="tab-content">
+
+                    <h3 class="step_ttl">Details</h3>
+                    <table>
+                        <tr>
+                            <td>कार्यक्रम:</td>
+                            <td>@Model.Karyakaram</td>
+                        </tr>
+                        <tr>
+                            <td>कुल रकम रु (हजारमा):</td>
+                            <td>@Model.Rakam</td>
+                        </tr>
+                        <tr>
+                            <td>निवेदक फाइल अपलोड:</td>
+                            <td>
+                                <img src="@Model.Nibedak_FilePath" style="height:40px;width:40px;" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

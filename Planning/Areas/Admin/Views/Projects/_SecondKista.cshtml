@@ -1,0 +1,31 @@
+﻿
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("ProjectContractFinancialViewModelList2"))
+{
+    @Html.HiddenFor(model => model.Kista_Kram, new { @class = "form-control", @Value = "दोश्राे" })
+    <div class="col-md-1">दोश्रो किस्ता</div>
+    <div class="col-md-2">@Html.TextBoxFor(model => model.Kista_Rakam, new { @class = "form-control", @id = "Kista_Rakam2" })</div>
+    <div class="col-md-2">@Html.TextBoxFor(model => model.Payment_Date, new { @class = "form-control", @id = "Payment_Date2", @placeholder = "____/__/__" })</div>
+    <div class="col-md-2">@Html.TextBoxFor(model => model.Peski_Bhuktani, new { @class = "form-control", @id = "Peski_Bhuktani2", @readonly = "readonly" })</div>
+    <div class="col-md-2">@Html.TextBoxFor(model => model.Sarta, new { @class = "form-control", @id = "Sarta2" })</div>
+    <div class="col-md-3 form-group">@Html.TextAreaFor(model => model.Remarks, new { @class = "form-control", @id = "Description2" })</div>
+    <div class="clearfix"></div>
+}
+
+
+@*<script type="text/javascript">
+    jQuery(function ($) {
+        $("#Payment_Date2").mask("9999/99/99");
+    });
+</script>*@
+<script>
+    $("#Payment_Date2").nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+
+</script>  

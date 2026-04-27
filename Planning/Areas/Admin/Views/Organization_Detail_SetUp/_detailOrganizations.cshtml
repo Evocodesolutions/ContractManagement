@@ -1,0 +1,44 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@{
+    ViewBag.Title = "EditOrganizationDetail";
+ 
+
+}
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">संगठनको विवरण </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                @Html.HiddenFor(model => model.Organization_Detail_Id)
+                                @Html.HiddenFor(model => model.Organization_Type_Id)
+                                @Html.HiddenFor(model => model.Status)
+
+                                if (Model.Organization_Type_Id == 1)
+                                {
+                                    <div class="getUpabhoktaSamiti">@Html.Partial("_DetailUpabhoktaSamiti")</div>
+                                }
+                                else if (Model.Organization_Type_Id == 2)
+                                {
+                                    <div class="getSanstha">@Html.Partial("_detailOrganizationDetail")</div>
+                                }
+                                else if (Model.Organization_Type_Id == 3)
+                                {
+                                    <div class="getNijiChhetra">@Html.Partial("_detailOrganizationDetail")</div>
+                                }
+                                //@Html.Partial("Organization_Detail_Add")
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+  
+
+
+
+

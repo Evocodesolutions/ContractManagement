@@ -1,0 +1,135 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    table, tr, td, th {
+        border: 1px solid black;
+        text-align: center;
+        padding: 10px !important;
+    }
+
+    @@media {
+        @@page {
+            size: landscape
+        }
+    }
+</style>
+<div style="padding: 0px 15px 0px 15px">
+    @Html.Partial("_Header")
+
+    <div class="col-md-12 col-12 row">
+        <div class="col-md-4 col-4">
+            <div style="color: black">
+                <p style="font-size: 14px">योजनाको नाम: @Model.YojanDetails.YojanaNameNepali </p>
+                <p style="font-size: 14px;">लागत अनुमानः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.EstimatedAmount)</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-4">
+            <div style="color: black">
+                <p style="font-size: 14px">ठेक्का नम्बर: @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber) </p>
+                <p style="font-size: 14px; ">Bid Security Amount: @Planning.Utility.NepaliEnglishNumber.English_Nepali((Model.BidSecurities.PaymentType == "नगद" ? Model.BidSecurities.BSAmount : Model.BidSecurities.TotalBankGuarantyAmt))</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-4">
+            <div style="color: black">
+                <p style="font-size: 14px">सूचना प्रकाशित मिति: @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate)</p>
+                <p style="font-size: 14px; "></p>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="1" rowspan="2">क्र.स.</th>
+                    <th colspan="2">पेश गर्ने बोलपत्र दाता आपुर्तिकर्ता व्यक्तिको</th>
+                    <th colspan="4">रकम जम्मा गरेको भए</th>
+                    <th colspan="5">बैंक ग्यारेन्टी पेश गरेको भए</th>
+                    <th colspan="4">Bid Security फिर्ता सम्बन्धि विवरण</th>
+                </tr>
+                <tr>
+                    <th>नाम</th>
+                    <th>ठेगाना</th>
+                    <th>जम्मा गरेको<br />रकम</th>
+                    <th>जम्मा गरेको<br />मिति</th>
+                    <th>जम्मा गरिएको<br />बैंकको नाम</th>
+                    <th>जम्मा गरिएको<br />खाता नम्बर</th>
+                    <th>बैंक<br />ग्यारेन्टी<br />नम्बर</th>
+                    <th>बैंक<br />ग्यारेन्टी<br />रकम</th>
+                    <th>जारी गरेको<br />मिति</th>
+                    <th>लागू हुने मिति</th>
+                    <th>जारी गर्ने बैंकको<br />नाम</th>
+                    <th>निर्णय<br />मिति</th>
+                    <th>निर्णय गर्ने<br />अधिकारी</th>
+                    <th>फिर्ता रकम</th>
+                    <th>फिर्ताको <br />माध्यम</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>3</td>
+                    <td>4</td>
+                    <td>5</td>
+                    <td>6</td>
+                    <td>7</td>
+                    <td>8</td>
+                    <td>9</td>
+                    <td>10</td>
+                    <td>11</td>
+                    <td>12</td>
+                    <td>13</td>
+                    <td>14</td>
+                    <td>15</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    @{
+                        var data = Model.BidSecurities.ConsultantList.FirstOrDefault();
+                    }
+                    <td></td>
+                    <td>@data.MainPerson</td>
+                    <td>@data.Address</td>
+                    @if (Model.BidSecurities.PaymentType == "नगद")
+                    {
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.BSAmount)</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.IssueDate)</td>
+                        <td>@Model.BidSecurities.TotalBankName</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.TotalBankAccountNo)</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    }
+
+                    @if (Model.BidSecurities.PaymentType == "बैंक")
+                    {
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.TotalBankGuarantyNo)</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.TotalBankGuarantyAmt)</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.IssueDate)</td>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.FromDate)</td>
+                        <td>@Model.BidSecurities.TotalBankName</td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    }
+                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.DecisionDate)</td>
+                    <td>@Model.BidSecurities.DecisionOfficer</td>
+                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BidSecurities.FukuwaAmt)</td>
+                    <td>@Model.BidSecurities.FukuwaType</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

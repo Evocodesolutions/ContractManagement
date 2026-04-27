@@ -1,0 +1,389 @@
+﻿@model Planning.Areas.Admin.Models.AnuSuchiViewModel.AnuSuchiViewModel
+
+@{
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+
+
+
+
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+
+    <style type="text/css" media="print">
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #333333 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                color: #333333 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            table tr.anusuchiBody {
+                background-color: #eeeeee !important;
+                border-color: #ffffff !important;
+            }
+        }
+    </style>
+
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td><img src="~/img/gov-logo.png" style="max-height:150px; max-width:100%;" /></td>
+            <td>
+                <h5>अनुसूची (१)</h5>
+                <h2><strong>आ.ब.&nbsp;&nbsp; @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.RunningFiscalYear) &nbsp;&nbsp; को वार्षिक योजना तथा कार्यक्रम</strong></h2>
+                <h3><strong> @Model.Organization_Name को &nbsp;&nbsp; @*नगरपालिकाको*@</strong></h3>
+                <h4><strong> वडास्तरीय योजनातर्फ</strong></h4>
+            </td>
+        </tr>
+    </table>
+
+    <p></p>
+    <table width="100%" border="0" cellpadding="10">
+        <tr>
+            <td style="text-align:right;"><strong>रु. हजारमा</strong></td>
+        </tr>
+    </table>
+    <table width="100%" border="1" cellspacing="0" style="font-size:12px !important; border-color:#ffffff !important; color:#333333 !important;">
+
+        <tr class="anusuchiHeading" style="background:#333333; color:#ffffff; border-color:#ffffff;">
+            <th scope="col"> क्र.सं. </th>
+            <th scope="col"> वडा नं </th>
+            <th scope="col"> ब.ख.शि.नं. </th>
+            <th scope="col"> कार्यक्रम / आयोजनाको नाम </th>
+            <th scope="col"> विनियोजित रकम रू. </th>
+            <th scope="col"> रकमको श्रोत </th>
+            <th scope="col"> कैफियत </th>
+        </tr>
+
+        @*@{
+            decimal? totalAmount = 0;
+        }*@
+
+        @foreach (var ward in Model.AnuSuchiViewModelListByWard)
+        {
+            decimal? totalAmount = 0;
+            decimal? totalwardSum = 0;
+            foreach (var item in Model.OdaAnuSuchiViewModelList)
+            {
+                if (ward.WardId == item.WardId)
+                {
+                    decimal? totalSum = 0;
+
+            <tr class="anusuchiHeading" style="background-color:#666666 !important; color:#ffffff;">
+                <th scope="col" colspan="7" style="text-align:left;">@item.WorkArea</th>
+            </tr>
+                decimal? amt = item.Biniyojit_Rakam;
+            <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#666666 !important; color:#000000 !important;">
+                <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                <td scope="col">@ward.WardNo</td>
+                <td scope="col">@item.SubBudgetId</td>
+                @*<td scope="col">@item.Karyakram_Aayojana</td>*@
+
+                <td scope="col">
+                    @if(item.Karyakram_Aayojana!=null)
+                    {
+                        @item.Karyakram_Aayojana
+                    }
+                    else if(item.Karyakram!=null)
+                    {
+                        @item.Karyakram
+                    }
+                    else if(item.Planning_Name!=null)
+                    {
+                        @item.Planning_Name
+                    }
+                </td>
+
+                <td scope="col" class="totalamount">@item.Biniyojit_Rakam</td>
+                <input type="text" id="hidenBiniyojitAmount-@i" class="hidden biniyojitrakam" name="pay" value="@item.Biniyojit_Rakam" />
+                @*<td scope="col">@item.Source / @item.Source_Sub_Type_Name</td>*@
+                <td scope="col">
+                    @Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Id) / @Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Sub_Type_Id)
+                @*@item.Source / @item.Source_Sub_Type_Name*@
+                </td>
+                <td scope="col">&nbsp;</td>
+            </tr>
+            <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#666666 !important; color:#000000 !important;">
+                <td scope="col" colspan="4"><label class="pull-right"> जम्मा</label></td>
+                @*<td scope="col"><label class="finalAmount" name="amt"></label></td>*@
+                <td scope="col">
+                    @{
+                        totalSum = amt + totalSum;
+                        totalAmount = amt + totalAmount;
+                    }
+                    <label>@totalSum</label>
+                </td>
+                <td scope="col">&nbsp;</td>
+                <td scope="col">&nbsp;</td>
+            </tr>
+                            }
+                        }
+
+
+        <tr class="anusuchiBody" style="background-color:lightblue !important; border-color:#666666 !important; color:#000000 !important;">
+            <td scope="col" colspan="4"><label class="pull-right">वडा नं. &nbsp; @ward.WardNo &nbsp; को कुल जम्मा</label></td>
+            <td scope="col">
+                @{ 
+                    totalwardSum = totalAmount + totalwardSum;
+                }
+                <label>@totalwardSum</label>
+            </td>
+            <td scope="col">&nbsp;</td>
+            <td scope="col">&nbsp;</td>
+        </tr>
+                    }
+    </table>
+
+</div>
+
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+@*<script>
+    $(document).ready(function () {
+        //debugger;
+        var sum = 0;
+        var sumTotal = 0;
+        $(".biniyojitrakam").each(function () {
+            sum += parseFloat(this.value);
+        });
+        sumTotal = parseFloat(sum);
+        $(".finalAmount").html(sumTotal);
+    })
+</script>*@
+
+
+
+@*<script>
+        function printDiv(divID) {
+            Popup(jQuery(divID).html());
+            }
+            function Popup(data) {
+                var mywindow = window.open('', 'my div', 'height=400,width=600');
+                mywindow.document.write('<html><head><title></title>');
+                mywindow.document.write('<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" type="text/css" />');
+                mywindow.document.write('<style type="text/css">.test { color:red; } </style></head><body>');
+                mywindow.document.write(data);
+                mywindow.document.write('</body></html>');
+                mywindow.document.close();
+                mywindow.print();
+            }
+    </script>*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<div class="print_div">
+            <table width="100%" border="0" style="text-align:center;" cellpadding="8">
+                <tr>
+                    <td> अनुसूची (१)</td>
+                </tr>
+                <tr>
+                    <td> <strong>आ.ब.&nbsp;&nbsp; @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.Fiscal_Year) &nbsp;&nbsp; को वार्षिक योजना तथा कार्यक्रम</strong> </td>
+                </tr>
+                <tr>
+                    <td> <strong> ........नगरपालिकाको</strong> </td>
+                </tr>
+                <tr>
+                    <td> <strong> वडास्तरीय योजनातर्फ</strong> </td>
+                </tr>
+            </table>
+            <p></p>
+            <table width="100%" border="0" cellpadding="10">
+                <tr>
+                    <td style="text-align:right;">रु. हजारमा</td>
+                </tr>
+            </table>
+            <table width="100%" border="1" cellpadding="8" cellspacing="0">
+
+                <tr>
+                    <th scope="col">क्र.सं.</th>
+                    <th scope="col">वडा.नं.</th>
+                    <th scope="col">ब.ख.शि.न.</th>
+                    <th scope="col">कार्यक्रम / आयोजनाको नाम</th>
+                    <th scope="col">विनियोजित रकम रु.</th>
+                    <th scope="col">रकमको श्रोत</th>
+                    <th scope="col">केेफियत</th>
+                </tr>
+
+                @foreach (var item in Model.OdaAnuSuchiViewModelList)
+                {
+                <tr>
+                    <th scope="col" colspan="7">@item.WorkArea</th>
+                </tr>
+                <tr>
+                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                    <td>@item.WardNo</td>
+                    <td>@item.SubBudgetId</td>
+                    <td>@item.Karyakram_Aayojana</td>
+                    <td class="totalamount">@item.Biniyojit_Rakam</td>
+                    <input type="text" id="hidenBiniyojitAmount-@i" class="hidden biniyojitrakam" name="pay" value="@item.Biniyojit_Rakam" />
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td scope="col" colspan="4">जम्मा</td>
+                    <td><label class="finalAmount" name="amt"></label></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td scope="col" colspan="7"></td>
+                </tr>
+                <tr>
+                    <td scope="col" colspan="7"></td>
+                </tr>
+                }
+            </table>
+        </div>
+
+
+    <script>
+        $(document).ready(function () {
+            //debugger;
+            var sum = 0;
+            var sumTotal = 0;
+            $(".biniyojitrakam").each(function () {
+                sum += parseFloat(this.value);
+            });
+            sumTotal = parseFloat(sum);
+            $(".finalAmount").html(sumTotal);
+        })
+    </script>*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*<table>
+        <tr>
+            <td><input value="1" /></td>
+            <td><input value="2" /></td>
+            <td><input value="3" /></td>
+            <td class="rowsum">-</td>
+        </tr>
+        <tr>
+            <td><input value="4" /></td>
+            <td><input value="5" /></td>
+            <td><input value="6" /></td>
+            <td class="rowsum">-</td>
+        </tr>
+        <tr>
+            <td><input value="7" /></td>
+            <td><input value="8" /></td>
+            <td><input value="9" /></td>
+            <td class="rowsum">-</td>
+        </tr>
+        <tr>
+            <td class="colsum">-</td>
+            <td class="colsum">-</td>
+            <td class="colsum">-</td>
+        </tr>
+    </table>
+    <script>
+        $(document).ready(function () {
+            var row = 0,
+              col = 0,
+              ncol = 0;
+            var sum;
+            // sum by row
+            $("tr").each(function (rowindex) {
+                sum = 0;
+                col = 0;
+                $(this).find("td").each(function (colindex) {
+                    col++;
+                    newval = $(this).find("input").val();
+                    if (isNaN(newval)) {
+                        $(this).html(sum);
+                        if (col > ncol) {
+                            ncol = col - 1
+                        }
+                    } else {
+                        sum += parseInt(newval);
+                    }
+                });
+            });
+
+            // sum by col
+            for (col = 1; col < ncol + 1; col++) {
+                console.log("column: " + col);
+                sum = 0;
+                $("tr").each(function (rowindex) {
+                    $(this).find("td:nth-child(" + col + ")").each(function (rowindex) {
+                        newval = $(this).find("input").val();
+                        console.log(newval);
+                        if (isNaN(newval)) {
+                            $(this).html(sum);
+                        } else {
+                            sum += parseInt(newval);
+                        }
+                    });
+                });
+            }
+        });
+    </script>*@
+

@@ -1,0 +1,569 @@
+﻿
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+
+@{
+    ViewBag.Title = "ProjectsReport";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .tab {
+        overflow: hidden;
+        border: 1px solid #ccc;
+        background-color: #f1f1f1;
+    }
+
+        /* Style the buttons inside the tab */
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+            /* Change background color of buttons on hover */
+            .tab button:hover {
+                background-color: #ddd;
+            }
+
+            /* Create an active/current tablink class */
+            .tab button.active {
+                background-color: #ccc;
+            }
+
+    /* Style the tab content */
+    .tabcontent {
+        display: none;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-top: none;
+    }
+</style>
+<style>
+    .header-section .table tbody > tr {
+        border: none !important;
+    }
+
+    .body-section th, .body-section td {
+        padding: 0px !important;
+        text-align: center;
+    }
+
+    .body-section td {
+        color: #000000 !important;
+        text-align: center;
+    }
+
+    @@media print {
+        .header-section .table tr td {
+            border: none !important;
+            border: !important;
+            border-color: #fff !important;
+            padding: 0px !important;
+        }
+
+        .body-section th, .body-section td {
+            padding: 0px !important;
+            text-align: center;
+        }
+
+        .body-section td {
+            color: #000000 !important;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="tab-content">
+        @*@Html.LabelFor(x=>x.End_Date) @Model.End_Date*@
+        <div class="tab-pane fade in active" id="fiscalYearRecord">
+            <input type="button" class="btn btn-primary pull-right" value="सम्झौता प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+            <div class="main-content" id="printdiv">
+
+
+
+
+                <div class="header-section">
+                    <table class="table" border="0" style="border:0px !important; margin-top: 0px;margin-bottom: 0px;" cellpadding="0" cellspacing="0">
+                        <tbody>
+                            <tr>
+                                <td width="20%" style="border:none !important; border:0px !important;">
+                                    <img src="/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                                </td>
+                                <td width="60%" style="text-align:center; border:none !important; border:0px !important;">
+                                    <h2 style="margin-bottom: 8px; margin-top: 17px;">@Model.Organization_Name</h2>
+                                    <h3 style="margin-top: 0px; margin-bottom: 3px;">@Model.Organization_Type</h3>
+                                    <h4 style="margin-top: 0px; margin-bottom: 3px;">@Model.District_Name</h4>
+                                    <h5 style="margin-top: 0px; margin-bottom: 0px;">@Model.State_Country</h5>
+                                </td>
+                                <td width="20%" style="border:none !important; border:0px !important;">
+                                    <img src="/img/nagarpalika_logo.jpg" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="col-md-12">
+                    <div style="text-align:center; font-weight:bold;">
+                        <h4 style="text-align:center; font-weight:bold; margin-top:10px;">विषय: योजना सम्झौता ।</h4>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; line-height:18px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:0px; margin-bottom:0px;">तपसिल</b> </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;font-weight:bold;">
+                            <b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">@Model.Organization_Name र उपभोक्ता समिति बीचको सम्झौता</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">आर्थिक वर्षः<span>@Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId) </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            वजेट श्रोत: <span>वितिय समानिकरण </span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            वडा स्तरिय/नगर स्तरिय:  <span>
+                                @if (@Model.PlaningEntTypess == "O")
+                                {
+                                    /**/
+                                    <strong>
+                                        वडा स्तररिय
+                                    </strong>
+                                }
+                                else
+                                {
+                                    <strong>
+                                        नगर स्तररिय
+                                    </strong>
+
+                                }
+                            </span>
+                        </div>
+                        @if (@Model.PlaningEntTypess == "O")
+                        {
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">वडा नं.:<span>@Planning.Utility.CommonUtility.GetWardNameById(@Model.WardID) </span></div>
+                            /**/
+                        }
+                        @if (@Model.PlaningEntTypess == "N")
+                        {
+                            /**/
+                            foreach (var item in Model.ProjectEntry_WardlList)
+                            {
+                                <div class="col-lg-12 col-md-12" style="font-size:12px;">वडा नं.:<span>@Planning.Utility.CommonUtility.GetWardNameById(item.WardID) </span></div>
+                            }
+                        }
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            कार्यक्षेत्र: <span>@Planning.Utility.CommonUtility.GetWorkAreaNameNepalibyWorkAreaID(Model.WorkArea)</span>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                    सम्झौता गर्ने संस्थाको नामः सगरमाथा कन्स्ट्रक्सन
+                </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">१. सम्झौत गर्ने पक्ष र आयोजनाः</b> </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(क) उपभोक्त समिति /समुदायमा आधारीत संस्था /गेेर सरकारी संस्थाको विवरण : सम्झौता गर्ने संस्थाको प्रतिनिधीको,</b> </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">१. नामः@Model.Organization_representative_Name <span>  </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">२. पदः <span> @Model.Organization_Repesentative_Post </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">३. ठेगानाः <span>@Model.Organization_representative_address</span></div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(ख) आयोजनाको विवरणः</b> </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            १. नामः <span>
+                                @if (@Model.KaryakramId > 0)
+                                {
+                                    <span>
+                                        @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning) (@Planning.Utility.CommonUtility.GetKaryakramNameNepalibyID(Model.KaryakramId))
+                                    </span>
+                                }
+                                else
+                                {
+                                    @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning)
+                                }
+                            </span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">२. स्थानः <span>@Planning.Utility.CommonUtility.GetStateNameById(Model.stateid)  @Planning.Utility.CommonUtility.GetDistrictNameById(Model.districtid)   @Planning.Utility.CommonUtility.GetMunicipalityNameById(Model.miuncipality)</span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">३. उदेश्य: <span> @Model.tipanni </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">४. आयोजना स्वीकृत गर्ने निकायः <span>  </span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            ५.आयोजना शुरु हुने मितिः <span>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@Model.Start_Date)  </span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                            ६.आयोजना सम्पन्न हुने मितिः <span> @Planning.Utility.NepaliEnglishNumber.English_Nepali(@Model.End_Date)</span>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                    आयोजनाको लागत समबन्धि विवरण
+                </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">(क) लागत अनुमान रुः <span> @Model.PlanningEntryAnumanitAmount</span></div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px;">(ख) लागत व्यहोर्ने श्रोतहरुः <span></span></div>
+                        @{ int j = 1;
+                            int k = 1;}
+                        <table class="table table-bordered">
+                            <tbody>
+
+                                @foreach (var item in Model.KhrachaSourceList)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(j.ToString())
+                                        </td>
+                                        <td>
+                                            @Planning.Utility.CommonUtility.GetSourceNameById(@item.KhrachaSourceID)
+                                        </td>
+                                        <td>
+                                            @Planning.Utility.CommonUtility.GetSourceSubTypeNameById(@item.KhrachaSubSourceID)
+                                        </td>
+                                        <td>
+                                            @Planning.Utility.CommonUtility.GetSourceTypeById(@item.KhrachaSourcetype)
+                                        </td>
+                                        <td>
+                                            रू.@item.KhrachaAmout
+                                        </td>
+
+
+                                    </tr>
+
+                                    j++;
+                                }
+
+
+                            </tbody>
+                        </table>
+                        <div class="col-md-6" style="display:inline-block; position:relative; vertical-align:top; line-height:22px;">
+                            <table class="table table-hover">
+                                <tbody>
+                                    @foreach (var item in Model.ProjectEntry_Additional_SourceViewModelList)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(j.ToString())
+                                            </td>
+                                            <td>
+                                                @Planning.Utility.CommonUtility.GetAddiitionalSourceNameById(@item.additional_SourceId ?? 0)
+                                            </td>
+                                            <td>
+                                                रू. @Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.AdditionalAmount)
+                                            </td>
+                                        </tr>
+                                        j++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+                <br />
+
+
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">२. आयोजनावाट लाभान्वित हुने (प्रतिशतमा):</b> </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+
+                        @foreach (var item in Model.benificireslist)
+                        {
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">१. घर संख्याः <span> @item.GharDhuri </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">
+                                २. जनसंख्याः <span> महिला:- @item.TotalMale  जना</span>&nbsp;&nbsp;&nbsp;<span>
+                                    पुरुष:- @item.TotalFemale
+                                    जना
+                                </span>
+                            </div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">३. समुदायः <span>@Planning.Utility.CommonUtility.GetBeneficiariesGroupNepaliByID(@item.Beneficiaries_Group_Id) </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">४. अन्यः- समुदायमा आधारीत / गेेर सरकारी संस्थाः <span> </span></div>
+                            <div class="clearfix"></div>
+                        }
+
+                    </div>
+                </div>
+
+                <div class="clearfix"></div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">३. उपभोक्त समिति /गैर सरकारी संस्था /समुदायमा आधारीत संस्था सम्बन्धि विवरण :</b> </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                            <b>(क) समिति नाम :</b> <span>@Model.objOrganization_Detail_SetUpViewModel.Organization_Name_Nepali</span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                            <b>(ख) समिति प्रकार  :</b> <span>@Planning.Utility.CommonUtility.GetorganizationtypebyId(@Model.objOrganization_Detail_SetUpViewModel.Organization_Detail_Id)</span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                            <b>(ग ) समिति गठन भएको मितिः</b> <span>@Model.objOrganization_Detail_SetUpViewModel.Registration_Date</span>
+                        </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(घ ) पदाधिकारीको नाम र ठेगानाः</b> </div>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>पदाधिरीको नाम </th>
+                                    <th>लिङ्ग</th>
+                                    <th>पद </th>
+
+                                    <th>बुबाको नाम</th>
+                                    <th>
+                                        हजुर बुवा
+                                    </th>
+                                    <th>
+                                        मोबाइल नम्बर
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model.objOrganization_Detail_SetUpViewModel.SadashyaSamitiList)
+                                {
+                                    <tr>
+                                        <td>@item.Padadhikari_Name</td>
+                                        <td>
+                                            @Planning.Utility.CommonUtility.getgenderbyid(@item.Gender ?? 0)
+                                        </td>
+                                        <td>
+                                            @Planning.Utility.CommonUtility.getmemberbyid(@item.Position ?? 0)
+                                        </td>
+                                        <td>
+                                            @item.Father_Husband_Name
+                                        </td>
+                                        <td>
+                                            @item.Grand_Father_Name
+                                        </td>
+                                        <td>
+                                            @item.Mobile_No
+                                        </td>
+                                    </tr>
+
+                                }
+
+
+                            </tbody>
+                        </table>
+
+
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(ग) समिति गठन गर्दा उपस्थित लाभान्वितको संख्याः</b> <span>@Model.objOrganization_Detail_SetUpViewModel.Present_beneficiaries</span> </div>
+                        <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>(घ) समिति गठन गर्दा अनुपस्थित लाभान्वितको संख्याः</b> <span>@Model.objOrganization_Detail_SetUpViewModel.Absent_beneficiaries</span> </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">४. आयोजना सञ्चालन सम्वन्धित अनुभवः</b> </div>
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">५. उपभोक्त समिति समिदायमा आधारित संस्था गैर सरकारी संस्थाले प्राप्त गर्ने किस्ता विवरणः</b> </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:30px; line-height:22px;">
+                    <div class="col-lg-12 col-md-12  body-section" style="font-size:12px; font-weight:500; padding:0px 30px;">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>नाम</th>
+                                    <th>प्रतिशत</th>
+                                    <th>कुल रकम </th>
+
+                                    <th>कर रकम </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model.karkatiViewModelList)
+                                {
+                                    <tr>
+                                        <td>@Planning.Utility.CommonUtility.GetKarkatiNameById(@item.Karkati_Id)   </td>
+                                        <td>
+                                            @item.Karkatipercntage
+                                        </td>
+                                        <td>
+                                            @item.taxableamount
+                                        </td>
+                                        <td>
+                                            @item.taxamount
+                                        </td>
+                                    </tr>
+
+                                }
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="col-lg-12 col-md-12  body-section" style="font-size:12px; font-weight:500; padding:0px 30px;">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>किस्ता क्रम</th>
+                                <th>मिति</th>
+                                <th>किस्ता रकम</th>
+
+                                <th>कैफियत</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.ProjectContractFinancialSourceAmountList)
+                            {
+                                <tr>
+                                    <td>@item.Kista_Kram</td>
+                                    <td>
+                                        @Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.Payment_Date)
+                                    </td>
+                                    <td>
+                                        @Planning.Utility.NepaliEnglishNumber.English_Nepali(@item.Kista_Rakam.ToString())
+                                    </td>
+                                    <td>
+                                        @item.Remarks
+                                    </td>
+                                </tr>
+
+                            }
+
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold; text-align:center"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">सम्झौताका शर्तहरुः</b> </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">उपभोक्ता समितिको जिम्मेवारी तथा पालना गरिने शर्तहरु : </b> </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:22px;">
+                    <div class="row">
+                        @Html.Raw(Planning.Utility.CommonUtility.GetShrathaDetailNameById(@Model.Shratha_id ?? 0))
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:0px; margin-bottom:0px;">कार्यालयको जिम्मेवारी तथा पालना गरिने शर्तहरु : </b> </div>
+
+
+
+
+
+
+
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:bold;"><b style="font-weight:bold; font-size:14px; margin-top:10px; margin-bottom:0px;">उपयुक्त बमोजिम गर्न हामी मञ्जुर छौ ।</b> </div>
+                <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:500; padding-left:60px; line-height:30px;">
+                    <div class="row">
+                        <div class="col-md-6" style="display:inline-block; position:relative; vertical-align:top; line-height:22px;">
+                            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;">
+                                <b style="font-weight:bold;"> गाउँपालिका तर्फवाटः</b>
+                            </div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">नामः <span> @Model.MniciaplityMemberName  </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">दर्जा: <span> @Model.MniciaplityMemberPost </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सही मिति : <span> @Model.MniciaplitySignatureDate </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span> ............. </span></div>
+
+                        </div>
+                        <div class="col-md-6" style="display:inline-block;position:relative; line-height:22px;">
+                            <div class="col-lg-12 col-md-12" style="font-size:12px; font-weight:600;"><b>उपभोक्ता समितिको तर्फवाटः</b> </div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">अध्यक्षको नामः <span>@Model.OrganiztionMemberPrrsidientName  </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span> ........... </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सचिवको नामः <span> @Model.OrganizationSecretaryName  </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सही: <span> ............. </span></div>
+                            <div class="col-lg-12 col-md-12" style="font-size:12px;">सही मिति : <span> @Model.OrganizationSignatureDate </span></div>
+
+
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="clearfix"></div>
+</div>
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML =
+          "<html><head><title></title></head><body>" +
+          divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+
+<script>
+
+        function PrintElem(elem) {
+            Popup(jQuery(elem).html());
+        }
+
+        function Popup(data) {
+            var mywindow = window.open('', 'my div', 'height=400,width=600');
+            mywindow.document.write('<html><head><title></title>');
+            mywindow.document.write('<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" type="text/css" />');
+            mywindow.document.write('<style type="text/css">.test { color:red; } </style></head><body>');
+            mywindow.document.write(data);
+            mywindow.document.write('</body></html>');
+            mywindow.document.close();
+            mywindow.print();
+        }
+</script>
+
+
+
+
+
+
+<a href="" id="scroll-to-top" class="hidden-print"><i class="fa fa-chevron-up"></i></a>
+
+
+<div class="modal fade" id="logoutModal" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title text-center" style="color:dodgerblue">योजना प्रबन्ध प्रणाली</h3>
+            </div>
+            <div class="modal-body">
+                <p><h4 class="text-center" style="color:red">के तपाइँ लगआउट गर्न चाहानुहुन्छ ?</h4></p>
+            </div>
+            <div class="modal-footer text-center" style="text-align:center !important">
+                <form action="/Account/LogOff" method="post">
+                    <input name="__RequestVerificationToken" type="hidden" value="e72BhR8wKn9-CPoakaeXcMjjU7cjSVb7N2KMU5q_eCvg8ZOquFxLGlrXPhWjUf_IUGGIVKltVwfemxpRT7LLiIQKKU9oYwJ6dbeCXVmWjzqLHvVluyG5NS6KMKcjano_d-BJ69YZdMb8Uq8_VrsVUA2" />                        <input type="submit" value="चाँहान्छु" class="btn btn-success m-right-sm" />
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">चाँहादिन</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

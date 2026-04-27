@@ -1,0 +1,112 @@
+﻿@model Planning.Areas.Admin.Models.NewSetupViewModel.BudgetUpasirshakDetailViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बजेट उपशीर्षक विवरण </li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>बजेट उपशीर्षक  विवरण</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ राख्नुहोस", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                    @Html.ActionLink(" Excel Upload","Excel", null, new { @class = "btn btn-danger" })
+                </div>           
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>बजेट उपाशीर्षक</th>
+                            <th>आफिस</th>
+                            <th>चालु</th>
+                            <th>पुँजीगत</th>
+                            <th>जम्मा</th>
+                            <th>
+                                कार्य
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.list)
+                        {
+                            <tr>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString())
+                                </td>
+                                <td>
+                                    @item.BudgetUpasirshakName
+                                </td>
+                                <td>
+                                    @item.OfficeName
+                                </td>
+                                <td>@item.ChaluAmount</td>
+                                <td>@item.Punjigat</td>
+                                <td>@item.TotalAmount</td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Create", "BudgetUpasirshakDetail", new { id = item.Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "BudgetUpasirshakDetail", new { id = item.Id })" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @* For WorkArea *@
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">खर्चको विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+                                    @*<div class="col-md-6">
+                                            <button type="reset" class="btn btn-info">Clear</button>
+                                        </div>
+                                        <div class="col-md-6 text-left">
+                                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                                        </div>
+                                        <div class="clearfix"></div>*@
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

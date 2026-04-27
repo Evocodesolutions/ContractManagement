@@ -1,0 +1,81 @@
+
+                    <table class="table table-bordered table-condensed table-hover table-striped" id="divPrint">
+                        <thead>
+                            <tr class="success">
+                                <th>क्र.स.</th>
+                                <th>आर्थिक वर्ष</th>
+                                <th>वडा/नगर</th>
+                                <th>कार्यक्षेत्र</th>
+                                <th>आयोजनाको नाम</th>
+                                <th>लागत अनुमान</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <th>१</th>
+                                    <td>०७५/०७६</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>आर्थिक</td>
+                                    <td>सुरक्षा प्रतिभुति</td>
+                                    <td>१०००००</td>
+                                </tr>
+                                <tr>
+                                    <th>२</th>
+                                    <td>०७५/०७६</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>पूर्वाधार</td>
+                                    <td>सडक वरपर वृक्षारोपन </td>
+                                    <td>२०००००</td>
+                                </tr>
+                                <tr>
+                                    <th>३</th>
+                                    <td>०७५/०७६</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>पूर्वाधार</td>
+                                    <td>सिलाई बुनाई</td>
+                                    <td>२०००००</td>
+                                </tr>
+                                <tr>
+                                    <th>४</th>
+                                    <td>०७३/०७४</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>पूर्वाधार</td>
+                                    <td>ढल निर्माण</td>
+                                    <td>३०००००</td>
+                                </tr>
+                                <tr>
+                                    <th>५</th>
+                                    <td>072/073</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सामाजिक</td>
+                                    <td>सम्मान कार्यक्रम</td>
+                                    <td>५०००००</td>
+                                </tr>
+                                <tr>
+                                    <th>६</th>
+                                    <td>074/075</td>
+                                    <td>
+                                            <span>नगरस्तरीय</span>
+                                    </td>
+                                    <td>सामाजिक</td>
+                                    <td>बाटो निर्माण११</td>
+                                    <td></td>
+                                </tr>
+                        </tbody>
+                        <tfoot style="background-color:darkgrey; border:!important;">
+                        </tfoot>
+                    </table>
+                    <br>
+                    Page 1 of 1
+                    <div class="pagination-container"><ul class="pagination"><li class="active"><a>1</a></li></ul></div>
+                

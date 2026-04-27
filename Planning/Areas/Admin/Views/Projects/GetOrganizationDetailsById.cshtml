@@ -1,0 +1,39 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@{
+    Layout = null;
+}
+
+<fieldset>
+    <div class="form-group">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+
+            @if (Model.Organization_Detail_SetUpViewModelList.Count() > 0)
+            {
+                foreach (var item in Model.Organization_Detail_SetUpViewModelList)
+                {
+                    <div class="col-md-3"></div>
+                    <div class="col-md-3">
+                        <p>संगठनको नाम : @item.Organization_Name_Nepali</p>
+                        <p>दर्ता नम्बर : @item.Registration_Number</p>
+                        @*<p>दर्ता मिति : @item.Registration_Date.Value.ToShortDateString()</p>*@
+                        <p>दर्ता मिति : @item.Registration_Date</p>
+                        <p>प्यान नम्बर : @item.Office_Pan_Number</p>
+                        <p>कार्यालयको फोन : @item.Office_Phone</p>
+                        <p>संगठन अनुमोदित एजेन्सी : @item.Organization_Approved_Agency</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p>सम्पर्क व्यक्तिको नाम : @item.Contact_Person_Name</p>
+                        <p>सम्पर्क व्यक्तिको फाेन : @item.Contact_Person_Phone</p>
+                        <p>सम्पर्क व्यक्तिको नम्बर : @item.Contact_Person_Number</p>
+                        <p>राज्य : @Planning.Utility.CommonUtility.GetStateNameById(item.Organization_State_Id ?? 0)</p>
+                        <p>जिल्ला : @Planning.Utility.CommonUtility.GetDistrictNameById(item.Organization_District_Id ?? 0)</p>
+                        <p>नगरपालिका : @Planning.Utility.CommonUtility.GetMunicipalityNameById(item.Organization_Municipality_Id)</p>
+                    </div>
+                    <div class="col-md-3"></div>
+                }
+            }
+        </div>
+    </div>
+</fieldset>

@@ -1,0 +1,43 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.DocumentViewModel
+<style>
+    h4 {
+        color: blue;
+        font-weight: bold;
+    }
+
+    table {
+        font-size: 15px;
+        text-align: center
+    }
+</style>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <td>
+                    <img src="@Model.ImagePath" height="500" width="500">
+                    
+                </td>
+               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

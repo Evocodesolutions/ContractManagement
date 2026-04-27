@@ -1,0 +1,320 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+    
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">सम्झौता  </li>
+    </ul>
+</div>
+<!-- breadcrumb -->
+@*@if (TempData["SuccessMsg"] != null)
+    {
+        <script>alert("@TempData["SuccessMsg"]");</script>
+    }*@
+
+@if (TempData["Msg"] != null)
+{
+    <script>alert("@TempData["Msg"]");</script>
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>सम्झौता </h2>
+                </div>
+
+                @using (Html.BeginForm("", "", FormMethod.Get, new { @id = "GetSearchForm" }))
+                {
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <label>आर्थिक वर्ष</label>
+                                        @Html.DropDownList("fiscalyearid", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>योजनाको नाम</label>
+                                        @Html.DropDownList("yojanaid", Planning.Utility.CommonUtility.GetYojanaList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                    </div>
+                                    @*<div class="col-md-2">
+                                            <label>सम्झौता मिति देखि</label>
+                                            @Html.DropDownList("yojanaid", Planning.Utility.CommonUtility.GetYojanaList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>सम्झौता मिति सम्म</label>
+                                            @Html.DropDownList("yojanaid", Planning.Utility.CommonUtility.GetYojanaList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                        </div>*@
+                                    <div class="col-md-2">
+                                        <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn btn-info " />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                }
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ राख्नुहोस", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>SN</th>
+                            <th>@Html.DisplayNameFor(model => model.ProjectId)</th>
+                            <th>@Html.DisplayNameFor(model => model.ConsultantId)</th>
+                            <th>सम्झौता रकम</th>
+                            <th>लागत  रकम</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractDate)</th>
+                            <th>@Html.DisplayNameFor(model => model.ThekkaNumber)</th>
+                            <th>@Html.DisplayNameFor(model => model.BolpatraDate)</th>
+                            <th>@Html.DisplayNameFor(model => model.WardId)</th>
+                            <th>
+                                कार्य
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ContractList)
+                        {
+                            <tr>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString())
+                                </td>
+                                <td>
+                                    @item.ProjectName
+                                </td>
+                                <td>
+                                    @string.Join(", ", item.ConList.Select(x => x.Name).ToList()))
+                                </td>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(Math.Round((Convert.ToDecimal(item.ContractAmt) + Convert.ToDecimal(item.PsAmount) + Convert.ToDecimal(item.VAT)), 2).ToString())
+                                </td>
+                                <td>
+                                   @{double estamt = @Math.Round(Convert.ToDouble(item.EstimatedAmount), 2); }
+
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(estamt.ToString()),
+                                    @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(item.EstimatedAmount) मात्र।
+                                </td>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ContractDate)
+                                </td>
+                                <td>
+                                    @item.ThekkaNumber
+                                </td>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BolpatraDate)
+                                </td>
+                                <td>
+                                    @item.WardName
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Create", "Contract", new { id = item.Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-success btn-sm" title="Details" href="@Url.Action("ContractDetails", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> विवरण </a>
+                                    <a class="btn btn-primary btn-sm" title="Bhuktani" href="@Url.Action("Index", "ContractBhuktani", new { ContractId = item.Id })"><i class="fa fa-rupee"></i> भुक्तानि </a>
+                                    <a class="btn btn-primary btn-sm" title="Insurance" href="@Url.Action("Index", "Insurance", new { ContractId = item.Id })"><i class="fa fa-life-bouy "></i> बिमा </a>
+                                    <a class="btn btn-primary btn-sm" title="ThapDates" href="@Url.Action("ThapDates", "Contract", new { id = item.Id })"><i class="fa fa-calendar"></i> थप मिति </a>
+                                    <!-- Button trigger modal -->
+                                    @if (!item.IsCompleted)
+                                    {
+                                        <button type="button" class="btn btn-primary btn-lg" data-id="@item.Id" onclick="BindDataOnCompletedDate(this)" data-toggle="modal" data-target="#myModal">
+                                            समाप्त मिति
+                                        </button>
+                                    }
+                                    <a class="btn btn-primary btn-sm" title="Variations" href="@Url.Action("Variations", "Contract", new { id = item.Id })"><i class="fa fa-meh-o"></i> Variations </a>
+                                    <a class="btn btn-info btn-sm" title="कागजातहरु" href="@Url.Action("ContractDocs", "Contract", new { id = item.Id})"><i class="fa fa-plus"></i>&nbsp; कागजातहरु</a>
+
+                                    @*<a class="btn btn-primary btn-sm" title="Contract Agreement" href="@Url.Action("ContractReport", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> Contract Agreement </a>
+        <a class="btn btn-primary btn-sm" title="निर्माण तथा खरीद कार्यको अभिलेख खाता" href="@Url.Action("NirmanSellBookLog", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> अभिलेख खाता </a>
+        <a class="btn btn-primary btn-sm" title="बैंक जमानत अभिलेखन खाता" href="@Url.Action("BankJamanatAbhilakhan", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> अभिलेखन खाता </a>
+        <a class="btn btn-primary btn-sm" title="कार्यक्रम/आयोजनाको प्रतिबद्धता/कार्यान्वयन व्यक्तिगत अभिलेख खाता" href="@Url.Action("AayojanaGatAvilakhan", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> आयोजनाको प्रतिबद्धता </a>
+        <a class="btn btn-primary btn-sm" title="खरिद सम्बन्धी गोस्वारा लगत" href="@Url.Action("KharidSambandhi", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> गोस्वारा लगत </a>
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">
+                पत्रहरु
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="" title="आवश्यक जाँचबुझ गरी प्रतिवेदन पेश गर्ने बारे " href="@Url.Action("ContractReporttwo", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> जाँचबुझ प्रतिवेदन </a></li>
+                <li><a class="" title="बिषेशज्ञ समुह गठन गर्ने सम्बन्धमा। " href="@Url.Action("BisheshagyaSamuhaGathan", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> बिषेशज्ञ समुह गठन </a></li>
+                <li><a class="" title="सम्झौता गर्न आउने सम्बन्धमा" href="@Url.Action("SamjhautaGarnaAune", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> सम्झौता गर्न आउने </a></li>
+                <li><a class="" title="कार्यादेश दिइएको सम्बन्धमा ।" href="@Url.Action("KaryadeshDiyeko", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> कार्यादेश दिइएको </a></li>
+                <li><a class="" title="योजना सम्झौता गर्ने सम्बन्धमा ।" href="@Url.Action("YojanaSamjhautaGarne", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> योजना सम्झौता गर्ने </a></li>
+                <li><a class="" title="भि.ओ गर्ने सम्बन्धमा ।" href="@Url.Action("VhiOhGarnaSambandhit", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> भि.ओ गर्ने  </a></li>
+                <li><a class="" title="धरौटी रकम फिर्ता गर्ने सम्बन्धमा।" href="@Url.Action("DharautiRakamFirta", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> धरौटी रकम फिर्ता गर्ने  </a></li>
+                <li><a class="" title="अग्रीम पेश्की जमानत फुकुवा गर्ने सम्बन्धमा।" href="@Url.Action("AgrimPeshKhiJamanatFukuwa", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> अग्रीम पेश्की जमानत फुकुवा  </a></li>
+                <li><a class="" title="म्याद थप गर्ने सम्बन्धमा।" href="@Url.Action("MyadThapGarne", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> म्याद थप गर्ने</a></li>
+                <li><a class="" title="म्याद थप गरिएको सम्बन्धमा" href="@Url.Action("MyadThapGariyeko", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> म्याद थप गरिएको</a></li>
+                <li><a class="" title="अन्तिम भुक्तानी सम्बन्धमा" href="@Url.Action("AntimBhuktani", "Contract", new { id = item.Id })"><i class="fa fa-circle"></i> अन्तिम भुक्तानी</a></li>
+
+            </ul>
+        </div>*@
+                                    @*
+        <a class="btn btn-primary btn-sm" title="Variation" href="@Url.Action("Index", "VariationDetails", new { ContractId = item.Id })"><i class="fa fa-vimeo-square "></i> Variation Details </a>
+        <a class="btn btn-primary btn-sm" title="Dharauti" href="@Url.Action("IndexDharauti", "Insurance", new { ContractId = item.Id })"><i class="fa fa-bank "></i> धरौटी  </a>
+        <a class="btn btn-info btn-sm" title="कागजातहरु" href="@Url.Action("UploadDocument", "Document", new { ContractId = item.Id})"><i class="fa fa-plus"></i>&nbsp; कागजातहरु</a>
+        <a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "Contract", new { id = item.Id })" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>*@
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+            </div>
+            <div class="modal-body">
+                <fieldset>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="form-group">
+                                <input type="hidden" id="ContractId" />
+                                @Html.Label("ThapDate")
+                                <input type="text" id="ThapDate" class="form-control nepaliDate" required />
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="form-group">
+                                @Html.Label("ThapDateEng")
+                                <input type="date" id="ThapDateEng" class="form-control" required readonly />
+                            </div>
+                        </div>
+                        <div class="col-lg-12 col-md-12">
+                            <div class="form-group">
+                                @Html.DisplayName("Remarks")
+                                <input type="text" id="Remarks" class="form-control" />
+                            </div>
+                        </div>
+                        <br />
+                        <div class="clearfix"></div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="SaveCompletedDate()">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @*<script src="~/js/jquery.js"></script>*@
+
+    <link href="~/NepaliDatePicker/nepali.datepicker.v3.7.min.css" rel="stylesheet" />
+    <script src="~/NepaliDatePicker/nepali.datepicker.v3.7.min.js"></script>
+    <script type="text/javascript">
+        function GetNepaliCurrentDate() {
+            var selectedDate = NepaliFunctions.GetCurrentBsDate();
+            var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        }
+        function GetADDate() {
+            var selectedDate = NepaliFunctions.GetCurrentAdDate();
+            var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        }
+        function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+            var cDate = GetNepaliCurrentDate();
+            NpDate.nepaliDatePicker({
+                ndpYear: true,
+                ndpMonth: true,
+                readOnlyInput: true,
+                autoclose: true,
+                todayHighlight: true,
+                container: '#myModal',
+                //disableBefore: cDate,
+                onChange: function (a) {
+                    if (AdDate !== '') {
+                        AdDate.value = a.ad;
+                    }
+                }
+            });
+            NpDate.value = NpDate.value || cDate;
+            AdDate.value = AdDate.value || GetADDate();
+        }
+        $(function () {
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('ThapDate'), document.getElementById('ThapDateEng'));
+        })
+    </script>
+    <script type="text/javascript">
+        function BindDataOnCompletedDate(a) {
+            var id = $(a).attr("data-id");
+            $('#ContractId').val(id)
+        }
+        function SaveCompletedDate() {
+            var contractId = $('#ContractId').val();
+            var thapDate = $('#ThapDate').val();
+            var thapDateEng = $('#ThapDateEng').val();
+            var remarks = $('#Remarks').val();
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                url: '@Url.Action("InsertThapDateAjax", "Contract")',
+                data: { ContractId: contractId, ThapDate: thapDate, ThapDateEng: thapDateEng, Remarks: remarks},
+                success: function (data) {
+                    if (data) {
+                        window.location.reload(true);
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script src="~/Scripts/jquery.simplePagination.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                hrefTextPrefix: '/Admin/Contract/ContractIndex?Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3
+            });
+        });
+    </script>
+
+}

@@ -1,0 +1,122 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+    int i = 1;
+}
+
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बजेट सूची</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (ViewBag.success != null)
+    {
+        <div class="alert alert-success">
+            <strong>Well done!</strong> @ViewBag.success
+        </div>
+    }
+    @if (TempData["SuccessMsg"] != null)
+    {
+        <script>alert("@TempData["SuccessMsg"]");</script>
+    }
+
+    @if (TempData["Msg"] != null)
+    {
+        <script>alert("@TempData["Msg"]");</script>
+    }
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2> संगठन सूची</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ संगठनको विवरण", "CreateOrganization_Detail", null, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <div class=" table-responsive">
+                    <table class="table table-bordered table-condensed table-hover table-striped">
+                        <thead>
+                            <tr class="success">
+                                <th>क्र.स.</th>
+                                <th>@Html.DisplayNameFor(model => model.Organization_Type_Id)</th>
+                                <th>संगठनको नाम </th>
+                                <th>@Html.DisplayNameFor(model => model.Registration_Number)</th>
+                                <th>@Html.DisplayNameFor(model => model.Registration_Date)</th>
+                                @*<th>@Html.DisplayNameFor(model => model.Organization_Approved_Agency)</th>*@
+                                <th>@Html.DisplayNameFor(model => model.Office_Phone)</th>
+                                @*<th>@Html.DisplayNameFor(model => model.Office_Email)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.Office_Fax)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.Office_Pan_Number)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.WebAddress)</th>*@
+                                <th>@Html.DisplayNameFor(model => model.Contact_Person_Name)</th>
+                                <th>@Html.DisplayNameFor(model => model.Contact_Person_Number)</th>
+                                @*<th>@Html.DisplayNameFor(model => model.Contact_Person_Phone)</th>*@
+                                @*<th>@Html.DisplayNameFor(model => model.Organization_State_Id)</th>
+                                <th>@Html.DisplayNameFor(model => model.Organization_District_Id)</th>
+                                <th>@Html.DisplayNameFor(model => model.Organization_Municipality_Id)</th>
+                                <th>@Html.DisplayNameFor(model => model.Organization_Ward_Id)</th>*@
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Organization_Detail_SetUpViewModelList)
+                            {
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@item.Organizatin_Type_Name</td>
+                                    <td>@item.Organization_Name_Nepali</td>
+                                    <td>@item.Registration_Number</td>
+                                    <td>
+                                    @if (@item.Registration_Date!=null)
+                                    {
+                                        @item.Registration_Date 
+                                    }
+                                       
+                                    </td>
+                                    @*<td>@item.Organization_Approved_Agency</td>*@
+                                    <td>@item.Office_Phone</td>
+                                    @*<td>@item.Office_Email</td>*@
+                                    @*<td>@item.Office_Fax</td>*@
+                                    @*<td>@item.Office_Pan_Number</td>*@
+                                    @*<td>@item.WebAddress</td>*@
+                                    <td>@item.Contact_Person_Name</td>
+                                    <td>@item.Contact_Person_Number</td>
+                                    @*<td>@item.Contact_Person_Phone</td>*@
+                                    @*<td>@Html.DisplayFor(modelItem => item.Organization_State_Id)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Organization_District_Id)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Organization_Municipality_Id)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Organization_Ward_Id)</td>*@
+                                    <td>
+                                        <a class="btn btn-primary btn-sm" title="विवरण" href="@Url.Action("OrganizationDetailDescription", "Organization_Detail_SetUp", new { id = item.Organization_Detail_Id })"><i class="fa f-info"></i> विवरण</a>
+                                        <a class="btn btn-success btn-sm" title="सच्याउनुहोस्" href="@Url.Action("EditOrganizationDetail", "Organization_Detail_SetUp", new { id = item.Organization_Detail_Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                        <a class="btn btn-danger btn-sm" title="हटाउनुहोस्" href="@Url.Action("Delete", "Organization_Detail_SetUp", new { id = item.Organization_Detail_Id })" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

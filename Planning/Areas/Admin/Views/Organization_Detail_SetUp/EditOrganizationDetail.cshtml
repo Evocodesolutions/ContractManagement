@@ -1,0 +1,68 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@{
+    ViewBag.Title = "EditOrganizationDetail";
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">संगठनको विवरण सच्याउनुहोस्</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">संगठनको विवरण सच्याउनुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                @Html.HiddenFor(model => model.Organization_Detail_Id)
+                                @Html.HiddenFor(model=>model.Organization_Type_Id)
+                                @Html.HiddenFor(model => model.Status)
+
+                                if (Model.Organization_Type_Id == 1)
+                                {
+                                    <div class="getUpabhoktaSamiti">@Html.Partial("_UpabhoktaSamiti")</div>
+                                }
+                                else if (Model.Organization_Type_Id == 2)
+                                {
+                                    <div class="getSanstha">@Html.Partial("Organization_Detail_Add")</div>
+                                }
+                                else if (Model.Organization_Type_Id == 3)
+                                {
+                                    <div class="getNijiChhetra">@Html.Partial("Organization_Detail_Add")</div>
+                                }
+                                //@Html.Partial("Organization_Detail_Add")
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

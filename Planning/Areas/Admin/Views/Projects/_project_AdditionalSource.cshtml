@@ -1,0 +1,35 @@
+﻿
+
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("ProjectEntry_Additional_SourceViewModelList"))
+{
+    <div id="Add_Source">
+     
+        @Html.HiddenFor(model=>model.Planning_Entry_Id)
+        <div class="col-md-3">@Html.DropDownListFor(model => model.additional_SourceId, Planning.Utility.CommonUtility.GetAdditionalSourceList(), "स्रोत छानुहोस", new { @class = "form-control", @id = "additional_SourceId" })</div>
+        <div class="col-md-3">@Html.TextBoxFor(model => model.AdditionalAmount, new { @class = "form-control", @id = "AdditionalAmount" })</div>
+        <div class="btn-delete col-md-1">
+            
+            <div><a href='javascript:;' class="btn btn-danger btn-sm removesource"><span class='fa fa-minus fa-1x'></span></a></div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+ 
+   
+ 
+}
+
+<script>
+    //function removeSource() {
+    //    $("#SourceFormgroup").remove();
+    //}
+
+    $(".removesource").click(function () {
+        $(this).parents("#Add_Source").remove();
+    });
+
+
+</script>

@@ -1,0 +1,94 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.YojanaSetupViewModel
+@{ var date = DateTime.Now;
+    var currentEnglishDate = date.ToShortDateString();
+    var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+}
+<style>
+    h4 {
+        color: blue;
+        font-weight: bold;
+    }
+
+    table {
+        font-size: 15px;
+        text-align: center;
+        width: 100%
+    }
+
+    h3 {
+        color: indianred;
+        font-weight: bold;
+    }
+</style>
+
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+
+                <h4>योजना विवरण</h4>
+                <div class="row col-12">
+                    <div class="col-md-10">
+                        <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+                            <tr>
+                                <td width="15%"><img src="~/img/gov-logo.png" style="max-height:100px; max-width:100px;" /></td>
+                                <td width="100%">
+                                    <h2><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong></h2>
+                                    <h1><strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[1] </strong></h1>
+                                    <h5><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] </strong></h5>
+                                </td>
+                            </tr>
+                        </table>
+                        <h4 class="text-center"> बोलपत्र दाता को विवरण </h4>
+                        <h5 style="float:right;"><strong>मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(currentNepaliDate)</strong></h5>
+                        <table border="1">
+                            <tr>
+                                <td style="font-weight:bold">@Html.DisplayNameFor(model => model.YojanaNameNepali) </td>
+                                <td>@Model.YojanaNameNepali </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">@Html.DisplayNameFor(model => model.YojanaNameEnglish) </td>
+                                <td>@Model.YojanaNameEnglish </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">@Html.DisplayNameFor(model => model.YojanaCode) </td>
+                                <td>@Model.YojanaCode </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:bold">@Html.DisplayNameFor(model => model.EstimatedAmt) </td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.EstimatedAmt.ToString()) , @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(Model.EstimatedAmt.ToString()) मात्र। </td>
+                            </tr>
+
+                        </table>
+                        <div class="col-12"><h2>बजेट व्यहोर्ने श्रोत हरु :-</h2> </div>
+                        <table border="1">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>श्रोतको नाम</th>
+                                    <th>रकम</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.ShrotList)
+                                {
+                                    <tr>
+                                        <td>@(Model.ShrotList.IndexOf(item) + 1)</td>
+                                        <td>@item.Name</td>
+                                        <td>@item.Amount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

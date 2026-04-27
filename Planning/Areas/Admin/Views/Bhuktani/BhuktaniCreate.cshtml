@@ -1,0 +1,581 @@
+﻿@model Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+@using Planning.Helpers
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+    int j = 1;
+    decimal sumKatti = 0;
+    decimal sumBhuktaniKatti = 0;
+    decimal sumBhuktani = 0;
+    string bankiKharcha ;
+}
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<br />
+<section style="background:#efefe9;">
+    <div class="container">
+        <div class="row">
+            <div class="board">
+                <div class="tab-content">
+                    <div  id="BhuktaniInfo">
+                        <h3 class="step_ttl">&nbsp;
+                        @Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(Model.PlanningEntry_Id)
+                        </h3>
+                        @*@using (Html.BeginForm("Create", "ProjectContractBasicInfo", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                <div class="form-group hidden">
+                                    @Html.EditorFor(model => model.PlanningEntry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                    @Html.EditorFor(model => model.FiscalYearId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+                                </div>
+                                 @Html.Partial("_ProjectContractBasicInfo")
+                            }*@
+                    </div>
+                    <div  id="BhuktaniCreate">
+                        @using (Html.BeginForm("BhuktaniCreate", "Bhuktani", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "bhuktani_form" }))
+                        {
+                            <fieldset>
+                                <div class="row">
+                                    @Html.HiddenFor(model => model.PlanningEntry_Id, new { @class = "form-control" })
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <legend>आयोजनाको नाम:</legend>
+                                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <span><b>@Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(Model.PlanningEntry_Id)</b></span>
+                                            </fieldset> 
+                                            </div>
+                                    </div>  
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <legend>खर्च रकमः </legend>
+                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.totalSourceAmountbyPlaningEntryid(Model.PlanningEntry_Id))
+                                            </fieldset>
+                                         </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>                                   
+                                <div class="row">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <legend>सम्झौतामा भएको करकट्टीः</legend>
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>क्र.स.</th>
+                                                            <th>कट्टीको प्रकार</th>
+                                                            <th>कट्टीको प्रतिशत</th>
+                                                            <th>कट्टी रकम</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var item in Model.PlanningEntryKarkatiList)
+                                                        {
+                                                            if (item.isActive == true)
+                                                            {
+                                                                <tr>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString()) </td>
+                                                                    <td>@item.TaxName</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.TaxPercentage)</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.TaxAmount)</td>
+                                                                </tr>
+
+                                                                sumKatti += Convert.ToDecimal(item.TaxAmount);
+                                                            }
+                                                            i++;
+                                                        }
+                                                        <tr>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td>जम्मा करकट्टी रकम:</td>
+                                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumKatti.ToString()) </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="3" style="text-align:right;">करकट्टी पछीको रकमः</td>
+                                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali((Convert.ToDecimal(Planning.Utility.CommonUtility.totalSourceAmountbyPlaningEntryid(Model.PlanningEntry_Id)) - sumKatti).ToString())</td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </fieldset>
+                                        </div>
+                                        </div>
+                                    <div class="col-lg-8 col-md-6">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <legend>भुक्तानी विवरणः</legend>
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>क्र.स.</th>
+                                                            <th>भुक्तानीको प्रकार</th>
+                                                            <th>भुक्तानीको मिति</th>
+                                                            <th>रकम</th>                                                         
+                                                            <th>करकट्टी</th>
+                                                            <th>भुक्तानी रकम</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var item in Model.BhuktaniViewModelList)
+                                                        {
+                                                            if (item.Status == true)
+                                                            {
+                                                                <tr>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(j.ToString())</td>
+                                                                    <td>@Planning.Utility.CommonUtility.GetBhuktaniPrakarbyID(item.BhuktaniPrakarId)</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniDate)</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniAmount)</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.TaxAmount)</td>
+                                                                    <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ActualBhuktaniAmount)</td>
+                                                                </tr>
+
+                                                                sumBhuktaniKatti += Convert.ToDecimal(item.TaxAmount);
+                                                                sumBhuktani += Convert.ToDecimal(item.ActualBhuktaniAmount);
+                                                            }
+                                                            j++;
+                                                        }
+                                                        <tr class="bg-info">
+                                                            <td> </td><td> </td><td> </td><td> </td><td> </td><td> </td>
+                                                        </tr>
+                                                        <tr>  <td></td>
+                                                            <td style="text-align:right;"><b>जम्मा करकट्टी रकम:</b></td>
+                                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumBhuktaniKatti.ToString()) </td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td></td>
+                                                         </tr>
+                                                        <tr><td></td>
+                                                            <td style="text-align:right;"><b>जम्मा भुक्तानी रकम:</b></td>
+                                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(sumBhuktani.ToString())</td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td></td>
+                                                         </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr style="font-size:16px;">
+                                                            <td></td>
+                                                            <td style="text-align:right;"><b>बाँकी खर्च रकम:</b></td>
+                                                            <td>
+                                                                <b>
+                                                                @Planning.Utility.NepaliEnglishNumber.English_Nepali((Convert.ToDecimal(Planning.Utility.CommonUtility.totalSourceAmountbyPlaningEntryid(Model.PlanningEntry_Id)) - sumKatti - sumBhuktani).ToString())
+                                                                @{
+                                                                    bankiKharcha = (Convert.ToDecimal(Planning.Utility.CommonUtility.totalSourceAmountbyPlaningEntryid(Model.PlanningEntry_Id)) - sumKatti - sumBhuktani).ToString();
+                                                                }
+                                                                </b>
+                                                                <input type="text" id="KharchaRakamHidden" value="@bankiKharcha" hidden/>
+                                                           </td>
+                                                            <td></td><td></td><td></td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                        <div class="clearfix"></div>
+                                    </div>  
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12">
+                                            <fieldset>
+                                                <legend>भुक्तानीः</legend>
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label>आर्थिक वर्षः</label>
+                                                        @Html.DropDownListFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                                        @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label>भुक्तानी प्रकार:</label>
+
+                                                        @Html.DropDownListFor(model => model.BhuktaniPrakarId, Planning.Utility.CommonUtility.GetBhuktaniPrakar(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                                                        @Html.ValidationMessageFor(model => model.BhuktaniPrakarId, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label>कमको मुल्लायांकन रकम:</label>
+                                                        @Html.TextBoxFor(model => model.KamKoMulanakan, new { @class = "form-control", @placeholder = "0" })
+                                                        @Html.ValidationMessageFor(model => model.KamKoMulanakan, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label>भुक्तानी मितिः</label>
+                                                        @Html.TextBoxFor(model => model.BhuktaniDate, new { @class = "form-control", @id = "BhuktaniDate", @placeholder = "____/__/__", @required = "required" })
+                                                        @Html.ValidationMessageFor(model => model.BhuktaniDate, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label>भुक्तानी रकमः</label>
+                                                        @Html.TextBoxFor(model => model.BhuktaniAmount, new { @class = "form-control", @required = "required", @placeholder = "0", @onchange = "checkBankiKharchaRakam()" })
+                                                        @Html.ValidationMessageFor(model => model.BhuktaniAmount, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+
+                                                <div class="col-lg-4 col-md-6">
+                                                    <div class="form-group">
+                                                        <label></label><br />
+                                                        <label>चेक:</label>
+                                                        <span>@Html.RadioButtonFor(model => model.checkBank, "Bank", new { @id = "checkTrue", @checked = "true" })</span>
+                                                        &nbsp; &nbsp; &nbsp; &nbsp;
+                                                        <label>नगद:</label>
+                                                        <span> @Html.RadioButtonFor(model => model.checkBank, "Cash", new { @id = "checkFalse" })</span>
+
+                                                        @Html.ValidationMessageFor(model => model.checkBank, "", new { @class = "text-danger" })
+                                                    </div>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="row " id="AddBankDiv">
+                                                    <div class="col-lg-12 col-md-12">
+                                                        <fieldset>
+                                                            <legend>
+                                                                <button type="button" id="btn-AddBank" class="btn btn-primary btn-add pull-left" style="width:140px;"><i class="fa fa-plus"></i>&nbsp;चेक विवरण</button>
+                                                            </legend>
+                                                            @*<div class="col-lg-3 col-md-4">
+                        <div class="form-group">
+                            <label>बैंकको नाम:</label>
+                            @Html.DropDownListFor(model => model.BankName, Planning.Utility.CommonUtility.GetBankList(), "छान्नुहोस्", new { @class = "form-control bankName", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.BankName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4">
+                        <div class="form-group">
+                            <label>चेक नं:</label>
+                            @Html.TextBoxFor(model => model.ChequeNumber, new { @class = "form-control chequeNumber", @required = "required" })
+                            @Html.ValidationMessageFor(model => model.ChequeNumber, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4">
+                        <div class="form-group">
+                            <label>बुझिलिने व्यक्तिको नाम/विवरण:</label>
+                            @Html.TextBoxFor(model => model.ReceivedBy, new { @class = "form-control chequeNumber" })
+                            @Html.ValidationMessageFor(model => model.ReceivedBy, "", new { @class = "text-danger" })
+                        </div>
+                    </div>*@
+                                                            <div class="clearfix"></div>
+                                                            <div id="BankDiv">
+
+                                                            </div>
+
+                                                        </fieldset>
+                                                    </div>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12">
+                                            <button type="button" id="btn-Add" class="btn btn-primary btn-add pull-left" style="width:140px;"><i class="fa fa-plus"></i>&nbsp;कट्टी थप्नुहोस्</button>
+                                            <br />
+                                            <fieldset>
+                                                <legend></legend>
+                                                @*@Html.Partial("AddMore")*@
+                                                <div id="kattiAdd">
+
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                     </div>
+                            <br />
+                                <div class="row">
+                                                                   
+                                    <div class="col-lg-12 col-md-12">
+                                        <fieldset>
+                                            <legend><button type="button" id="btn-AddDocument" class="btn btn-primary btn-add pull-left" style="width:140px;"><i class="fa fa-plus"></i>&nbsp;कागजात थप्नुहोस्</button>
+                                            </legend>
+                                            <div id="BankDocumentAdd">
+
+                                            </div>
+
+                                            <hr />
+                                            <div class="col-lg-4 col-md-6" id="cashReceive">
+                                                <div class="form-group">
+                                                    <label>बुझिलिने व्यक्तिको नाम:</label>
+                                                    @Html.TextBoxFor(model => model.ReceivedBy, new { @class = "form-control " })
+                                                    @Html.ValidationMessageFor(model => model.ReceivedBy, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-6" id="cashReceive">
+                                                <div class="form-group">
+                                                    <label>बुझिलिने व्यक्तिको फोन नं:</label>
+                                                    @Html.TextBoxFor(model => model.ContactReceiver, new { @class = "form-control " })
+                                                    @Html.ValidationMessageFor(model => model.ContactReceiver, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div> 
+                                            <div class="col-lg-4 col-md-6">
+                                                <div class="form-group">
+                                                    <label>प्राविधिक मूल्याङ्कन:</label>
+                                                    @Html.TextBoxFor(model => model.TechnicalAssessmenet, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.TechnicalAssessmenet, "", new { @class = "text-danger" })
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-6">
+                                                <div class="form-group">
+                                                    <label>अन्य रायः</label>
+                                                    @Html.TextAreaFor(model => model.AnyaRaya, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                            <div class="clearfix"></div>                                         
+                                        </fieldset>
+                                        </div>
+                                    </div>
+                                @*<hr />*@
+                                    <div class="row">
+                                        <div class="col-lg-12 col-md-12">
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            @Html.CheckBoxFor(model => model.Status, new { @class = "form-control" }) &nbsp;&nbsp;&nbsp;&nbsp;भुक्तानी स्वीकृत छ।
+                                                        </div>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            <label>जम्मा करकट्टी रकमः</label>
+                                                            @Html.TextBoxFor(model => model.TaxAmount, new { @class = "form-control", @readonly = "readonly", @placeholder = "0" })
+                                                            @Html.ValidationMessageFor(model => model.TaxAmount, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6">
+                                                        <div class="form-group">
+                                                            <label>जम्मा भुक्तानी रकमः</label>
+                                                            @Html.TextBoxFor(model => model.ActualBhuktaniAmount, new { @class = "form-control", @readonly = "readonly", @placeholder = "0" })
+                                                            @Html.ValidationMessageFor(model => model.ActualBhuktaniAmount, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="col-lg-3  col-md-4 control-label"></label>
+                                                <div class="col-lg-7 col-md-7">
+                                                    <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to Create Bhuktani?')">सुरक्षित गर्नुहोस </button>
+                                                    <button type="button" class="btn btn-danger" onclick="location.href='@Url.Action("BhuktaniDetails", "Bhuktani", new { id=Model.PlanningEntry_Id })'">मुख्य मेनु</button>
+                                                </div>
+                                            </div>
+</fieldset>                          
+                        }
+                    <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    $("#BhuktaniDate").nepaliDatePicker({
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script> 
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-Add').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMore", "Bhuktani")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#kattiAdd').append(result);
+                $(".karkattiType").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "karkattiType_" + n);
+                });
+                $(".karkattiPercent").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "karkattiPercent_" + n);
+                });
+                $(".karkattiAmount").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "karkattiAmount_" + n);
+                });
+            },
+            error: function () {
+            }
+        });
+    });
+
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddDocument').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddBhuktaniDocument", "Bhuktani")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#BankDocumentAdd').append(result);
+                $(".fileLocation").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "fileLocation_" + n);
+                });
+                $(".fileDetail").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "fileDetail_" + n);
+                });                
+            },
+            error: function () {
+            }
+        });
+    });
+
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function checkBankiKharchaRakam() {
+        debugger;
+        var sum = $("#KharchaRakamHidden").val();
+        var bAmount = $("#BhuktaniAmount").val();
+        //var checkSum = Math.round(sum * 100) / 100;
+        //var checkbAmount = Math.round(bAmount * 100) / 100;
+        //var checkbAmount = ParseFloat(bAmount);
+        var checkSum = Math.abs(sum);
+        var checkbAmount = Math.abs(bAmount);
+        //if (checkSum==checkbAmount) {
+        //    return;
+        //}
+        if (checkSum<checkbAmount) {
+            alert('तपाईको भुक्तानी रकम बाँकी खर्च रकम भन्दा धेरै हुनु भएन ।');
+            $("#BhuktaniAmount").val('0');
+        }
+    }
+    function getKattiPercent(id) {       
+        debugger;
+        var karkatiId = id.split("_");
+        //alert(karkatiId[1]);
+        var idKarkati = $('#karkattiType_' + karkatiId[1]).val();
+        var bhuktani = $("#BhuktaniAmount").val();
+        //alert(idKarkati);
+        $.ajax({
+            url: '@Url.Action("getKarkatiPercent", "Bhuktani")',
+            type: 'GET',
+            data: {
+                karkatiId: idKarkati,
+            },
+            success: function (result) {
+                //alert(result);
+                console.log(result);
+                $("#karkattiPercent_" + karkatiId[1]).attr("value", result);
+                var rakam = (result/100)* bhuktani;
+                $("#karkattiAmount_" + karkatiId[1]).attr("value", rakam);
+                sumKarkatti();
+            },
+            error: function () {
+                //alert("error");
+                $("#karkattiPercent_" + karkatiId[1]).attr("value", "0");
+                $("#karkattiAmount_" + karkatiId[1]).attr("value", "0");
+                sumKarkatti();
+            }
+        });
+    };
+    function sumKarkatti() {
+        $("#TaxAmount").val();
+        debugger;
+        var totalKatti = 0;
+        $(".karkattiAmount").each(function () {
+            var a = $(this).val();
+            //alert(a);
+            if (a != "")
+            {
+                totalKatti += parseFloat(a);
+            }          
+        })
+        $("#TaxAmount").val(totalKatti);
+        sumTotalBhuktani();
+    }
+
+    function sumTotalBhuktani() {
+        debugger;
+        var sum = 0;
+        var bhuktani = $("#BhuktaniAmount").val();
+        //var technical = $("#TechnicalAssessmenet").val();
+        var tax = $("#TaxAmount").val();
+        if (bhuktani == "") { bhuktani = 0; };
+        //if (technical == "") { technical = 0; };
+        if (tax == "") { tax = 0; };
+        var sum = parseFloat(bhuktani)- parseFloat(tax);
+        //alert(sum);
+        $("#ActualBhuktaniAmount").val(sum);
+    }
+    $("#BhuktaniAmount").on('change',function () {
+        debugger;
+        //alert("checking");
+        sumTotalBhuktani();
+        $(".karkattiAmount").each(function () {
+            debugger;
+            id = $(this).attr("id");
+            //alert(id);
+            getKattiPercent(id);
+        });       
+    });
+    $("#TechnicalAssessmenet").on('change', function () {
+        sumTotalBhuktani();
+    });
+
+    $("#checkFalse").change('checked', function () {
+        debugger;
+        //alert("checking");
+        $("#AddBankDiv").hide(); cashReceive
+       // $("#cashReceive").show();
+    });
+    $("#checkTrue").change('checked', function () {
+        debugger;
+       // alert("checking");
+        $("#AddBankDiv").show();
+       // $("#cashReceive").hide();
+    });
+
+</script>
+<script>
+    $("#Status").on('change', function () {
+        if(this.checked){
+            alert("स्वीकृत भइसकेपछी Edit गर्न मिल्ने छैन।");
+        }
+    });
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddBank').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddBhuktaniBankDetail", "Bhuktani")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#BankDiv').append(result);
+                $(".bankName").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "bankName_" + n);
+                });
+                $(".chequeNumber").each(function (n) {
+                    debugger;
+                    $(this).attr("id", "chequeNumber_" + n);
+                });               
+            },
+            error: function () {
+            }
+        });
+    });
+
+</script>

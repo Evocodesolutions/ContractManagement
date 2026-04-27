@@ -1,0 +1,195 @@
+﻿@model Planning.Areas.Admin.Models.AnuSuchiViewModel.AnuSuchiViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<link href="~/SweetAlert/dist/sweetalert2.min.css" rel="stylesheet" />
+<script src="~/SweetAlert/dist/sweetalert2.min.js"></script>
+<script src="~/jQuery.print-master/jQuery.print.js"></script>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">प्रविष्टि योजना</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <div class="header-section">
+                        <h2>
+                            नगरस्तररिय
+                            योजना तथा कार्यक्रम रिपोर्ट
+                        </h2>
+                    </div>
+                </div>
+                <hr />
+
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="panel panel-default">
+                            <div>
+                                @using (Html.BeginForm("", "", FormMethod.Get, new { @id = "GetSearchForm" }))
+                                {
+                                    <fieldset>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-md-2">
+                                                        <label>आर्थिक वर्ष</label>
+                                                        @Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                            <label>कार्यक्षेत्र</label>
+                                                            @Html.DropDownList("WorkArea_Id", Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                                        
+                                                        @*@Html.DropDownListFor(model => model.wardid, new System.Web.Mvc.SelectList(ViewBag.wardllistDropdown, "Value", "Text"), new { @class = "form-control" })*@
+
+
+                                                    </div>
+
+                                                    <div class="col-md-2">
+
+                                                        <input type="button" name="btnWardwiseReport" id="btnWardwiseReport" value="खाेज्नुहाेस" class="btn btn-info " />
+                                                    </div>
+                                                    <div class="col-md-2 pull-right">
+
+                                                        <input type="button" name="printbtn" id="printbtn" value="प्रिन्ट" class="btn btn-info " />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                }
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div id="wardlist">
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $('#Fiscal_Year_Record_Id').select2({ width: '100%' });
+    $('#wardid').select2({ width: '100%' });
+
+</script>
+
+<script>
+    $('#btnWardwiseReport').click((event) => {
+        swal.showLoading();
+        var Fiscal_Year_Record_Id = $('#Fiscal_Year_Record_Id').val();
+        var WorkArea_Id = $('#WorkArea_Id').val();
+        debugger;
+        if (Fiscal_Year_Record_Id == "" || WorkArea_Id == "") {
+            $("#wardlist").empty();
+            Swal.fire({
+                position: 'top-end',
+                type: 'error',
+                title: 'क्रिपया आर्थिक वर्ष र कार्यक्षेत्र राख्नुहोस !!! ',
+                showConfirmButton: false,
+                timer: 1500
+            })
+            return;
+        }
+
+        $.ajax('NagarWiseReportList', {
+            data: {
+                fischalyearid: Fiscal_Year_Record_Id,
+                workareaid: WorkArea_Id
+            }
+        })
+.then(
+    function success(data) {
+        $("#wardlist").empty();
+        //alert(data);
+        swal.close();
+        if(data=="")
+        {
+            Swal.fire({
+                position: 'top-end',
+                type: 'info',
+                title: 'एस कार्यक्षेत्रमा कुनै पनि योजना राखिएको छैनन् !!! ',
+                showConfirmButton: false,
+                timer: 1500
+            })
+            $("#wardlist").html("<span> एस कार्यक्षेत्रमा कुनै पनि योजना राखिएको छैनन् !!!  </span> ");
+            //alert("This Object is empty.");
+        }
+        else {
+            $("#wardlist").append(data);
+        }
+
+    },
+
+    function fail(data, status) {
+        swal.close();
+        alert('Request failed.  Returned status of ' + status);
+    }
+);
+    })
+</script>
+
+<script>
+    $('#printbtn').click((event) => {
+        //alert("sadasda");
+        $("#wardlist").print({
+            globalStyles: true,
+            mediaPrint: false,
+            stylesheet: null,
+            noPrintSelector: ".no-print",
+            iframe: true,
+            append: null,
+            prepend: null,
+            manuallyCopyFormValues: true,
+            deferred: $.Deferred(),
+            timeout: 750,
+            title: null,
+            doctype: '<!doctype html>'
+        });
+    })
+
+</script>
+<script type="text/javascript">
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+    , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"             xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]                                  ><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+    , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+    , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(table)
+            var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+
+</script>

@@ -1,0 +1,422 @@
+@model WorkForceModel.DeploymentModel.DeploymentModel
+@using BusinessLogic.Service
+@{
+    ViewBag.Title = "InsertUpdateDeployment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+<script src="~/Scripts/datepicker/nepali.datepicker.v2.2.min.js"></script>
+
+<style>
+    .width20 {
+        width: 210px;
+    }
+
+    .width15 {
+        width: 15%;
+    }
+
+    .width12 {
+        width: 120px;
+    }
+
+    .width10 {
+        width: 10%;
+    }
+</style>
+<section class="content">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box">
+                <div class="box-header">
+                    <h2 class="box-title">Deployment Order </h2>
+                    </div>
+                <div class="box-body">
+                        @using (Html.BeginForm("InsertUpdateDeployment", "Deployment", FormMethod.Post, new { id = "Deployment-form", enctype = "multipart/form-data" }))
+                        {
+
+                            <fieldset>
+                               
+                                <div class="content-table">
+                                    <div class="row">
+                                        <div class="col-md-4 form-group">
+                                            @Html.LabelFor(model => model.JobPost, new { @class = "required-field" })
+                                            @Html.TextBoxFor(model => model.JobPost, new { @class = "form-control" })
+                                            @Html.HiddenFor(model => model.Status)
+                                            @Html.ValidationMessageFor(model => model.JobPost)
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            @Html.LabelFor(model => model.JobPostBranch, new { @class = "required-field" })
+                                            @Html.TextBoxFor(model => model.JobPostBranch, new { @class = "form-control" })
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-4 form-group">
+                                            <div class="form-grop_padding">
+                                                @Html.LabelFor(model => model.Address)
+                                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <div class="form-grop_padding">
+                                                @Html.LabelFor(model => model.ShiftType)
+                                                @Html.DropDownListFor(model => model.ShiftType, BusinessLogic.Service.ShiftService.GetShiftType(), "--select one--", new { @class = "form-control shifttype" })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <div class="form-grop_padding">
+                                                @Html.LabelFor(model => model.StartingShift)
+                                                @Html.DropDownListFor(model => model.StartingShift, BusinessLogic.Service.ShiftService.GetShiftName(), "--select one--", new { @class = "form-control startingshift" })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <div class="form-grop_padding">
+                                                @Html.LabelFor(model => model.StartingTime)
+                                                @Html.HiddenFor(model => model.StartingtimeAd, new { @class = "form-control" })
+                                                @Html.TextBoxFor(model => model.StartingTime, new { @class = "form-control nepali-calendar " })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <div class="form-grop_padding">
+                                                @Html.HiddenFor(model => model.DepId)
+                                                @Html.LabelFor(model => model.Remarks)
+                                                @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </fieldset>
+
+
+                            <fieldset>
+                                <div class="box-header">
+                                    <h3 class="box-title"> Employe details</h3>
+                                    <div class="box-tools">
+                                        <button type="button" id="btn-AddEmployeeDetails" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>Add More</button>
+                                    </div>
+                                </div>
+                                <div class="content-table">
+                                    <div id="Employe-details-table-div">
+                                       
+                                        <div class="clearfix"></div>
+                                       
+
+                                            <div id="Employe-detailsList">
+                                                <div class="box-body table-responsive ">
+                                                    <table class="table table-hover">
+                                                       
+                                                            <tr>
+                                                            <th>SN.</th>
+                                                            <th>Designation</th>
+                                                        
+                                                            <th>Duty slots</th>
+                                                            <th>Action </th>
+                                                            </tr>
+                                                            
+                                                        <tbody id="Employe-details-table-body">
+                                                            @if (Model != null && Model.DeploymentEmpTblList != null)
+                                                            {
+                                                                int counter = 1;
+                                                                foreach (var item in Model.DeploymentEmpTblList)
+                                                                {
+                                                                    ViewBag.Counter = counter;
+                                                                    @Html.Partial("_EmployeDetails", item)
+                                                                    counter++;
+
+                                                                }
+                                                            }
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+
+                                                                <td class="form-group col-md-3">Total Gaurd </td>
+                                                                <td class="form-group col-md-3"><input type="text" id="tnoofemployee" class="etotal form-control" disabled readonly="readonly"></td>
+                                                                <td class="form-group col-md-3">
+                                                                    Total Hours
+                                                                </td>
+                                                                <td class="form-group col-md-3"><input type="text" id="tnoofhour" class="Detotal form-control" disabled readonly="readonly"></td>
+
+                                                                <td class="clearfix"></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                        </table>
+                                                                @*<div class="sn-no"></div>
+                                                                <div class="width20">Designation</div>
+                                                                <div class="width20">No of deployment</div>
+                                                                <div class="width20">Duty slots</div>
+                                                                <div class="action">Action</div>
+                                                                <div class="clearfix"></div>
+                                                                </tr>*@
+                                                  
+
+
+                                           
+
+
+
+
+
+
+                                        </div>
+                                        @*<div class="box-body table-responsive" >
+                                            <div class="table table-hover">
+                                                <table>
+                                                  
+                                                </table>
+                                            </div>
+
+                                        </div>*@
+                                    </div>
+                                </div>
+</div>
+                            </fieldset>
+
+                            <fieldset>
+                                <div class="box-header"><h3 class="box-title">Concern Contact Person</h3>
+                                <div class="box-tools">
+                                    <button type="button" id="btn-AddCPerson" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>Add More</button>
+                                </div>
+                                </div>
+                                <div class="content-table">
+                                    <div id="Contact-Person-table-div">
+                                        <div class="clearfix"></div>
+                                        <div class="table-wrap">
+
+                                            <div id="Contact-PersonList">
+                                                <div class="box-body table-responsive ">
+                                                    <table class="table table-hover">
+                                                        <tr>
+                                                            <td>SN.</td>
+                                                            <td>First Name</td>
+                                                            <td>Last Name</td>
+                                                            <td>Designation</td>
+                                                            <td>Contact No.</td>
+                                                            <td>Remarks</td>
+                                                            <td>Action</td>
+                                                            <td></td>
+
+                                                        </tr>
+                                                        <thead>
+
+<tbody id="Contact-Person-table-body">
+
+                                                            @if (Model != null && Model.DeploymentContactPersonList != null)
+                                                            {
+                                                                int counter = 1;
+                                                                foreach (var item in Model.DeploymentContactPersonList)
+                                                                {
+                                                                    ViewBag.Counter = counter;
+                                                                    @Html.Partial("_contactPerson", item)
+                                                                    counter++;
+
+                                                                }
+                                                            }
+                                                            </tbody>
+                                                            </table>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    </div>
+                                
+                               
+                            </fieldset>
+                            <div class="btn-groups modal-footer">
+                                @if (Model.DepId == 0)
+                                {
+
+                                    <button type="submit" class="btn btn-success btn-save"><i class="fa fa-save"></i>Save</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-primary btn-save"><i class="fa fa-save"></i>Save Change</button>
+                                }
+                            </div>
+                        }
+                    </div>
+            </div>
+        </div>
+        </div>
+    </section>
+                <script>
+                    $('.nepali-calendar').nepaliDatePicker({
+                        npdMonth: true,
+                        npdYear: true,
+                    });
+                    $('#StartingTime').nepaliDatePicker({
+                        npdMonth: true,
+                        npdYear: true,
+                        ndpEnglishInput: 'StartingtimeAd'
+
+                    });
+                    $('#StartingTime').change(function () {
+                        $('#StartingtimeAd').val(BS2AD($('#StartingTime').val()))
+                    })
+                    function DeleteRow(e) {
+                        var section = $(e).closest('fieldset').find('legend').html();
+                        var confirmValue = confirm("Are you sure to delete this " + section + " ?");
+                        if (confirmValue) {
+                            $(e).closest('tr').remove();
+                        }
+
+                    }
+                    $('#btn-AddEmployeeDetails').on('click', function () {
+                        var counter = $('#Employe-details-table-body').find('tr').length + 1;
+                        debugger;
+                        $.ajax({
+                            url: '@Url.Content("~/Deployment/AddMoreEmployeDetails")',
+                            data: { counter: counter },
+                            success: function (result) {
+                                if (result) {
+                                    $('#Employe-details-table-body').append(result);
+                                }
+                            },
+                            error: function () {
+                                alert('error in calling ajax !!')
+                            }
+                        });
+
+                    });
+                    $('#btn-AddCPerson').on('click', function () {
+                        var counter = $('#Contact-Person-table-body').find('tr').length + 1;
+                        debugger;
+                        $.ajax({
+                            url: '@Url.Content("~/Deployment/AddMoreContactPerson")',
+                            data: { counter: counter },
+                            success: function (result) {
+                                if (result) {
+                                    $('#Contact-Person-table-body').append(result);
+                                }
+                            },
+                            error: function () {
+                                alert('error in calling ajax !!')
+                            }
+                        });
+
+                    });
+
+                    $(".shifttype").change(function () {
+                        var shifttypeId = $(this).val();
+
+                        var json = { shifttypeId: shifttypeId };
+                        var stshift = $(this).closest(".row").find(".startingshift")
+
+                        $(stshift).empty();
+                        $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("GetShiftNameListByShiftType", "Deployment")',
+                            contentType: "application/json; charset=utf-8",
+                            data: JSON.stringify(json),
+                            success: function (data) {
+                                $(stshift).append('<option value="">--SELECT--</option>');
+                                $.each(data, function (key, value) {
+                                    $(stshift).append('<option value=' + value.Value + '>' + value.Text + '</option>');
+                                });
+                            }
+                        });
+                    });
+
+                    $(function () {
+                        debugger;
+                        $(".content-table").on('keyup', '.ds', function () {
+                            debugger;
+                            totaldutyhours();
+                        });
+                        $(".content-table").on('keyup', '.ndep', function () {
+                            debugger;
+                            totaldutyhours()
+                            vards = $(".content-table").find('.ndep');
+                            var total = 0;
+                            $(".ndep").each(function (index, item) {
+                                temp = parseFloat($(item).val());
+                                if (isNaN(temp)) {
+                                    //if ($('.ndep').val() == '') {
+                                    //    temp = 0;
+                                    //}
+                                    // else {
+                                    //    temp = 1
+                                    //}
+                                    temp = 0;
+                                }
+                                total = total + temp;
+                            });
+                            $(".content-table").find(".etotal").val(total);
+                        });
+                        //$(".content-table").on('keyup', '.ds', function () {
+                        //    debugger;
+                        //    totaldutyhours();
+                        //});
+                        function totaldutyhours() {
+                            var indep = $(".content-table").find('tr');
+                            var total = 0;
+                            $(indep).each(function (index, item) {
+                                var noofdeployment = $(item).find('.ndep').val();
+                                var noofhours = $(item).find('.ds').val();
+                                debugger
+                                if (isNaN(noofhours))
+                                    noofhours = 0
+                                if (isNaN(noofdeployment))
+                                    noofdeployment = 0;
+
+                                total = total + (noofhours * noofdeployment);
+                            });
+                            $(".content-table").find(".Detotal").val(total);
+
+                        }
+
+
+
+
+                    });
+
+                    $(function () {
+
+                        //$('#StartingDate').datepicker();
+                        //$('#TerminationDate').datepicker();
+                        //$('.date').datepicker();
+                        $('#Deployment-form').ajaxForm({
+
+                            beforeSubmit: function () {
+                                $('#Deployment-form').removeData("validator").removeData("unobtrusiveValidation");
+                                $.validator.unobtrusive.parse($('#Deployment-form'));
+                                if ($("#Deployment-form").valid()) {
+                                    WorkForce.loader.show();
+                                } else {
+                                    return false;
+                                }
+                            },
+                            success: function (result) {
+                                if (result.Success) {
+                                    ShowMessage("success", "success", result.Msg);
+                                    location.href = '@Url.Content("~/Deployment/Index")';
+                                } else {
+                                    WorkForce.loader.hide();
+                                    ShowMessage("error", "error", result.Msg);
+                                }
+                            },
+                            error: function (result) {
+                                WorkForce.loader.hide();
+                                ShowMessage("error", "error", "error in Saving data!!");
+                                var responseText = JSON.parse(result.responseText);
+                                if (responseText.IsSessionOut) {
+                                    location.href = responseText.Redirect;
+                                }
+                            }
+                        });
+                    });
+
+
+                </script>

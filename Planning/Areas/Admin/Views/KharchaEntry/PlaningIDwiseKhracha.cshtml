@@ -1,0 +1,160 @@
+﻿
+
+@model Planning.Areas.Admin.Models.KharchaEntryViewModel.KharchaEntryViewModel
+
+
+<fieldset>
+   
+    <div class="table">
+        <table class="table table-bordered table-hover table-striped">
+
+            <thead>
+                <tr class="success">
+
+                    @*<th>
+                            @Html.DisplayNameFor(model => model.Ethnic_ID)
+                        </th>*@
+                    <th>                        
+                       @Html.DisplayNameFor(model => model.BudgetId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SubBudgetId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Chalu_Punji)
+                    </th>
+                 
+                
+                </tr>
+            </thead>
+            <tbody>
+              
+                    <tr>
+
+                        <td>
+                            @Planning.Utility.CommonUtility.GetBudgetNameById(Model.BudgetId ?? 0)
+                        </td>
+                     
+                        <td>
+                            @Planning.Utility.CommonUtility.GetsubBudgetname(Model.SubBudgetId ?? 0)
+                        </td>
+                        <td>
+                            @Planning.Utility.CommonUtility.GetchalupunjiById(Model.Chalu_Punji ?? 0)
+                        </td>
+                    </tr>
+                
+            </tbody>
+
+
+        </table>
+    </div>
+
+
+
+
+   
+
+
+    @*@Html.Partial("_KharchaSource")*@
+    <div id="getKharchaSource">
+    </div>
+    @if (Model.Kharcha_Entry_Id > 0)
+    {
+        <div class="table">
+            <table class="table table-bordered table-hover table-striped">
+                
+                <thead>
+                    <tr class="success">
+                       
+                        @*<th>
+                    @Html.DisplayNameFor(model => model.Ethnic_ID)
+                </th>*@
+                        <th>
+                            @Html.DisplayNameFor(model => model.Source_Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Source_Sub_Type_Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Source_Type_Id)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Amount)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.budgetAmount)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal total = 00;
+                        decimal totalBudgect = 00;
+
+                    }
+                    @foreach (var item in Model.KharchaSourceList)
+                    {
+                        <tr>
+                          
+                            <td>
+                                @Planning.Utility.CommonUtility.GetSourceNameById(@item.Source_Id ?? 0)
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.GetsubsourceNameBysubSourceID(@item.Source_Sub_Type_Id ?? 0)
+                            </td>
+                            <td>
+                                @Planning.Utility.CommonUtility.GetsourcetypeBytypeID(@item.Source_Type_Id ?? 0)
+                               
+                            </td>
+                            <td>
+                                @item.Amount
+                            </td>
+                            <td>
+                                @item.budgetAmount
+                            </td>
+                            @{
+                                total = (total + Convert.ToDecimal(Planning.Utility.NepaliEnglishNumber.Nepali_English(item.Amount)));
+                                totalBudgect = (totalBudgect + Convert.ToDecimal(Planning.Utility.NepaliEnglishNumber.Nepali_English(item.budgetAmount)));
+                             }
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+
+                        <td>
+                           
+                        </td>
+                      <td>
+
+                      </td>
+                        <td >
+                           
+
+                            कुल 
+                        </td>
+                        <td>
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(total.ToString())
+                        </td>
+                        <td>
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(totalBudgect.ToString())
+
+
+                        </td>
+                    </tr>
+
+                </tfoot>
+             
+                       
+            </table>
+        </div>
+    }
+
+
+    @*<div class="box-tools col-md-10">
+            <button type="button" id="btn-AddKharchaSource" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; स्रोत थप्नुहोस</button>
+        </div>*@
+
+</fieldset>
+
+

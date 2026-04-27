@@ -1,0 +1,51 @@
+﻿@model Planning.Areas.Admin.Models.PaymentRecordViewModel.PaymentRecordViewModel
+
+@using Planning.Helpers
+
+@{
+    Layout = null;
+}
+
+@if (Model.PaymentSourceList != null)
+{
+    for (int i = 0; i < Model.PaymentSourceList.Count; i++)
+    {
+        <div class="form-group">
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Source_Id)
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Source_Sub_Type_Id)
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Source_Type_Id)
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Loan_Grant_Id)
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Demand_NoDemand_Id)
+            @Html.HiddenFor(x => Model.PaymentSourceList[i].Budget_Sub_Id)
+
+            @{
+                decimal SourceAmount = @Model.PaymentSourceContractFinancial.Where(x => x.Source_Type_Id == Model.PaymentSourceList[i].Source_Type_Id && x.Budget_Sub_Id == Model.PaymentSourceList[i].Budget_Sub_Id && x.Planning_Entry_Id == Model.PaymentSourceList[i].Planning_Entry_Id && x.Loan_Grant_Id == Model.PaymentSourceList[i].Loan_Grant_Id && x.Demand_NoDemand_Id == Model.PaymentSourceList[i].Demand_NoDemand_Id).Select(x => x.Payment_Amount ?? 0).FirstOrDefault();
+            }
+
+            @{var sourcetype = Planning.Utility.CommonUtility.GetSourceTypeById(Model.PaymentSourceList[i].Source_Type_Id ?? 0);}
+            @{var loangrant = Planning.Utility.CommonUtility.GetLoanGrantNameById(Model.PaymentSourceList[i].Loan_Grant_Id ?? 0);}
+            @{var demand = Planning.Utility.CommonUtility.GetDemandOrNoDemand(Model.PaymentSourceList[i].Demand_NoDemand_Id ?? 0);}
+
+            <div class="col-md-3">@Html.LabelFor(model => model.Source_Type_Id)@Html.EditorFor(x => sourcetype, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+            <div class="col-md-3">@Html.LabelFor(model => model.Loan_Grant_Id)@Html.EditorFor(x => loangrant, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+            <div class="col-md-3">@Html.LabelFor(model => model.Demand_NoDemand_Id)@Html.EditorFor(x => demand, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+            <div class="col-md-3">
+                <input type="text" id="hidenSourceAmount-@i" class="paymentsource" name="pay" value="@SourceAmount" />
+            </div>
+            <div class="col-md-3">@Html.LabelFor(model => model.Payment_Amount)@Html.EditorFor(x => x.PaymentSourceList[i].Payment_Amount, new { htmlAttributes = new { @class = "form-control", @id = "amount-" + @i, onkeyup = "checkAmount(" + @i + ")" } })</div>
+        </div>
+                    }
+                }
+
+
+<script>
+    function checkAmount(i) {
+        debugger;
+        var budgetSourceAmount = parseInt(document.getElementById('hidenSourceAmount-' + i).value)
+        var contractFinancialSourceAmount = parseInt($("#amount-" + i).val())
+        if (contractFinancialSourceAmount > budgetSourceAmount) {
+            alert('यो रकम बजेटको स्रोत रकम भन्दा धेरेे भयो।')
+            $("#amount-" + i).val('')
+        }
+    };
+</script>

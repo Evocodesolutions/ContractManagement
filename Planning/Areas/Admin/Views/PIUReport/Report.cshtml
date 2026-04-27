@@ -1,0 +1,830 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCViewModel
+@{
+    ViewBag.Title = " Report";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    var i = 1;
+
+    var FiscalYear = "";
+    var BudgetUpasirshak = "";
+    var OfficeName = "";
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<br />
+<br />
+<br />
+<br />
+<style>  
+
+    @@media print{
+        .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+            float: left;
+        }
+
+        .col-sm-12 {
+            width: 100%;
+        }
+
+        .col-sm-11 {
+            width: 91.66666667%;
+        }
+
+        .col-sm-10 {
+            width: 83.33333333%;
+        }
+
+        .col-sm-9 {
+            width: 75%;
+        }
+
+        .col-sm-8 {
+            width: 66.66666667%;
+        }
+
+        .col-sm-7 {
+            width: 58.33333333%;
+        }
+
+        .col-sm-6 {
+            width: 50%;
+        }
+
+        .col-sm-5 {
+            width: 41.66666667%;
+        }
+
+        .col-sm-4 {
+            width: 33.33333333%;
+        }
+
+        .col-sm-3 {
+            width: 25%;
+        }
+
+        .col-sm-2 {
+            width: 16.66666667%;
+        }
+
+        .col-sm-1 {
+            width: 8.33333333%;
+        }
+    }
+</style>
+@using (Html.BeginForm("Report", "PIUReport", FormMethod.Get, new { @id = "GetSearchForm" }))
+{
+    <fieldset>
+        <div class="padding-md" style="overflow:auto;" >
+            <div class="row">
+                <div class="col-md-12">
+                    @Html.HiddenFor(x => x.Pager.CurrentPage)
+                    <div class="row">
+                        <div class="col-md-2">
+                                <label>आर्थिक वर्ष</label>
+                                @Html.DropDownListFor(model => model.FiscalYearRecordId, Planning.Utility.CommonUtility.GetFiscalYear(),new { @class = "form-control", @readonly = "readonly" })
+                        </div>
+                        <div class="col-md-4">
+                            <label>कार्यालय</label>
+                            @Html.DropDownListFor(model => model.OfficeId, Planning.Utility.CommonUtility.GetOfficeList(),"--छान्नुहोस्--", new { @class = "form-control dd1", @required = "required" })
+                        </div>
+                        <div class="col-md-4">
+                            <label>ब.उ.शि.नं.</label>
+                            @Html.DropDownListFor(model => model.BudgetUpasirshakId,Planning.Utility.CommonUtility.GetBudgetUpasirshakList(), "-- छान्नुहोस --", new { @class = "form-control dd2", @required = "required" })
+
+                        </div>
+                        <div class="col-md-2" style="padding-left:0px;margin-top:25px; ">
+                            <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn btn-success" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+}
+<fieldset>
+    <input type="button" class="btn btn-primary pull-right" value="सम्झौता प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+    <div id="printdiv">
+        <style>
+            .table-fixer-1 {
+                font-size: 9px !important;
+            }
+
+            @@media print {
+                .col-sm-1, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+                    float: left !important;
+                }
+
+                .col-sm-12 {
+                    width: 100% !important;
+                }
+
+                .col-sm-11 {
+                    width: 91.66666667% !important;
+                }
+
+                .col-sm-10 {
+                    width: 83.33333333% !important;
+                }
+
+                .col-sm-9 {
+                    width: 75% !important;
+                }
+
+                .col-sm-8 {
+                    width: 66.66666667% !important;
+                }
+
+                .col-sm-7 {
+                    width: 58.33333333% !important;
+                }
+
+                .col-sm-6 {
+                    width: 50% !important;
+                }
+
+                .col-sm-5 {
+                    width: 41.66666667% !important;
+                }
+
+                .col-sm-4 {
+                    width: 33.33333333% !important;
+                }
+
+                .col-sm-3 {
+                    width: 25% !important;
+                }
+
+                .col-sm-2 {
+                    width: 16.66666667% !important;
+                }
+
+                .col-sm-1 {
+                    width: 8.33333333% !important;
+                }
+
+                .col-sm-pull-12 {
+                    right: 100%;
+                }
+
+                .col-sm-pull-11 {
+                    right: 91.66666667%;
+                }
+
+                .col-sm-pull-10 {
+                    right: 83.33333333%;
+                }
+
+                .col-sm-pull-9 {
+                    right: 75%;
+                }
+
+                .col-sm-pull-8 {
+                    right: 66.66666667%;
+                }
+
+                .col-sm-pull-7 {
+                    right: 58.33333333%;
+                }
+
+                .col-sm-pull-6 {
+                    right: 50%;
+                }
+
+                .col-sm-pull-5 {
+                    right: 41.66666667%;
+                }
+
+                .col-sm-pull-4 {
+                    right: 33.33333333%;
+                }
+
+                .col-sm-pull-3 {
+                    right: 25%;
+                }
+
+                .col-sm-pull-2 {
+                    right: 16.66666667%;
+                }
+
+                .col-sm-pull-1 {
+                    right: 8.33333333%;
+                }
+
+                .col-sm-pull-0 {
+                    right: auto;
+                }
+
+                .col-sm-push-12 {
+                    left: 100%;
+                }
+
+                .col-sm-push-11 {
+                    left: 91.66666667%;
+                }
+
+                .col-sm-push-10 {
+                    left: 83.33333333%;
+                }
+
+                .col-sm-push-9 {
+                    left: 75%;
+                }
+
+                .col-sm-push-8 {
+                    left: 66.66666667%;
+                }
+
+                .col-sm-push-7 {
+                    left: 58.33333333%;
+                }
+
+                .col-sm-push-6 {
+                    left: 50%;
+                }
+
+                .col-sm-push-5 {
+                    left: 41.66666667%;
+                }
+
+                .col-sm-push-4 {
+                    left: 33.33333333%;
+                }
+
+                .col-sm-push-3 {
+                    left: 25%;
+                }
+
+                .col-sm-push-2 {
+                    left: 16.66666667%;
+                }
+
+                .col-sm-push-1 {
+                    left: 8.33333333%;
+                }
+
+                .col-sm-push-0 {
+                    left: auto;
+                }
+
+                .col-sm-offset-12 {
+                    margin-left: 100%;
+                }
+
+                .col-sm-offset-11 {
+                    margin-left: 91.66666667%;
+                }
+
+                .col-sm-offset-10 {
+                    margin-left: 83.33333333%;
+                }
+
+                .col-sm-offset-9 {
+                    margin-left: 75%;
+                }
+
+                .col-sm-offset-8 {
+                    margin-left: 66.66666667%;
+                }
+
+                .col-sm-offset-7 {
+                    margin-left: 58.33333333%;
+                }
+
+                .col-sm-offset-6 {
+                    margin-left: 50%;
+                }
+
+                .col-sm-offset-5 {
+                    margin-left: 41.66666667%;
+                }
+
+                .col-sm-offset-4 {
+                    margin-left: 33.33333333%;
+                }
+
+                .col-sm-offset-3 {
+                    margin-left: 25%;
+                }
+
+                .col-sm-offset-2 {
+                    margin-left: 16.66666667%;
+                }
+
+                .col-sm-offset-1 {
+                    margin-left: 8.33333333%;
+                }
+
+                .col-sm-offset-0 {
+                    margin-left: 0%;
+                }
+
+                .visible-xs {
+                    display: none !important;
+                }
+
+                .hidden-xs {
+                    display: block !important;
+                }
+
+                table.hidden-xs {
+                    display: table;
+                }
+
+                tr.hidden-xs {
+                    display: table-row !important;
+                }
+
+                th.hidden-xs,
+                td.hidden-xs {
+                    display: table-cell !important;
+                }
+
+                .hidden-xs.hidden-print {
+                    display: none !important;
+                }
+
+                .hidden-sm {
+                    display: none !important;
+                }
+
+                .visible-sm {
+                    display: block !important;
+                }
+
+                table.visible-sm {
+                    display: table;
+                }
+
+                tr.visible-sm {
+                    display: table-row !important;
+                }
+
+                th.visible-sm,
+                td.visible-sm {
+                    display: table-cell !important;
+                }
+            }
+        </style>
+        <div class="header-list" style="text-align: center">
+            <h4>वार्षिक विकास कार्यक्रम रा.यो.आ.फा.नं. १</h4>
+            <h4>बजेट तर्जुमासंग सम्बन्धित आर्थिक प्रशासन नियम २० (१) बमोजिमको फाराम</h4>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-xl-4 col-lg-4 col-md-4 col-4 col-sm-4">
+                   
+                    <h5>आर्थिक वर्ष  @if (Model.list.Count > 0)
+                    {<span>: @Model.list[0].FiscalYear</span>} else{<span>:२०७९/८०</span>}
+                    </h5>
+                    <h5>
+                        बजेट उपशीर्षक नं @if (Model.list.Count > 0)
+                        {<span>: @Model.list[0].BudgetUpaSirshakName</span>}
+                    else
+                    {<span>:३४७०११००१</span>}
+                    </h5>
+                    <h5>
+                        मन्त्रालय @if (Model.list.Count > 0)
+                        {<span>: @Model.list[0].OfficeName</span>}
+                        else
+                        {<span>: शहरी विकास मन्त्रालय</span>}
+                    </h5>
+                    <h5>विभाग/ संस्था <span> : शहरी विकास तथा भवन निर्माण विभाग</span></h5>
+                    <h5>
+                        कार्यक्रम / आयोजनाको नाम @if (Model.list.Count > 0)
+                        {<span>: @Model.list[0].YojanaName</span>}
+                        else
+                        {<span>: सघन शहरी विकास कार्यक्रम<</span>}
+                      
+                    </h5>
+                    <h5>स्थान  : (क) जिल्ला<span> : ३४७०११००१ सघन शहरी विकास तथा भवन निर्माण आयोजना, ओखलढुंगा</span> </h5>
+                    <h5> आयोजना शुरु भएको मिति :<span></span></h5>
+                    <h5>आयोजना पुरा हुने मिति :<span></span></h5>
+                    <h5>आयोजना/ कार्यालय प्रमुखको नाम :<span></span></h5>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4 col-4 col-sm-4">
+                    <h5>
+                        १०) वार्षिक बजेट (रू)
+                        <span>
+                            : १२५०.५४
+                        </span>
+                    </h5>
+                    <p>
+                        क) आन्तरिक :<span>१) नेपाल सरकारः</span>
+
+                    </p>
+                    <p style="text-indent:76px;"> नेपाल सरकार/आन्तरिक ऋण(०१) :</p>
+                    <p style="text-indent:69px;">२) स्थानीय निकाय / संस्था :</p>
+                    <p style="text-indent:69px;">३) जनसहभागिता :</p>
+
+                    <p>ख) वैदेशिक : <span>अनुदान : ०</span></p>
+                    <p style="text-indent:69px;">ऋण : ०</p>
+                    <p>ग) सटही दर :</p>
+                    <p>घ) दातृ संस्था :</p>
+
+
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-4 col-4 col-sm-4">
+
+                    <h5>
+                        ११) आयोजनाको कुल लागत (रू) ०
+                        <span>
+                            : 0
+                        </span>
+                    </h5>
+                    <p>
+                        क) आन्तरिक :<span>१) नेपाल सरकारः</span>
+
+                    </p>
+
+                    <p style="text-indent:69px;">२) स्थानीय निकाय / संस्था :</p>
+                    <p style="text-indent:69px;">३) जनसहभागिता :</p>
+
+                    <p>ख) वैदेशिक : <span>अनुदान : ०</span></p>
+                    <p style="text-indent:69px;">ऋण : ०</p>
+
+                    <h5>
+
+                        १२) गत आ. व. सम्भको खर्च (रु) (सोझै भुक्तानी तथा वस्तुगत समेत )                  <span>
+
+                        </span>
+                    </h5>
+                    <p>
+                        क) आन्तरिक :<span>१) नेपाल सरकारः</span>
+
+                    </p>
+
+
+                    <p style="text-indent:69px;">३) जनसहभागिता :</p>
+
+                    <p>ख) वैदेशिक : <span>अनुदान : ०</span></p>
+                    <p style="text-indent:69px;">ऋण : ०</p>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="padding-md" style="overflow:auto">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 col-12">
+                    <div class="panel panel-default">
+
+                        <table class="table table-bordered table-condensed table-hover table-striped table-fixer-1" style="border:1px solid black;font-size:10px;">
+                            <thead>
+
+                                <tr class=" table-bordered">
+                                    <th rowspan="2">क्र.स.</th>
+                                    <th rowspan="2">कार्यक्रम/क्रियाकलाप</th>
+                                    <th rowspan="2">खर्च शीर्षक</th>
+                                    <th rowspan="2">ईकाई</th>
+                                    <th colspan="3">आयोजनाको कुल क्रियाकलापको</th>
+                                    <th colspan="3">सम्पूर्ण कार्य मध्ये गत आ. व. समको</th>
+                                    <th colspan="3">बार्षिक लक्ष्य </th>
+                                    <th colspan="3">पहिलो त्रैमासिक</th>
+                                    <th colspan="3">दोश्रो त्रैमासिक</th>
+                                    <th colspan="3">तेश्रो त्रैमासिक</th>
+                                    <th colspan="3">चौथो त्रैमासिक</th>
+                                    <th rowspan="2">कैफियत</th>
+
+                                </tr>
+
+                                <tr class="">
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+                                    <th>परिमाण </th>
+                                    <th>भार</th>
+                                    <th>बजेट </th>
+
+                                </tr>
+
+                                <tr>
+                                    <th colspan="4"> अ) पूँजीगत  खर्च  अन्तर्गतका कार्यक्रम </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            
+                                @if (Model.karmgatlist.Count > 0)
+                                {
+                                    var ii = 1;
+                                    foreach (var item in Model.karmgatlist)
+                                    {
+                                        <tr>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(ii.ToString())</td>
+                                            <td>@item.KaryaKaram</td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaSirshark)</td>
+                                            <td>@item.EkaiName</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+
+                                        </tr>
+                                        ii++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+
+
+
+                                    </tr>
+                                }
+
+                                <tr>
+                                    <th colspan="4">क) पूँजीगत  खर्च  कार्यक्रम जम्मा :</th>
+
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                </tr>
+
+                                <tr>
+                                    <th colspan="4">आ) चालु  खर्च  अन्तर्गतका कार्यक्रम </th>
+                                </tr>
+                                @if (Model.karyaKaramlist.Count > 0)
+                                {
+                                    var jj = 1;
+                                    foreach (var item in Model.karyaKaramlist)
+                                    {
+                                        <tr>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(jj.ToString())</td>
+                                            <td>@item.Karyakaram</td>
+                                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaSirshak)</td>
+                                            <td>@item.EkaiName</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                        </tr>
+                                        jj++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+
+                                    </tr>
+                                }
+
+
+                                <tr>
+                                    <th colspan="4">ख) चालु खर्च  कार्यक्रम जम्मा :</th>
+
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-right" colspan="4">कुल जम्मा खर्च:</th>
+
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                </tr>
+                            </tbody>
+
+
+                        </table>
+                        <div class="row " style="padding-top:30px;padding-left:20px;">
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-4">
+                                <p>
+                                    तयार गर्नेको नाम पद र दस्तखत :
+                                </p>
+                                <p>
+                                    मिति :
+                                </p>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-4">
+                                <p>
+                                    आयोजना/कार्यालय प्रमुखको दस्तखत  :
+                                </p>
+                                <p>
+                                    मिति :
+                                </p>
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-4">
+                                <p>
+                                    प्रमाणित गर्नेको नाम पद र दस्तखत :
+                                </p>
+                                <p>
+                                    मिति :
+                                </p>
+                            </div>
+
+                        </div>
+                        <div class="row center-block">
+                            <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                                <div class="pagination-holder black clearfix">
+                                    <ul id="dark-pagination" class="pagination"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>
+@section scripts{
+
+    <script src="~/Scripts/jquery.simplePagination.js"></script>
+    @*<script type="text/javascript">
+            $(function () {
+                var currentPageByDipen=@Model.Pager.CurrentPage,
+                    TotalItems=@Model.Pager.TotalItems,
+                    ItemsOnPage=@Model.Pager.PageSize;
+                $('#dark-pagination').pagination({
+                    items: TotalItems,
+                    selectOnClick:false,
+                    itemsOnPage: ItemsOnPage,
+                    cssStyle: 'light-theme',
+                    //hrefTextPrefix: '/Admin/PlanningEntry/PlanningEntryReport?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page=',
+                    currentPageByDipen: currentPageByDipen,
+                    displayedPages:3,
+                    onPageClick:function(pageNumber, event){
+                        debugger;
+                        $('#Pager_CurrentPage').val(pageNumber);
+                        event.preventDefault();
+                        var FormToGet=$('#GetSearchForm');
+                        var fiscalYearRecordId=$('#fiscalYearRecordId').val(),budgetId=$('#budgetId').val(),budgetSubId=$('#budgetSubId').val(),chaluPunji=$('#chaluPunji').val(),sourceId=$('#sourceId').val();
+                        window.location = '/Admin/BudgetEntry/BudgetEntryReport?fiscalYearRecordId='+fiscalYearRecordId+'&budgetId='+budgetId+'&budgetSubId='+budgetSubId+'&chaluPunji='+chaluPunji+'&sourceId='+sourceId+'&Page='+pageNumber;
+                        debugger;
+                    }
+                });
+            });
+        </script>*@
+    <script>
+        $('.dd1').select2(
+            { width: '100%' });
+        $('.dd2').select2(
+            { width: '100%' });
+    </script>
+    <script language="javascript" type="text/javascript">
+        function printDiv(divID) {
+            var divElements = document.getElementById(divID).innerHTML;
+            var oldPage = document.body.innerHTML;
+            document.body.innerHTML =
+                "<html><head><title></title></head><body>" +
+                divElements + "</body>";
+            window.print();
+            document.body.innerHTML = oldPage;
+        }
+
+    </script>
+}

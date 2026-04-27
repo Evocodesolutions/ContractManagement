@@ -1,0 +1,72 @@
+﻿@model Planning.Areas.Admin.Models.FundTransferViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>रकमान्तर</h2>
+                </div>
+                <hr />              
+                <div class="panel-heading">
+                        <span> @Html.RadioButton("TransferType", "1", true,new {@style="height:15px;",@class="typeTransfer" })</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label> बजेट रकमान्तर</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span> @Html.RadioButton("TransferType", "2", false, new { @style = "height:15px;", @class = "typeTransfer" })</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label>योजना खर्च रकमान्तर</label>
+                    <br/><br />
+                    <div class="" >
+                        <button type="button" class="btn btn-success">
+                            @Html.ActionLink("बजेट रकमान्तर विवरण", "FundTransfer_Budget_List", null, new { @style = "color:#fff;" })
+                        </button>
+
+                    </div>
+                    </div>    
+              
+            </div>
+        </div>
+    <div id="Transfer">
+        @Html.Partial("FundTransfer_Budget", Model)
+    </div>
+    </div>
+</div>
+
+<script>
+    $(".typeTransfer").on('change', function () {
+        debugger;
+        var val = $("input[name='TransferType']:checked").val();
+      //  alert(val);
+        if (val == '1') {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("FundTransferBudget", "FundTransfer")',
+                //data: { id: mlaId },
+                //cache: false,
+                success: function (result) {
+                    $("#Transfer").empty();
+                   //alert(result);
+                    $("#Transfer").append(result);
+                }
+            });
+        }
+        else if (val == '2') {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("FundTransferKharcha", "FundTransfer")',
+                //data: { id: mlaId },
+                //cache: false,
+                success: function (result) {
+                    $("#Transfer").empty();
+                    //alert(result);
+                    $("#Transfer").append(result);
+                }
+            });
+        };
+    });
+</script>

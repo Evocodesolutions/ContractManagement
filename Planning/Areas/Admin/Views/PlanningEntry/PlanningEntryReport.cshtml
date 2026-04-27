@@ -1,0 +1,148 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@{
+    ViewBag.Title = "Planning Entry Report";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+
+<br /><br /><br /><br />
+
+@using (Html.BeginForm("PlanningEntryReport", "PlanningEntry", FormMethod.Get,new { @id="GetSearchForm"}))
+{
+    <fieldset>
+        <div class="row">
+            <div class="col-md-12">
+                @Html.HiddenFor(x=>x.Pager.CurrentPage)
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>अार्थिक वर्ष</label>
+                        @Html.DropDownList("FiscalYearRecordId", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2">
+                        <label>स्रोत</label>
+                        @Html.TextBox("source", null, new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2">
+                        <label>कार्यक्षेत्र</label>
+                        @Html.DropDownList("WorkArea", Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2">
+                        <label>योजना</label>
+                        @Html.DropDownList("Planning", Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2">
+                        <label>निर्वाचन क्षेत्र</label>
+                        @Html.DropDownList("NirwachanChetra", Planning.Utility.CommonUtility.GetNirwachanChetraList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2">
+                        <label>लाभान्वित समुह</label>
+                        @Html.DropDownList("BeneficiariesGroup", Planning.Utility.CommonUtility.GetBeneficiariesGroupNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2" style="padding-left:0px">
+                        <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+}
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>प्रविष्टि योजना रिपोर्ट</h2>
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>@Html.DisplayNameFor(model => model.FiscalYearRecordId)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.Project_Id)</th>*@
+                            <th>@Html.DisplayNameFor(model => model.Karyakram_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.Executer_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.Unit_Ikai_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.State_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.District_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.SourceName)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.LoanOrGrant)</th>
+                            <th>@Html.DisplayNameFor(model => model.DemandOrDemandless)</th>*@
+                            @*<th>@Html.DisplayNameFor(model => model.SourceAmount)</th>*@
+                            <th>@Html.DisplayNameFor(model => model.NirwachanChetraName)</th>
+                            <th>@Html.DisplayNameFor(model => model.WorkAreaName)</th>
+                            <th>@Html.DisplayNameFor(model => model.BeneficiariesGroupName)</th>
+                            <th>@Html.DisplayNameFor(model => model.PlanningName)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PlanningEntryViewModelList)
+                        {
+                            <tr>
+                                <td>@i</td>
+                                <td>@Html.DisplayFor(modelItem => item.FiscalYearRecord)</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.Project)</td>*@
+                                <td>@Html.DisplayFor(modelItem => item.KaryakramNepali)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Executer)</td>
+                                <td>@Html.DisplayFor(modelItem => item.UnitIkai)</td>
+                                <td>@Html.DisplayFor(modelItem => item.State)</td>
+                                <td>@Html.DisplayFor(modelItem => item.District)</td>
+                                @{var sourceType = Planning.Utility.CommonUtility.GetSourceTypeById(item.SourceTypeId??0);}
+                                <td>@Html.DisplayFor(modelItem => sourceType)</td>
+                                @*@{var loanGrant = Planning.Utility.CommonUtility.GetLoanGrantNameById(item.LoanGrantId);}
+                                @{var demandNodemand = Planning.Utility.CommonUtility.GetDemandOrNoDemand(item.DemandNoDemandId);}
+                                <td>@Html.DisplayFor(modelItem => loanGrant)</td>
+                                <td>@Html.DisplayFor(modelItem => demandNodemand)</td>*@
+                                @*<td>@Html.DisplayFor(modelItem => item.SourceAmount)</td>*@
+                                <td>@Html.DisplayFor(modelItem => item.NirwachanChetraName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.WorkAreaName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.BeneficiariesGroupName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.PlanningName)</td>
+                            </tr>
+                               i++;
+                          }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+
+    <script src="~/Scripts/jquery.simplePagination.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                selectOnClick:false,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                hrefTextPrefix: '/Admin/PlanningEntry/PlanningEntryReport?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3,
+                onPageClick:function(pageNumber, event){
+                    debugger;
+                    $('#Pager_CurrentPage').val(pageNumber);
+                    event.preventDefault();
+                    var FormToGet=$('#GetSearchForm');
+                    var FiscalYearRecordId=$('#FiscalYearRecordId').val(),source=$('#source').val(),WorkArea=$('#WorkArea').val(),Planning=$('#Planning').val(),NirwachanChetra=$('#NirwachanChetra').val(),BeneficiariesGroup=$('#BeneficiariesGroup').val();
+                    window.location = '/Admin/PlanningEntry/PlanningEntryReport?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page='+pageNumber;
+                    debugger;
+                }
+            });
+        });
+    </script>
+}

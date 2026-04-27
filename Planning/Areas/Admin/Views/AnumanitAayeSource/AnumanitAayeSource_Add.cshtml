@@ -1,0 +1,193 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.AnumanitAayeSourceViewModel
+
+
+<div class="row">
+
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Fiscal_Year_Record_Id)
+            @Html.TextBoxFor(model => model.FiscalYearRecord, Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), new { @class = "form-control", @placeholder = @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), @disabled = "disabled" })
+            @Html.ValidationMessageFor(model => model.Fiscal_Year_Record_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Source_Id)
+            @Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSourceSubTypeBySourceId()" })
+            @Html.ValidationMessageFor(model => model.Source_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            <label>उप स्रोत</label>
+            @Html.DropDownListFor(model => model.Source_Sub_Type_Id, Planning.Utility.CommonUtility.GetSourceSubTypeList(), "-- छान्नुहोस --", new { @class = "form-control", @OnChange = "GetSourceTypeBySourceSubId()" })
+            @Html.ValidationMessageFor(model => model.Source_Sub_Type_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            <label>उप स्रोत प्रकार</label>
+            @Html.DropDownListFor(model => model.Source_Type_Id, Planning.Utility.CommonUtility.GetSourceTypeList(), "-- छान्नुहोस --", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Source_Type_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Amount)
+            @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control", @required="required" } })
+            @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status)
+            @Html.CheckBoxFor(model => model.Status, new { @class = "" })
+            @Html.ValidationMessageFor(model => model.Status)
+        </div>
+    </div>*@
+
+
+
+
+
+
+
+    
+    @*<div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Loan_Grant_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Loan_Grant_Id, Planning.Utility.CommonUtility.GetLoanGrantTypeNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.LoanGrant, new { @class = "form-control input-sm", placeholder = "" })
+                @Html.ValidationMessageFor(model => model.Loan_Grant_Id, "", new { @class = "text-danger" })
+                <span class="loangrantValidation" style="color:red;"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Demand_NoDemand_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Demand_NoDemand_Id, Planning.Utility.CommonUtility.GetDemandNoDemandNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Demand_NoDemand_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+    
+    <div class="clearfix"></div>
+    
+    </div>
+
+
+    <script>
+    function anumanitAayeValidation() {
+        debugger;
+
+        $(".loangrantValidation").html("");
+
+        if ($("#Loan_Grant_Id").val() == "" && $("#LoanGrant").val() == "") {
+            $(".loangrantValidation").html("कुनै एक विकल्प छान्नुहोस्");
+            $("#Loan_Grant_Id").focus();
+            return false;
+        }
+        else {
+            $(".loangrantValidation").html('');
+        }
+
+    }
+    </script>
+
+
+    <script>
+    $("#LoanGrant").keypress(function () {
+        if ($(this).val().length > 0) {
+            $(".loangrantValidation").html("");
+            $("#Loan_Grant_Id").prop('disabled', true);
+        }
+        else if ($(this).val() == "") {
+            $("#Loan_Grant_Id").prop('disabled', false);
+        }
+        else {
+            $(".loangrantValidation").html("कृपया ऋण/अनुदान छान्नुहोस अथवा नयाँ राखनुहोस ।");
+        }
+    });
+    $("#Loan_Grant_Id").change(function () {
+        var value = $(this).val();
+        if (value != "") {
+            $("#LoanGrant").val('');
+            $("#LoanGrant").prop('disabled', true);
+            $(".loangrantValidation").html('');
+        }
+        else {
+            $("#LoanGrant").prop('disabled', false);
+        }
+    });
+    </script>
+
+
+    <script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId() {
+        debugger;
+        var value = $('#Source_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Source_Sub_Type_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeListBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Source_Sub_Type_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+    </script>
+
+    <script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceTypeBySourceSubId() {
+        debugger;
+        var value = $('#Source_Sub_Type_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Source_Type_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceTypeBySourceSubId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Source_Type_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+    </script>
+
+
+
+
+
+

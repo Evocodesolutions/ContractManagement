@@ -1,0 +1,123 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.BudgetAllocationViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बजेट कार्यान्वयन</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>बजेट </h2>
+                </div>
+                <div style="float: right;">
+                    @Html.ActionLink("नयाँ बजेट", "create", null,
+
+           new { @class = "btn btn-info btn-sm" })
+                    <input type="button" class="btn btn-success btn_add btn-xs" onclick="tableToExcel('div_print', ' रिपोर्ट')" value="Excel मा लैजानुहोस" />
+                </div>
+
+                <table class="table table-bordered table-condensed table-hover table-striped" id="div_print">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>@Html.DisplayNameFor(model => model.wardId)</th>
+                            <th>@Html.DisplayNameFor(model => model.TotalAmount)</th>
+                            <th>@Html.DisplayNameFor(model => model.TotalAmountChalu)</th>
+                            <th>@Html.DisplayNameFor(model => model.TotalAmountPungiString)</th>
+                            @{
+                                var workarealist = Planning.Utility.CommonUtility.GetWorkAreaListNepali();
+                            }
+                            @foreach (var witem in workarealist)
+                            {
+                                <td class="table-secondary"> @witem.Text</td>
+                            }
+
+
+                            <th>
+                                कुल योग
+                            </th>
+                            <th>
+
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.BudgetAllocationViewModelList)
+                        {
+                            <tr>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString()) </td>
+                                <td>@Planning.Utility.CommonUtility.GetWardNameById(item.wardId ?? 0)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TotalAmountString)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TotalAmountChaluSting)</td>
+                                <td>@Html.DisplayFor(modelItem => item.TotalAmountPungiString)</td>
+                                @foreach (var wwitem in workarealist)
+                                {
+                                    int number = 00;
+
+                                    Int32.TryParse(wwitem.Value, out number);
+                                    <td>@Planning.Utility.CommonUtility.getWorkAreaWiseAmount(item.BudgetAllocationId, number)</td>
+                                }
+                                <td>@Html.DisplayFor(modelItem => item.TotalAmountString)</td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Edit", "BudgectAllocation", new { id = item.BudgetAllocationId })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    @* <a class="btn btn-danger btn-sm" title="Edit" href="@Url.Action("DeleteBudgetAllocation", "BudgectAllocation", new { id = item.BudgetAllocationId  }  )"><i class="fa fa-trash-o"></i> मेटाउन</a>*@
+                                    @Html.ActionLink("मेटाउन", "DeleteBudgetAllocation", new { id = item.BudgetAllocationId },
+
+            new { @class = "btn btn-danger btn-sm", onclick = "return confirm('के तपाई निश्चित रूपले हटाउन चाहानुहुन्छ??');" })
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"             xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]                                  ><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(table)
+            var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+
+</script>

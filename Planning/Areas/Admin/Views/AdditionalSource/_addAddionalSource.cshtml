@@ -1,0 +1,27 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Additional_SourceViewModel
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+
+<div class="row">
+
+   
+  
+    <div class="col-lg-3 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.AdditionalSourceName)
+            @Html.TextBoxFor(model => model.AdditionalSourceName, new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.AdditionalSourceName, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+</div>
+
+
+
+
+
+
+

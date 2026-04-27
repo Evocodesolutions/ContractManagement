@@ -1,0 +1,113 @@
+﻿@model List<Planning.Areas.Admin.Models.ForChartVM>
+@{
+    //Layout = null;
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 50, j = 13;
+
+}
+
+
+
+@if (TempData["PasswordResetMsg"] != null)
+{
+    <div class="alert alert-success" role="alert" id="success-alert">
+        @TempData["PasswordResetMsg"]
+    </div>
+}
+
+<div>
+ 
+    <div class="col-lg-8 col-md-12 flex-lg-last flex-md-first align-self-baseline">
+        <div class="card bar-chart-example">
+
+            <div class="card-body">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/modular-chart.js"></script>
+
+<script>
+
+    var inputLabel=[];
+    var inputData = [];
+    var colors = [];
+    var border = [];
+        @foreach(var item in Model)
+    {
+        @:inputLabel.push("@item.FieldName");
+        @:inputData.push("@item.FieldValue");
+        @:colors.push("rgba(@(i), @(j), @(i+40), @(j+50))");
+        @:border.push(2);
+        i=i + 20;
+        j = j + 12;
+    }
+
+    var ctx = document.getElementById('myChart');
+    var datas = [12, 19, 3, 51, 22, 3];
+var myChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: inputLabel,
+        datasets: [{
+            label: '# सम्झौता भएको वडास्तरिय योजनाको संख्या',
+            data: inputData,
+            //backgroundColor: [
+            //    'rgba(255, 99, 132, 0.2)',
+            //    'rgba(54, 162, 235, 0.2)',
+            //    'rgba(255, 206, 86, 0.2)',
+            //    'rgba(75, 192, 192, 0.2)',
+            //    'rgba(153, 102, 255, 0.2)',
+            //    'rgba(255, 159, 64, 0.2)',
+            //        'rgba(255, 99, 132, 0.2)',
+            //    'rgba(54, 162, 235, 0.2)',
+            //    'rgba(255, 206, 86, 0.2)',
+            //    'rgba(75, 192, 192, 0.2)',
+            //    'rgba(153, 102, 255, 0.2)',
+            //    'rgba(255, 159, 64, 0.2)'
+            //],
+            backgroundColor: [
+                'rgba(0, 0, 255, 0.2)',   // Blue with 20% opacity
+                'rgba(255, 0, 0, 0.2)',   // Red with 20% opacity
+                'rgba(0, 0, 255, 0.2)',
+                'rgba(255, 0, 0, 0.2)',
+                'rgba(0, 0, 255, 0.2)',
+                'rgba(255, 0, 0, 0.2)',
+                'rgba(0, 0, 255, 0.2)',
+                'rgba(255, 0, 0, 0.2)',
+                'rgba(0, 0, 255, 0.2)',
+                'rgba(255, 0, 0, 0.2)',
+                'rgba(0, 0, 255, 0.2)',
+                'rgba(255, 0, 0, 0.2)'
+            ],         
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            yAxes: [{
+                ticks: {
+                    beginAtZero: true
+                }
+            }]
+        }
+    }
+});
+</script>
+

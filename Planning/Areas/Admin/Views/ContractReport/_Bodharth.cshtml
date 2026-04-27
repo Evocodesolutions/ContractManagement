@@ -1,0 +1,53 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BodharthForReportListViewModel
+
+<div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+    <h3 class="step_ttl"><strong style="color:yellow"> बोधार्थ </strong></h3>
+
+    @using (Ajax.BeginForm("Bodharth", "ContractReport", new AjaxOptions { HttpMethod = "POST", OnSuccess = "SuccessMessage", OnFailure = "FailMessage", }))
+    {
+        @Html.ValidationSummary()
+
+        <fieldset>
+            <div class="row">
+                <div class="col-md-12"><button type="button" id="btn-Add" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; बोधार्थ थप्नुहोस</button></div>
+                @Html.HiddenFor(model => Model.YojanId)
+                @Html.HiddenFor(model => Model.ReportId)
+                <div id="partial-bodharta-report" style="min-height:50px; margin: 0px 10px">
+                    @if (Model.BodharthForReportList.Count > 0)
+                    {
+                        foreach (var item in Model.BodharthForReportList)
+                        {
+                            @Html.Partial("_PartialBodharth", item)
+                        }
+                    }
+                    else
+                    {
+                        <div>
+                            @Html.Partial("_PartialBodharth", new Planning.Areas.Admin.Models.ContractManagementViewModel.BodharthForReportViewModel())
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                    <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                </div>
+            </div>
+        </fieldset>
+    }
+</div>
+<div class="clearfix"></div>
+
+<script>
+    $('#btn-Add').click(function () {
+        $.ajax({
+            url: '@Url.Action("PartialBodharth")',
+            success: function (result) {
+                $('#partial-bodharta-report').append(result)
+            },
+            error: function () {
+                alert("error Calling Function");
+            }
+        });
+    });
+</script>
+

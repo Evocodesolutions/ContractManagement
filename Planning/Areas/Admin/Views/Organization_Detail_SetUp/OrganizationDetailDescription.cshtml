@@ -1,0 +1,194 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+@{
+    ViewBag.Title = "OrganizationDetailDescription";
+    int i = 1;
+    var thagana = Planning.Utility.CommonUtility.GetMunicipalityNameById(Model.Organization_District_Id ?? 0) + ", " + Planning.Utility.CommonUtility.GetWardNameById(Model.Organization_Ward_Id ?? 0) + " , " + Planning.Utility.CommonUtility.GetDistrictNameById(Model.Organization_State_Id ?? 0);
+}
+
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+
+    <style type="text/css" media="print">
+        html{
+            color:black;
+        }
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #333333 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                color: #333333 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading2 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading2 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading3 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading3 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            table tr.anusuchiBody {
+                background-color: #eeeeee !important;
+                border-color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            @@Page {
+                size: A4 landscape;
+            }
+        }
+    </style>
+
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td width="20%"><img src="~/img/gov-logo.png" style="max-height:150px; max-width:100%;" /></td>
+            <td width="60%">
+                <h2><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong></h2>
+                <h1><strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[1] </strong></h1>
+                <h4><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] </strong></h4>
+            </td>
+            <td width="20%"></td>
+        </tr>
+        <tr>
+            <td style="text-align:left">
+                @if (Model.Registration_Number != null)
+                {
+                    <strong>दर्ता नं.: </strong> @Model.Registration_Number
+                }
+            </td>
+            <td>
+                <h3><strong> उपभोक्ता समिति दर्ता प्रमाण-पत्र </strong></h3>
+            </td>
+            <td>
+                <strong>मिति : </strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(DateTime.Now).ToString
+            </td>
+        </tr>
+    </table>
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td style="text-align:left">
+                <strong> उपभोक्ता समितिको नाम : <span style="font-size:16px;">@Model.Organization_Name_Nepali</span> </strong>
+            </td>
+            <td style="text-align:right">
+                <strong> समिति दर्ता भएको मिति : </strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.Registration_Date)
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:left">
+                <strong> कार्यक्रम वा योजना रहेको स्थान : </strong>
+                @thagana
+            </td>
+            <td style="text-align:right">
+                <strong> समिति गठन भएको मिति : </strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.Ghatan_Date)
+            </td>
+        </tr>
+    </table>
+    <div>
+        <h4 style="text-align:center"><strong> उपभोक्ता समितिमा रहेको पदाधिकारीहरुको नामावली </strong></h4>
+    </div>
+    <table width="100%" border="1" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <thead>
+            <tr>
+                <th width="10%"  style="text-align:center;">क्रम सं.</th>
+                <th width="30%"  style="text-align:center;">नाम, थर</th>
+                <th width="10%"  style="text-align:center;">पद</th>
+                <th width="30%"  style="text-align:center;">ठॆगाना</th>
+                <th width="20%"  style="text-align:center;">कैफियत</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.SadashyaSamitiList)
+            {
+                if (item.Position != null)
+                {
+                    <tr>
+                        <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                        <td>@item.Padadhikari_Name</td>
+                        <td>@Planning.Utility.CommonUtility.getmemberbyid(Convert.ToInt32(item.Position))</td>
+                        <td>
+                            @Planning.Utility.CommonUtility.GetMunicipalityNameById(Model.Organization_District_Id ?? 0),
+                            @Planning.Utility.CommonUtility.GetWardNameById(Model.Organization_Ward_Id ?? 0)
+                        </td>
+                        <td>@item.Remarks</td>
+                    </tr>
+                    i++;
+                }
+            }
+        </tbody>
+    </table>
+    <div class="clearfix"></div>
+    <br />
+    <br />
+    <br />
+    <div style="text-align:right">
+        <p>.....................</p>
+        <h5><strong> @*खिमानन्द भुसाल*@ </strong></h5>
+    </div>
+</div>
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+

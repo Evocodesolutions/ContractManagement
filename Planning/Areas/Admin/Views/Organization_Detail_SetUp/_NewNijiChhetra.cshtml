@@ -1,0 +1,357 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+<script src="~/Scripts/jquery.maskedinput.js"></script>
+
+<fieldset>
+
+    <fieldset>
+        <legend> निजि क्षेत्र सम्बन्धी विवरण  </legend>
+        @*<div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label">
+                    @Html.LabelFor(model => model.Organization_Type_Id)
+                </label>
+                <div class="col-lg-7 col-md-7 selectContainer">
+                    @Html.DropDownListFor(model => model.Organization_Type_Id, Planning.Utility.CommonUtility.GetOrganigationTypeId(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Organization_Type_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Name_Nepali)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Organization_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Organization_Name_Nepali, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @*<div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label">
+                    @Html.LabelFor(model => model.Organization_Name_English)
+                </label>
+                <div class="col-lg-7 col-md-7 selectContainer">
+                    @Html.EditorFor(model => model.Organization_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Organization_Name_English, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Registration_Number)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Registration_Number, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Registration_Number, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Registration_Date)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Registration_Date, new { htmlAttributes = new { @class = "form-control", @placeholder = "____/__/__" } })
+                @Html.ValidationMessageFor(model => model.Registration_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Approved_Agency)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Organization_Approved_Agency, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Organization_Approved_Agency, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Office_Phone)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Office_Phone, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Office_Phone, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Office_Email)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Office_Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Office_Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Office_Fax)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Office_Fax, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Office_Fax, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Office_Pan_Number)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Office_Pan_Number, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Office_Pan_Number, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.WebAddress)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.WebAddress, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.WebAddress, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Contact_Person_Name)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Contact_Person_Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contact_Person_Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Contact_Person_Phone)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Contact_Person_Phone, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contact_Person_Phone, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Contact_Person_Number)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Contact_Person_Number, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contact_Person_Number, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_State_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_State_Id, Planning.Utility.CommonUtility.GetStateListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @OnChange = "GetStateDistrictByStateId()" })
+                @Html.ValidationMessageFor(model => model.Organization_State_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_District_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_District_Id, Planning.Utility.CommonUtility.GetDistrictTypeListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @OnChange = "GetDistrictMunicipalityByDistrictId()" })
+                @Html.ValidationMessageFor(model => model.Organization_District_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Municipality_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @OnChange = "GetMunicipalityWardByMunicipalityId()" })
+                @Html.ValidationMessageFor(model => model.Organization_Municipality_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Ward_Id)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.Organization_Ward_Id, Planning.Utility.CommonUtility.GetWardListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Organization_Ward_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Status)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.CheckBoxFor(model => model.Status, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>
+            संगठनको सदस्यको विवरण
+        </legend>
+
+        @*<div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label">
+                    @Html.LabelFor(model => model.mOrganization_Member_Name_English)
+                </label>
+                <div class="col-lg-7 col-md-7 selectContainer">
+                    @Html.HiddenFor(model => model.mOrganization_Detail_Id, new { @class = "form-control", @required = "required" })
+                    @Html.EditorFor(model => model.mOrganization_Member_Name_English, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                    @Html.ValidationMessageFor(model => model.mOrganization_Member_Name_English, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mOrganization_Member_Name_Nepali)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.mOrganization_Member_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.mOrganization_Member_Name_Nepali, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mGrandFather_Name)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.mGrandFather_Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.mGrandFather_Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mCitizenship_No)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.mCitizenship_No, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.mCitizenship_No, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mFather_Husband_Name)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.mFather_Husband_Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.mFather_Husband_Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mGender)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.DropDownListFor(model => model.mGender, Planning.Utility.CommonUtility.GetGenderList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.mGender, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.mStatus)
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.mStatus, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.mStatus, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    </fieldset>
+
+    <hr />
+    <div class="clearfix"></div>
+ 
+
+</fieldset>
+
+<script type="text/javascript">
+    jQuery(function ($) {
+        $("#Registration_Date").mask("9999/99/99");
+    });
+</script>
+
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetStateDistrictByStateId() {
+        //debugger;
+        var value = $('#Organization_State_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Organization_District_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetStateDistrictByStateId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Organization_District_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetDistrictMunicipalityByDistrictId() {
+        //debugger;
+        var value = $('#Organization_District_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Organization_Municipality_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetDistrictMunicipalityByDistrictId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Organization_Municipality_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetMunicipalityWardByMunicipalityId() {
+        //debugger;
+        var value = $('#Organization_Municipality_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Organization_Ward_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetMunicipalityWardByMunicipalityId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Organization_Ward_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+

@@ -1,0 +1,315 @@
+﻿
+@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+    ViewBag.Title = "DharautiRakamFirta";
+}
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 1cm auto;
+        border: 1px #d3d3d3 solid;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+</style>
+<div class="row">
+    <div class="col-md-10 col-10">
+
+    </div>
+    <div class="col-md-2 col-2">
+        <button onclick="javascript:Print('contentToPrint')" formtarget="_blank">Print</button>
+    </div>
+</div>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            <div class="col-md-12 col-12" style="display: flex; justify-content: space-evenly">
+                <div>
+                    <img src="/img/gov-logo.png"
+                         alt="gov_logo"
+                         width="100"
+                         height="100" />
+                </div>
+                <div style="text-align: center; padding-top: 35px">
+                    <h2 style="font-size: 28px; color: red; "><b>याङवरक गाउँपालिका</b></h2>
+                    <h1 style="font-size: 35px; color: red; "><b>गाउँ कार्यपालिकाको कार्यालय</b></h1>
+                </div>
+                <div>
+                    <img src="~/img/FB_IMG_1591922305732.jpg"
+                         alt="Logo"
+                         width="100"
+                         height="100" />
+                </div>
+            </div>
+            <div class="col-md-12 col-12" style="border-bottom: 2px solid black">
+                <p style="font-size: 18px;  text-align: right"><b style="color: red !important;">थर्पु, पाँचथर</b></p>
+                <p class="text-right" style="font-size: 18px;"><b style="color: red!important;">प्रदेश न. १, नेपाल</b></p>
+            </div>
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                             
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                च.न.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                         
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            @{ var date = DateTime.Now;
+                                var currentEnglishDate = date.ToShortDateString();
+                                var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+                            }
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;"><strong>मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(currentNepaliDate)</strong></p>
+
+                        </span>
+                        <span style=" display: inline-block; padding: 5px">
+                        
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+                    <h3><b>टिप्पणी र आदेश</b></h3>
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>धरौटी रकम फिर्ता गर्ने सम्बन्धमा।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p>श्रीमान‚</p>
+                    <p style="text-align: justify; line-height: 28px">
+                        <b>  @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) </b>    च.नं.
+                       ........... मिति .............. को पत्रानुसार आ.ब. @Model.FiscalYearId
+                        को केराबारी <b> @Model.ProjectName </b> को धरौटी बापतको रकम फुकुवाको
+                        लागि निवेदन पेश भएको छ ।
+                    </p>
+                    <br />
+                    <p style="text-align: justify; line-height: 28px">
+                        यस कार्यालयबाट आ.व. @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle() मा संचालन भएको @Model.ProjectName
+                        को मिति @Model.ContractDate मा रु. <strong>
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt)
+                            @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(Model.ContractAmt))
+                        </strong> मा  <b>  @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()), @Model.ConsultantList.Select(x => x.Address).FirstOrDefault()</b> सँग सम्झौता भई
+                        मिति @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)
+                        मा सम्पन्न भई मिति ................ मा अन्तिम
+                        भुक्तानी भएको हो ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        सार्वजनिक खरिद नियमावली, २०६४ को नियम १२३ को उपनियम ४ मा
+                        “सार्वजनिक निकायले उपनियम १ बमोजिम भूक्तानी गर्दा रिटेन्सन मनी बापत
+                        रनिङ वा अन्य बिल वा विजकमा उल्लिखित रकमको पाँच प्रतिशत रकम कट्टा
+                        गरी राख्नु पर्नेछ, तर खरिद सम्झौतामा रिटेन्सन मनी कट्टा गर्नु नपर्ने व्यवस्था
+                        भएमा त्यस्तो रकम कट्टा गरिने छैन” भन्ने व्यवस्था रहेको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        उक्त योजनाको कार्य प्रगतिको आधारम बोलपत्र दाता @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) लाई कार्यालयले 
+                        मिति ............. मा रु. <strong>
+    @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt)
+    @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(Model.ContractAmt))
+</strong> को
+                        प्रथम रनिङ बिल भुक्तानी गर्दा रु. १,१६,९२७, मिति २०७८।०३।२९ मा रु.
+                        ३८,७२,२३१ को दोश्रो रनिङ बिल भुक्तानी गर्दा रु. १,७१,३३८ र मिति
+                        २०७८।०६।१४ मा अन्तिम बिल भुक्तानी गर्दा रु. ४८,००० गरी जम्मा रु.
+                        ३,३६,२६५ यस गाउँपालिकाको धरौटी खातामा जम्मा गरिएको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        यस गाउँपालिकाको आ.ब. २०७७।०७८ को स्विकृत बार्षिक कार्यक्रम अन्तर्गत
+                        सङ्घीय सरकारबाट हस्तान्तरित विशेष अनुदानमा “केराबारी लुम्बु ठोट्ने
+                        बृहत खानेपानी योजना, याङवरक ४” शिर्षकको योजना स्विकृत भई प्राप्त
+                        बजेटबाट योजना कार्यान्वयन गर्ने सन्दर्भमा उक्त योजनाको स्विकृत बिड
+                        डकुमेन्टको GCC 42.1 मा त्रुटी सच्याउने अवधि ३६५ दिन उल्लेख भएको
+                        छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        सार्वजनिक खरिद नियामावली २०६४, को नियम १२४ को उपनियम (२) मा
+                        “उपनियम (१) बमोजिम अन्तिम भुक्तानी दिँदा निर्माण कार्यको हकमा त्रुटि
+                        सच्याउने अवधि समाप्त भएपछि कार्यसम्पादन जमानत र नियम १२३ को
+                        उपनियम (४) बमोजिम कट्टा गरिएको रिटेन्सन मनी रकमको पचास प्रतिशत
+                        रकम फिर्ता गर्नुपर्ने र रिटेन्सन मनीको बाँकी पचास प्रतिशत रकम सम्बन्धित
+                        बोलपत्र दाताले सम्बन्धित आन्तरिक राजस्व कार्यालयमा कर विवरण पेश
+                        गरेको प्रमाण कागजात पेश गरेपछि भुक्तानी दिनु पर्नेछ” भन्ने व्यवस्था उल्लेख
+                        रहेको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        यस सम्बन्धमा निज बोलपत्र दाताले करदाता सेवा कार्यालय, फिदिम,
+                        पाँचथरको च.न. १८ मिति २०७९/०४/१० को पत्रानुसार उक्त योजना संग
+                        सम्बन्धित बिल नं. १०, मिति २०७८।०३।१० को भ्याट रकम रु.
+                        ३,०४,००८।९०, बिल नं. १६, मिति २०७८।०३।२४ को भ्याट रकम रु.
+                        ४,४५,४७७।९८ र बिल नं. ०१, मिति २०७८।०६।१४ को भ्याट रकम रु.
+                        १,२४,६९१ को कर समायोजन गरेको प्रमाण पेश गरेको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        केराबारी लुम्बु ठोट्ने बृहत खानेपानी योजना याङवरक ४ को स्विकृत बिड
+                        डकुमेन्ड, सम्झौता पत्र अध्ययन गर्दा उक्त योजनाको अन्तिम भुक्तानी भएको
+                        मिति २०७८।०६।१४ देखि ३६५ दिन पछिको मिति २०७९।०६।१४ सम्म
+                        त्रुटी सच्याउनु पर्ने अवधि कायम हुने देखिन्छ । यस अवधिमा उक्त योजनाको
+                        त्यस्तो कुनै त्रुटी सच्याउनु पर्ने प्राविधिक गडबडी नभएकोले रिटेन्सन मनि
+                        बापतको रकम रु. ३,३६,२६५ फुकुवा गर्न सकिने देखिन्छ ।
+                    </p>
+                    <p class="text-align">
+                        यसर्थ, निज पपैया कन्स्ट्रक्सन, ताप्लेजुङले पेश गरेको निवेदन, करदाता सेवा
+                        कार्यालय, फिदिम पाँचथरको कर समायोजनको प्रमाण र सार्वजनिक खरिद
+                        नियामावली २०६४ को नियम १२४ को उपनियम (२) को आधारमा निजको
+                        नाममा यस गाउँपालिकाले कट्टा गरी यस गाउँपालिकाको धरौटी खातामा
+                        जम्मा गरिएको धरौटी रकम रू. ३,३६,२६५.०० फुकुवा गर्न मनासिव
+                        देखिएको हुदा आबश्यक निर्णायार्थ श्रीमान समक्ष पेश गर्दछु ।
+                    </p>
+
+                </div>
+            </div>
+
+
+            <br />
+            <br />
+            <div class="col-md-3 col-3">
+                <p><b><u>तयार गर्ने:</u></b></p>
+                <p>मोबिर पुन</p>
+                <p>प्राविधिक</p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p><b><u>पेश गर्ने</u></b></p>
+                <p>शरद दाहाल</p>
+                <p>इन्जिनियर</p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p><b><u>सिफारिस गर्ने</u></b></p>
+                <p>चन्द्र कुमार थापा</p>
+                <p>लेखापाल</p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p><b><u>
+
+    सदर
+    गर्ने:
+</u></b></p>
+                <p>
+                    सुमन
+                    लिङ्देन (लिम्बु)
+                </p>
+                <p>
+                    प्रमुख
+                    प्रशासकीय अधिकृत</p>
+</div>
+
+
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+            function Print(divele) {
+                debugger;
+                var elementHTML = document.getElementById(divele).innerHTML;
+                var oldPage = document.body.innerHTML;
+                document.body.innerHTML =
+                    "<html><head><title></title></head><body>" +
+                    elementHTML + "</body></html>";
+                window.print();
+                document.body.innerHTML = oldPage;
+            }
+</script>
+
+

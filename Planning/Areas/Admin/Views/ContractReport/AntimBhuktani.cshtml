@@ -1,0 +1,320 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+    var isVariation = Model.VariationList.Any();
+    var variationLastItem = Model.VariationList.OrderBy(x => x.VoDate).FirstOrDefault();
+}
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    @@media print {
+        .paraStyle {
+            margin: 0 30px 0 90px;
+        }
+
+        .printpage {
+            width: 26cm;
+            padding: 0cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+        }
+
+        p {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            table, td {
+                border: 1px solid black !important;
+                text-align: left;
+                padding: 5px !important;
+                font-size: 16px !important;
+            }
+
+            th {
+                border: 1px solid black !important;
+                text-align: center;
+                padding: 5px !important;
+                font-size: 16px !important;
+            }
+
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 16px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            @Html.Partial("_HeaderWithLogo")
+
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं. @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FiscalYearName)
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                टिप्पणी नं :
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;">
+                                <strong>मितिः <b class="ViewPrintDate"></b> </strong>
+                            </p>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px;">
+                    @*<h3><b>टिप्पणी र आदेश</b></h3>*@
+                    @{
+                        var lastBhukatani = Model.ContractBhuktaniList.OrderByDescending(x => x.PaymentTypeId).FirstOrDefault();
+                    }
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>@lastBhukatani.PaymentTypeName भुक्तानी सम्बन्धमा ।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px;">
+                    <p><b>श्रीमान्</b></p>
+                 
+                    <p style="text-align: justify; line-height: 28px">
+                        यस कार्यालयको स्वीकृत वार्षिक कार्यक्रम अनुसार मिति @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate) मा यस कार्यलय र <b>
+                            <u>
+                                श्री <b>  @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) </b>
+                                <b>  @Model.ConsultantList.Select(x => x.Address).FirstOrDefault() </b>
+                            </u>
+                        </b>
+                        बिच संझौता भई यस गाउँपालिकाको <strong>@Model.WardName</strong> मा <b>
+                            <u>
+                                <strong> @Model.ProjectName </strong>
+                            </u>
+                        </b>  योजना संचालनको कार्यदेश दिइहालसम्मको कामको प्रगतिका आधारमा @lastBhukatani.PaymentTypeName रनिङ बिलको बमोजिम
+                        तोकिएको काम सम्पन्न गरी बोलपत्र दाताले योजनाको बिल भरपाई प्राबिधिक मूल्याङ्कन तथा योजनाको फोटोसहित यस
+                        गाउँपालिकामा पेश गरी उक्त योजनाको भुक्तानीका लागि माग भई आएकाले तपशिल अनुसारको रकम भुक्तानी दिन मनासिब
+                        देखिएकाले श्रीमान् समक्ष निणयार्थ यो टिप्पणी पेश गरको छु ।
+                    </p>
+               
+                </div>
+            </div>
+            <div class="col-md-12 col-12 text-center">
+                <p><b>तपशिल</b></p>
+            </div>
+            <div class="col-md-12 col-12">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>योजनाको नामः</th>
+                            <th>
+                                @Model.ProjectName, @Model.ProjectAddress
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ठेक्का नं.</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber)</td>
+                        </tr>
+                        <tr>
+                            <td>सम्झौता मितिः</td>
+                            <td><strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>कार्य सम्पन्न गर्नु पर्ने मितिः</td>
+                            <td><strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>कार्य सम्पन्न भएको मितिः</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate) </td>
+                        </tr>
+                        <tr>
+                            <td>अघिल्लो बिल सम्मको प्राविधिक रकम</td>
+                            <td>
+                                @*@Planning.Utility.NepaliEnglishNumber.English_Nepali(string.Join(" + ", Model.ContractBhuktaniList.Select(x=> x.RunningBill).ToList()) + Model.ContractBhuktaniList.Sum(x=> x.RunningBill).ToString())*@
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(string.Format("({0}) = {1}", string.Join(" + ", Model.ContractBhuktaniList.Select(x => x.PrabidhikDetailsAmount).ToList()), Model.ContractBhuktaniList.Sum(x => x.PrabidhikDetailsAmount)))
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>अन्तिम बिल रकम रु.</td>
+                            <td>
+                                @{
+                                    var lastPrabidhikDetailsAmount = Model.ContractBhuktaniList.OrderByDescending(x => x.PaymentTypeId).Skip(1).Select(x => x.PrabidhikDetailsAmount).FirstOrDefault();
+                                }
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastPrabidhikDetailsAmount.ToString())
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>बिनियोजन श्रोत र व्याख्या :</td>
+                            <td>
+                                @string.Join(", ", Model.YojanDetails.ShrotList.Select(x => x.Name).ToList())
+                            </td>
+                        <tr>
+                            <td>योजनाको कुल लागत अनुमान :</td>
+                            <td> <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt)</strong> </td>
+                        </tr>
+                        <tr>
+                            <td>कार्यदेश दिएको रकम:</td>
+                            <td><strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastBhukatani.KaryDiyekoAmount)</strong></td>
+                        </tr>
+                        @if (isVariation)
+                        {
+                            <tr>
+                                <td>भेरिएसन रकम रु : </td>
+                                <td><strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(variationLastItem.Amount)</strong></td>
+                            </tr>
+                            <tr>
+                                <td>भेरिएसन पछि कायम लागत रकम रु : </td>
+                                <td>@*<strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(variationLastItem.Amount)</strong>*@</td>
+                            </tr>
+                            <tr>
+                                <td> भेरिएसन पछि कायम सम्झौता रकम रु : </td>
+                                <td><strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(variationLastItem.ContractAmt)</strong></td>
+                            </tr>
+                        }
+                        <tr>
+                            <td>योजनाको मुल्यांकन मिति :</td>
+                            <td><strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastBhukatani.YojanaMulykanDate)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>योजनाको हालको बिल बमोजिम  मुल्यांकन रकम :</td>
+                            <td> @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastBhukatani.PrabidhikDetailsAmount.ToString())</td>
+                        </tr>
+                        @foreach (var item in lastBhukatani.BhuktaniTaxList)
+                        {
+                            <tr>
+                                <td>@item.KarkatiName</td>
+                                <td>रु. <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Amount.ToString())</strong></td>
+                            </tr>
+                        }
+                        <tr>
+                            <td>धरौटी रकम</td>
+                            <td>रु. <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastBhukatani.DharutiAmount)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>जम्मा कट्टी रकम :</td>
+                            <td>रु. <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali(lastBhukatani.BhuktaniTaxList.Sum(x => x.Amount).ToString())</strong> </td>
+                        </tr>
+                        <tr>
+                            <td>हाल भुक्तानी दिनु पर्ने खुद रकम :</td>
+                            <td> रु. <strong> @Planning.Utility.NepaliEnglishNumber.English_Nepali((lastBhukatani.PrabidhikDetailsAmount - lastBhukatani.BhuktaniTaxList.Sum(x => x.Amount)).ToString())</strong> </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-4 col-4">
+                <p>पेश गर्ने</p>
+                <p>नाम :  <b>@Model.Tayargarne.Name</b></p>
+                <p>पद : <b>@Model.Tayargarne.Post</b></p>
+            </div>
+            <div class="col-md-4 col-4">
+                <p>सिफारिस गर्ने</p>
+                <p>नाम :  <b>@Model.SifarishGarne.Name</b></p>
+                <p>पद : <b>@Model.SifarishGarne.Post</b></p>
+            </div>
+            <div class="col-md-4 col-4">
+                <p>सदर गर्ने</p>
+                <p>नाम :  <b>@Model.SwikritGarne.Name</b></p>
+                <p>पद : <b>@Model.SwikritGarne.Post</b></p>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,810 @@
+﻿<aside class="skin-1" id="sidebar">
+
+    <div>
+
+        <div class="main-menu">
+            <ul>
+                <li>
+                    <a href="@Url.Action("Index","Home")">
+                        <span class="menu-icon">
+                            <i class="fa fa-desktop fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            ड्यासबोर्ड
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            मास्टर सेटअप
+                            <i class="fa fa-angle-right"></i>
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","OrganizationHeader")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    स्थानीय तह
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","FiscalYearRecords")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-clock-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;आथिक बर्ष
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","BankSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-clock-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;बैंक
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Shratha_Setup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;शर्तहरु
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","KarkatiSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;करकट्टी
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Post")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;पद
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","ThekkaType")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;ठेक्का प्रकार
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","PaymentTypeSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;भुक्तानी प्रकार
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("DocumentTypeIndex","Document")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars"></i>
+                                </span>
+                                <span class="text">
+                                    कागजातका प्रकारहरु
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- #region Old Master Setup -->
+                    @*<ul class="dropdown-menu">
+                <li>
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp; सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","FiscalYearRecords")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-clock-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;आथिक बर्ष
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index","UnitIkaiSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;युनिट एकाई
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","ExecuterSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-user - user fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;कार्यान्वयन कर्ता
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","PaymentTypeSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-credit-card  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;भुक्तानी प्रकार
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","EthinicSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa fa-group fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;जातीय
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","TargetGroupSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa fa-group fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;लक्षित बर्ग
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","BeneficiariesGroupSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa fa-group fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;लाभान्वित समुह
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","OrganizationTypeSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;संगठन प्रकार
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Organization_Detail_SetUp")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;संगठन विवरण
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Organization_Bank")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;संगठन बैंक
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                    </ul>
+
+                </li>
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;स्थान सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","StateSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;प्रदेश
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","DistrictSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;जिल्ला
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","MunicipalityTypeSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;नगरपालिकाको प्रकार
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","MunicipalitySetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;नगरपालिका
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index","WardSetupByNagarPalika")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;वडा
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","NirwachanChetraSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-map-marker fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;निर्वाचन क्षेत्र
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;स्रोत सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","SourceSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-tasks fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;स्रोत
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","SourceSubTypeSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-tasks fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;उप स्रोत
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("SourceTypeIndex","SourceType")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-tasks fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;उप स्रोत प्रकार
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index","AnumanitAayeSource")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-tasks fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;अनुमानित आय
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","AdditionalSource")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-tasks fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;अतिरिक्त स्रोत
+                                    <span class="menu-hover"></span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;कार्य सेटअप
+                            <i class="fa fa-angle-right  pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","WorkAreaSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;कार्य क्षेत्र
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","SubWorkAreaSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;उप कार्य क्षेत्र
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","PlanningSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;योजना
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","KaryakramSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;कार्यक्रम
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","KriyakalapSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-bars  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;कृयाकलाप
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;बजेट सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("BudgetIndex","BudgetSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;बजेट
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("SubBudgetIndex","SubBudgetSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;उप बजेट
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;शर्त सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","Shratha_Setup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;शर्तहरु
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;करकट्टी सेटअप
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","KarkatiSetup")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;करकट्टी
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li class="dropdown">
+                    <a href="@Url.Action("Detail","CopyRight")">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp;
+                            हाम्रोबारे
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover">
+                        </span>
+                    </a>
+
+
+                </li>
+            </ul>*@
+                    <!-- #endregion -->
+
+                </li>
+
+                <li>
+                    <a href="@Url.Action("List","Employee")">
+                        <span class="menu-icon">
+                            <i class="fa fa-file-excel-o"></i>
+                        </span>
+                        <span class="text">
+                            कर्मचारी सुचिहरु
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("YojanaIndex","Yojana")">
+                        <span class="menu-icon">
+                            <i class="fa fa-file-excel-o"></i>
+                        </span>
+                        <span class="text">
+                            योजनाका सुचिहरु
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","Consultant")">
+                        <span class="menu-icon">
+                            <i class="fa fa-user fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            बोलपत्र दाता
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("List","BidSecurity")">
+                        <span class="menu-icon">
+                            <i class="fa fa-bank"></i>
+                        </span>
+                        <span class="text">
+                            Bid Security सुचिहरु
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("List","BankGuarantee")">
+                        <span class="menu-icon">
+                            <i class="fa fa-bank"></i>
+                        </span>
+                        <span class="text">
+                            बैंक ग्यारेन्टी सुचिहरु
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("ContractIndex","Contract")">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            सम्झौता
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index","ContractReport")">
+                        <span class="menu-icon">
+                            <i class="fa fa-file fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            रिपोर्ट
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+
+                @*<li>
+            <a href="@Url.Action("Index","ProjectGeneralDetails")">
+                <span class="menu-icon">
+                    <i class="fa fa-list-alt fa-lg"></i>
+                </span>
+                <span class="text">
+                    सम्झौताको विवरण
+                </span>
+                <span class="menu-hover"></span>
+            </a>
+        </li>*@
+                <li>
+                    <a href="@Url.Action("Map","Home")">
+                        <span class="menu-icon">
+                            <i class="fa fa-location-arrow fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            योजना रहेका स्थान
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                </li>
+
+                @*<li>
+            <a href="@Url.Action("")">
+                <span class="menu-icon">
+                    <i class="fa fa-search fa-lg"></i>
+                </span>
+                <span class="text">
+                    सम्झौता निरिक्षण
+                </span>
+                <span class="menu-hover"></span>
+            </a>
+        </li>
+        <li>
+            <a href="@Url.Action("")">
+                <span class="menu-icon">
+                    <i class="fa fa-database fa-lg"></i>
+                </span>
+                <span class="text">
+                    डाटा ब्याक्अप
+                </span>
+                <span class="menu-hover"></span>
+            </a>
+        </li>
+
+        <li class="dropdown">
+
+            <a href="@Url.Action("")">
+                <span class="menu-icon">
+                    <i class="fa fa-gear fa-lg"></i>
+                </span>
+                <span class="text">
+                    प्रतिवेदन
+                    <i class="fa fa-angle-right"></i>
+                </span>
+                <span class="menu-hover">
+                </span>
+            </a>
+
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="#">
+                        <span class="menu-icon">
+                            <i class="fa fa-gear fa-lg"></i>
+                        </span>
+                        <span class="text">
+                            &nbsp;&nbsp; सम्झौता विवरण
+                            <i class="fa fa-angle-right pull-right"></i>
+                        </span>
+                        <span class="menu-hover"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="@Url.Action("Index","Contract")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-clock-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;सम्झौता सुचि
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("ReportIndex","Report")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-building-o fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;साम्पुर्ण योजनाहरु
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Contract")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-user - user fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;माइलस्टोन विवरण
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index","Contract")">
+                                <span class="menu-icon">
+                                    <i class="fa fa-credit-card  fa-lg"></i>
+                                </span>
+                                <span class="text">
+                                    &nbsp;&nbsp;बैंक ग्यारेन्टी विवरण
+                                </span>
+                                <span class="menu-hover"></span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+            </ul>
+        </li>*@
+
+            </ul>
+        </div>
+
+        <div class="alert alert-info">
+            टेन्डर व्यवस्थापन प्रणालीमा ​​स्वागत छ ।
+        </div>
+
+    </div>
+</aside>

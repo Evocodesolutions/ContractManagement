@@ -1,0 +1,103 @@
+﻿
+@model Planning.Areas.Admin.Models.NewSetupViewModel.OfficeAddressViewModel
+
+@using Planning.Helpers
+<style>
+    .bahubarshira-display {
+        display: flex;
+        align-items: flex-end;
+    }
+</style>
+@using (Html.BeginCollectionItem("OfficeAddressList"))
+{
+    <br />
+    <div class="row naya" id="office1" style="border: 1px solid black; border-radius: 5px; padding-top: 10px; background: beige; ">
+        <div class="col-12 col-xl-11 col-md-11 col-lg-11"></div>
+        <div class="btn-delete col-md-1 col-xl-1 xol-lg-1">
+            <a href='javascript:;' class="btn btn-danger btn-sm office">
+                <span class='fa fa-minus fa-1x'></span>
+            </a>
+        </div>
+        <div class="row ">
+            <div class="form-group col-lg-4">
+                @Html.HiddenFor(x => x.Id)
+                @Html.HiddenFor(x => x.OfficeId)
+                <label>प्रदेश</label>
+                @Html.DropDownListFor(model => model.StateId, Planning.Utility.CommonUtility.GetProvinceList(), new { Onchange = "GetDistrict(this)", @class = "form-control state1", @id = "state" })
+                @Html.ValidationMessageFor(model => model.StateId, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group col-lg-4">
+                <label>जिल्ला</label>
+                @Html.DropDownListFor(model => model.DistrictId, Planning.Utility.CommonUtility.GetDistrict(), new { Onchange = "GetPalika(this)", @class = "form-control district1", @id = "district" })
+                @Html.ValidationMessageFor(model => model.DistrictId, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group col-lg-4">
+                <label>पालिका</label>
+                @Html.DropDownListFor(model => model.PalikaId, Planning.Utility.CommonUtility.GetVDC(Model.DistrictId), new { Onchange = "GetPalika", @class = "form-control palika1", @id = "palika" })
+                @Html.ValidationMessageFor(model => model.PalikaId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+    </div>
+}
+
+<script>
+     function GetDistrict(e) {
+        // var value = $("#state option:selected").val();
+         var row = $(e).closest('.naya');
+         var value = $(row).find('.state1').val();
+
+         $.ajax({
+             url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+             data: { id: value },
+             dataType: "json",
+             type: "POST",
+             error: function () {
+                 alert("An error occurred.");
+             },
+             success: function (data) {
+                 var items = "";
+
+                 $.each(data, function (i, item) {
+                     items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                 });
+
+                 // $("#district").html(items);
+
+                 $(row).find('.district1').html(items);
+             }
+         });
+    }
+
+    function GetPalika(e) {
+       // var value = $("#district option:selected").val();
+        var row = $(e).closest('.naya');
+        var value = $(row).find('.district1').val();
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                //  $("#palika").html(items);
+                $(row).find('.palika1').html(items);
+            }
+        });
+    }
+
+</script>
+
+<script>
+    $(".office").click(function () {
+        $(this).parents(".naya").remove();
+    });
+</script>

@@ -1,0 +1,93 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ConsultantViewModel
+@{ var date = DateTime.Now;
+    var currentEnglishDate = date.ToShortDateString();
+    var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+}
+<style>
+    h4 {
+        color: blue;
+        font-weight: bold;
+    }
+
+    table {
+        font-size: 15px;
+        text-align: center;
+        width: 100%
+    }
+
+    h3 {
+        color: indianred;
+        font-weight: bold;
+    }
+</style>
+
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="row">
+                    <div class="col-md-10">
+
+                        <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+                            <tr>
+                                <td width="15%"><img src="~/img/gov-logo.png" style="max-height:100px; max-width:100px;" /></td>
+                                <td width="100%">
+                                    <h2><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong></h2>
+                                    <h1><strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[1] </strong></h1>
+                                    <h5><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] </strong></h5>
+                                </td>
+                            </tr>
+                        </table>
+                        <h4 class="text-center"> बोलपत्र दाता को विवरण </h4>
+                        <h5 style="float:right;"><strong>मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(currentNepaliDate)</strong></h5>
+                        <table border="1" style="border:2px solid black" align="center">
+
+                            <tr>
+                                <td>@Html.DisplayNameFor(model => model.Name):@Model.Name <strong> JV </strong> @string.Join(",", Model.JointVentureList.Select(x => x.Name).ToList())  </td>
+                                <td>@Html.DisplayNameFor(model => model.NameEng):@Model.NameEng, @string.Join(",", Model.JointVentureList.Select(x => x.NameEng).ToList())  </td>
+                            </tr>
+                            <tr>
+
+                                <td>@Html.DisplayNameFor(model => model.ContactNumber): @Model.ContactNumber , @string.Join(",", Model.JointVentureList.Select(x => x.ContactNumber).ToList())   </td>
+                                <td>@Html.DisplayNameFor(model => model.Email): @Model.Email , @string.Join(",", Model.JointVentureList.Select(x => x.Email).ToList())   </td>
+
+
+                            </tr>
+                            <tr>
+
+                                <td>@Html.DisplayNameFor(model => model.MainPerson): @Model.MainPerson , @string.Join(",", Model.JointVentureList.Select(x => x.MainPerson).ToList())    </td>
+                                <td>@Html.DisplayNameFor(model => model.Address): @Model.Address,  @string.Join(",", Model.JointVentureList.Select(x => x.Address).ToList()) </td>
+
+                            </tr>
+                            <tr>
+
+                                <td>@Html.DisplayNameFor(model => model.MainPersonEmail): @Model.MainPersonEmail,  @string.Join(",", Model.JointVentureList.Select(x => x.MainPersonEmail).ToList()) </td>
+                                <td>@Html.DisplayNameFor(model => model.MainPersonPhoneNumber): @Model.MainPersonPhoneNumber, @string.Join(",", Model.JointVentureList.Select(x => x.MainPersonPhoneNumber).ToList())  </td>
+
+                            </tr>
+                            <tr>
+
+                                <td>@Html.DisplayNameFor(model => model.Office_Pan_Number): @Model.Office_Pan_Number,  @string.Join(",", Model.JointVentureList.Select(x => x.Office_Pan_Number).ToList()) </td>
+                                <td>@Html.DisplayNameFor(model => model.Registration_Number): @Model.Registration_Number,@Model.Registration_Number , @string.Join(",", Model.JointVentureList.Select(x => x.Registration_Number).ToList())  </td>
+
+                            </tr>
+                            <tr>
+
+                                <td>@Html.DisplayNameFor(model => model.EjajatNumber): @Model.EjajatNumber,  @string.Join(",", Model.JointVentureList.Select(x => x.EjajatNumber).ToList()) </td>
+                                <td>@Html.DisplayNameFor(model => model.EjajatType):@Model.EjajatType , @string.Join(",", Model.JointVentureList.Select(x => x.EjajatType).ToList())  </td>
+
+                            </tr>
+
+                        </table>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,187 @@
+﻿@model Planning.Areas.Admin.Models.NewSetupViewModel.OfficeSetupViewModel
+@{
+    ViewBag.Title = "OffcieSetup";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">PIU/PUDBC</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">आफिस राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>आफिसको नाम</label>
+                                                @Html.HiddenFor(x => x.OfficeId)
+                                                @Html.TextBoxFor(model => model.OfficeName, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.OfficeName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>आफिस कोड</label>
+                                                @Html.TextBoxFor(model => model.OfficeCode, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.OfficeCode, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        @*<div class="col-lg-3 col-md-6">
+            <div class="form-group">
+                <label>प्रदेश</label>
+                @Html.DropDownListFor(model => model.StateId, Planning.Utility.CommonUtility.GetProvinceList(), new { Onchange = "GetDistrict()", @class = "form-control", @id = "state" })
+                @Html.ValidationMessageFor(model => model.StateId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="form-group">
+                <label>जिल्ला</label>
+                @Html.DropDownListFor(model => model.DistrictId, Planning.Utility.CommonUtility.GetDistrict(), new { Onchange = "GetPalika()", @class = "form-control", @id = "district" })
+                @Html.ValidationMessageFor(model => model.DistrictId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="form-group">
+                <label>पालिका</label>
+                @Html.DropDownListFor(model => model.Palika, Planning.Utility.CommonUtility.GetVDC(Model.DistrictId), new { Onchange = "GetPalika", @class = "form-control", @id = "palika" })
+                @Html.ValidationMessageFor(model => model.Palika, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>ठेगाना</label>
+                                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group" id="new1">
+                                            <div>
+                                                <button type="button" id="btn-AddNew" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp;नया  थप्नुहोस्</button>
+                                            </div>
+                                        </div>
+                                        @if (Model.OfficeAddressList.Count > 0)
+                                        {
+                                            foreach (var item in Model.OfficeAddressList)
+                                            {
+                                                @Html.Partial("_AddOfficeAddress", item);
+                                            }
+ 
+                                        }
+                                        <div class="col-md-12 col-lg-12 col-xl-12 ">
+                                            <fieldset id="getNew">
+                                            </fieldset>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button type="submit" class="btn btn-success">Save</button>
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<script>
+     function GetDistrict(e) {
+        var value = $("#state option:selected").val();
+        $.ajax({
+            url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+               // $("#district").html(items);
+                $(e).parents("#district").html(items);
+            }
+        })
+    }
+
+    function GetPalika(e) {
+        var value = $("#district option:selected").val();
+
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+              //  $("#palika").html(items);
+                $(e).parents("#palika").html(items);
+            }
+        })
+    }
+
+</script>
+
+<script type="text/javascript">
+                var $ = jQuery.noConflict();
+                $('#btn-AddNew').on('click', function () {
+                    debugger;
+                    $.ajax({
+                        url: '@Url.Action("AddOfficeAddress", "OfficeSetup")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('#getNew').append(result);
+                        },
+                        error: function () {
+                        }
+                    });
+                });
+</script>

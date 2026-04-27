@@ -1,0 +1,68 @@
+﻿@model Planning.Planning.Entities.Post
+@{
+    ViewBag.Title = "बैंक";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">पद</li>
+    </ul>
+</div>
+<style>
+    th, td {
+        padding: 1px !important;
+    }
+</style>
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <h3 class="step_ttl">पद राख्नुहोस</h3>
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                        {
+                            @*@Html.ValidationSummary()*@
+
+                            <fieldset>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.HiddenFor(model => model.Id)
+                                            @Html.Label("नाम")
+                                            @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.Label("पद (Eng)")
+                                            @Html.TextBoxFor(model => model.NameEng, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(model => model.NameEng, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-1 col-lg-offset-10">
+                                        <button type="submit" class="btn btn-success btn-sm"><span class='fa fa-check fa-1x'></span> सुरक्षित गर्नुहोस</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+}
+

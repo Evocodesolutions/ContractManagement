@@ -1,0 +1,258 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BankGuaranteeViewModel
+@using Planning.Helpers
+@{
+    var data = Model;
+}
+
+<div class="newRow">
+    @using (Html.BeginCollectionItem("BankGuaranteeList"))
+    {
+        <fieldset>
+            <div class="row" style="display: flex; flex-wrap: wrap;">
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.HiddenFor(model => model.Id)
+                        @Html.LabelFor(model => Model.MyadThapType)
+                        @Html.DropDownListFor(model => model.MyadThapType, Planning.Utility.CommonUtility.GetMyadThapType(), "-- छान्नुहोस --", new { @class = "form-control BGType", @required = "required", @onChange = "BGTypePartial(this)" })
+                        @Html.ValidationMessageFor(model => model.MyadThapType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.MyadThapStartDate)
+                        @Html.TextBoxFor(model => model.MyadThapStartDate, new { @class = "form-control nepaliDate MyadThapStartDate" })
+                        @Html.HiddenFor(model => model.MyadThapStartDateEng, new { @class = "AdDate" })
+                        @Html.ValidationMessageFor(model => model.MyadThapStartDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.MyadThapEndDate)
+                        @Html.TextBoxFor(model => model.MyadThapEndDate, new { @class = "form-control nepaliDate MyadThapEndDate" })
+                        @Html.HiddenFor(model => model.MyadThapEndDateEng, new { @class = "AdDate" })
+                        @Html.ValidationMessageFor(model => model.MyadThapEndDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.BGType)
+                        @Html.DropDownListFor(model => model.BGType, Planning.Utility.CommonUtility.GetBGList(), "-- छान्नुहोस --", new { @class = "form-control BGType", @required = "required", @onChange = "BGTypePartial(this)" })
+                        @Html.ValidationMessageFor(model => model.BGType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.PaymentType)
+                        @Html.DropDownListFor(model => model.PaymentType, Planning.Utility.CommonUtility.GetBidPaymentType(), "छनुहोस", new { @class = "form-control PaymentType", @onChange = "PaymentTypePartial(this)" })
+                        @Html.ValidationMessageFor(model => model.PaymentType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.Bank_Id)
+                        @Html.DropDownListFor(model => model.Bank_Id, Planning.Utility.CommonUtility.GetBankList(), "-- छान्नुहोस --", new { @class = "form-control Bank_Id", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.Bank_Id, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.BGNumber)
+                        @Html.TextBoxFor(model => model.BGNumber, new { @class = "form-control BGNumber", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.BGNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.BankAccount)
+                        @Html.TextBoxFor(model => model.BankAccount, new { @class = "form-control BankAccount" })
+                        @Html.ValidationMessageFor(model => model.BankAccount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.JammaDate)
+                        @Html.TextBoxFor(model => model.JammaDate, new { @class = "form-control nepaliDate JammaDate" })
+                        @Html.HiddenFor(model => model.JammaDateEng, new { @class = "AdDate JammaDateEng" })
+                        @Html.ValidationMessageFor(model => model.JammaDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.Currency)
+                        @Html.TextBoxFor(model => model.Currency, new { @class = "form-control Currency", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.Currency, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.Amount)
+                        @Html.TextBoxFor(model => model.Amount, new { @class = "form-control Amount", @type = "number", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.JariMiti)
+                        @Html.TextBoxFor(model => model.JariMiti, new { @class = "form-control JariMiti" })
+                        @Html.EditorFor(model => model.JariMitiEng, new { htmlAttributes = new { @type = "hidden", @class = "AdDate JariMitiEng" } })
+                        @Html.ValidationMessageFor(model => model.JariMiti, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.FromDate)
+                        @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control nepaliDate FromDate" })
+                        @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.ToDate)
+                        @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control nepaliDate ToDate" })
+                        @Html.EditorFor(model => model.ToDateEng, new { htmlAttributes = new { @type = "hidden", @class = "AdDate ToDateEng" } })
+                        @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.PaskiDate)
+                        @Html.TextBoxFor(model => model.PaskiDate, new { @class = "form-control nepaliDate PaskiDate" })
+                        @Html.EditorFor(model => model.PaskiDateEng, new { htmlAttributes = new { @type = "hidden", @class = "AdDate PaskiDateEng" } })
+                        @Html.ValidationMessageFor(model => model.PaskiDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.PaskiAmount)
+                        @Html.TextBoxFor(model => model.PaskiAmount, new { @class = "form-control PaskiAmount" })
+                        @Html.ValidationMessageFor(model => model.PaskiAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.PaskiRemaining)
+                        @Html.TextBoxFor(model => model.PaskiRemaining, new { @class = "form-control PaskiRemaining" })
+                        @Html.ValidationMessageFor(model => model.PaskiRemaining, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.Remarks)
+                        @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control Remarks", @placeholder = "कृपया म्याद थप गरेको कारण लेख्नुहोस" })
+                        @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.FileUpload)
+                        @Html.TextBoxFor(m => m.BankFile, new { type = "file", @class = "form-control", @placeholder = "बैंक ग्यारेन्टी छान्नुहोस", accept = ".jpg, .jpeg, .png" })
+                        @Html.ValidationMessageFor(model => model.FileUpload, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-lg-12 col-md-12">
+                    <div class="form-group">
+                        <input type="checkbox" class="form-check-input fukuwaCheckBox" onclick="CheckFukua(this)" /> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <label class="form-check-label">फुकुवा</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row fukuwaDiv" style="display: flex; flex-wrap: wrap;">
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.NirnayDate)
+                        @Html.TextBoxFor(model => model.NirnayDate, new { @class = "form-control nepaliDate NirnayDate" })
+                        @Html.HiddenFor(model => model.NirnayDateEng, new { @class = "AdDate NirnayDateEng" })
+                        @Html.ValidationMessageFor(model => model.NirnayDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.NirnayAdikari)
+                        @Html.TextBoxFor(model => model.NirnayAdikari, new { @class = "form-control NirnayAdikari" })
+                        @Html.ValidationMessageFor(model => model.NirnayAdikari, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.FukwaDate)
+                        @Html.TextBoxFor(model => model.FukwaDate, new { @class = "form-control nepaliDate FukwaDate" })
+                        @Html.HiddenFor(model => model.FukwaDateEng, new { @class = "form-control AdDate FukwaDateEng" })
+                        @Html.ValidationMessageFor(model => model.FukwaDate, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.FukwaAmount)
+                        @Html.TextBoxFor(model => model.FukwaAmount, new { @class = "form-control FukwaAmount", @type = "number" })
+                        @Html.ValidationMessageFor(model => model.FukwaAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3">
+                    <div class="form-group">
+                        @Html.LabelFor(model => Model.FukuwaType)
+                        @Html.DropDownListFor(model => model.FukuwaType, Planning.Utility.CommonUtility.GetFukwaType(), "छनुहोस", new { @class = "form-control FukuwaType", })
+                        @Html.ValidationMessageFor(model => model.FukuwaType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            @if (Model.Id == 0)
+            {
+                <div class="row">
+                    <div class="col-lg-1 col-lg-offset-10">
+                        <button type="button" onclick="RemovePartial(this)" class="btn btn-danger btn-sm"><span class='fa fa-check fa-1x'></span> Remove</button>
+                    </div>
+                </div>
+            }
+        </fieldset>
+    }
+    <br />
+    <br />
+
+
+    <script type="text/javascript">
+        $("select").select2({
+            placeholder: "छान्नुहोस्",
+            allowClear: true
+        });
+        $(function () {
+            //if (parseInt($("#FukwaAmount").val()) > 0) {
+            //    $("#fukuaCheck").prop("checked", true);
+            //}
+            var fukuwaCheckBox = document.getElementsByClassName('fukuwaCheckBox');
+            for (var i = 0; i < fukuwaCheckBox.length; i++) {
+                var fukuwaDiv = fukuwaCheckBox[i].closest('fieldset').getElementsByClassName('NirnayDate')[0].value;
+                fukuwaCheckBox[i].checked = fukuwaDiv === "" ? false : true;
+                CheckFukua(fukuwaCheckBox[i]);
+            }
+            var BGTypes = document.getElementsByClassName('BGType');
+            for (var i = 0; i < BGTypes.length; i++) {
+                BGTypePartial(BGTypes[i]);
+            }
+            var PaymentTypes = document.getElementsByClassName('PaymentType');
+            for (var i = 0; i < PaymentTypes.length; i++) {
+                PaymentTypePartial(PaymentTypes[i]);
+            }
+        });
+    </script>
+    <script type="text/javascript">
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('FromDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('ToDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('MyadThapEndDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('MyadThapStartDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('JammaDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('JariMiti'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('PaskiDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('NirnayDate'))
+        NepaliDatePickerCalForPartialViewWithADDate(document.getElementsByClassName('FukwaDate'))
+    </script>
+
+</div>
+
+

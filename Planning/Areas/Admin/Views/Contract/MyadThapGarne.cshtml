@@ -1,0 +1,279 @@
+﻿
+@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+    ViewBag.Title = "MyadThapGarne";
+}
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 1cm auto;
+        border: 1px #d3d3d3 solid;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+</style>
+<div class="row">
+    <div class="col-md-10 col-10">
+
+    </div>
+    <div class="col-md-2 col-2">
+        <button onclick="javascript:Print('contentToPrint')" formtarget="_blank">Print</button>
+    </div>
+</div>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            <div class="col-md-12 col-12" style="display: flex; justify-content: space-evenly">
+                <div>
+                    <img src="/img/gov-logo.png"
+                         alt="gov_logo"
+                         width="100"
+                         height="100" />
+                </div>
+                <div style="text-align: center; padding-top: 35px">
+                    <h2 style="font-size: 28px; color: red; "><b>याङवरक गाउँपालिका</b></h2>
+                    <h1 style="font-size: 35px; color: red; "><b>गाउँ कार्यपालिकाको कार्यालय</b></h1>
+                </div>
+                <div>
+                    <img src="~/img/FB_IMG_1591922305732.jpg"
+                         alt="Logo"
+                         width="100"
+                         height="100" />
+                </div>
+            </div>
+            <div class="col-md-12 col-12" style="border-bottom: 2px solid black">
+                <p style="font-size: 18px;  text-align: right"><b style="color: red !important;">थर्पु, पाँचथर</b></p>
+                <p class="text-right" style="font-size: 18px;"><b style="color: red!important;">प्रदेश न. १, नेपाल</b></p>
+            </div>
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                टिप्पणी सङख्याः३
+                            </span>
+                           
+                        </div>
+                  
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            @{ var date = DateTime.Now;
+                                var currentEnglishDate = date.ToShortDateString();
+                                var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+                            }
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;"><strong>मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(currentNepaliDate)</strong></p>
+
+                        </span>
+                        <span style=" display: inline-block; padding: 5px">
+                           
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+                    <h3><b>टिप्पणी र आदेश</b></h3>
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>म्याद थप गर्ने सम्बन्धमा।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p><b>श्रीमान‚</b></p>
+
+                    <p style="text-align: justify; line-height: 28px">
+                        प्रस्तुत विषयमा यस गाँउपालिकामा आ.व. @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle() देखी निर्माणाधिन ठेक्का न.
+                        @Model.ThekkaNumber को @Model.ProjectName
+                        आयोजनाको लागी याङवरक गाँउपालिका र @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()),
+                        @Model.ConsultantList.Select(x => x.Address).FirstOrDefault()
+                        बिच मिति @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate) गते द्दिपक्षीय सम्झौता पत्रमा हस्ताक्षर भइ मिति
+                        @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate) गते कार्यसम्पन्न गर्ने गरी कार्यादेश दिइएकोमा जग्गा विवाद,
+                        कोरोना महामारी र विपदबाट सिर्जित परिस्थितिले निर्माण कार्य प्रभावित भइ
+                        तोकिएको समयमा सम्पन्न हुन नसक्ने कारण देखाइ बोलपत्र दाताबाट मिति
+                        @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate) गते कार्य सम्पन्न गर्ने अवधिको म्याद थप गरीदिन निवेदन प्राप्त
+                        भएको छ ।
+                    </p>
+                    <br />
+
+                    <p class="text-align">
+                        यस सम्बन्धमा सार्वजनिक खरिद ऐन,२०६३ को दफा ५६ को उपदफा २ मा
+                        "काबुबाहिरको परिस्थिति, सार्वजनिक निकायले उपलब्ध गराउनुपर्ने कुरा उपलब्ध
+                        गराउन नसकेमा वा अन्य मनासिव कारणबाट खरिद सम्झौताको अवधि नबढाई नहुने
+                        भएमा सम्झौता प्राप्त गर्ने व्यक्तिको निबेदन बमोजिम अधिकार प्राप्त अधिकारीले
+                        तोकिएको आधारमा अवधि बढाउन सक्नेछ " भन्ने व्यवस्था उल्लेख भएको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        सार्वजनिक खरिद नियामावली,२०६४ को नियम १२० को उपनियम १ मा " ऐनको
+                        दफा ५६ बमोजिमको अवस्था परी खरिद सम्झौता बमोजिमको काम त्यस्तो
+                        सम्झौताको अवधिभित्र पूरा गर्न नसकिने भएमा सम्बन्धित बोलपत्र दाता,
+                        आपूर्तिकर्ता, सेवा प्रदायक वा परामर्शदाताले कारण खुलाई खरिद सम्झौताको म्याद
+                        सकिनुभन्दा कस्तीमा एक्काइस दिन अगावै निर्धारित अवधिको कार्यसम्पादन जमानत,
+                        बीमा र पेश्की सम्बन्धी जमानत तथा संशोधित कार्यतालिका सहित आवश्यक प्रमाण
+                        कागजात संलग्न गरी सम्बन्धित सार्वजनिक निकायमा अवधि थपको लागि निवेदन
+                        दिनु पर्नेछ " भन्ने व्यवस्था रहेको छ ।
+                    </p>
+                    <p class="text-align">
+                        सोही नियमावलीको नियम १२० को उपनियम २ मा " उपनियम (१) बमोजिम
+                        निवेदन प्राप्त भएपछि सम्बन्धित अधिकार प्राप्त अधिकारीले सो सम्बन्धमा आवश्यक
+                        जाँचबुझ गर्न वा गराउन सक्नेछ । त्यसरी जाँचबुझ गर्दा वा गराउँदा देहायको अवस्था
+                        देखिएमा बोलपत्र स्वीकृत गर्ने अधिकारीले अवधि र कारण खुलाई म्याद थप गर्न
+                        सक्नेछ :-
+                    </p>
+                    <p class="text-align">
+                        (क) सम्बन्धित सार्वजनिक निकायले बोलपत्र दाता, आपूर्तिकर्ता, सेवा प्रदायक वा
+                        परामर्शदातालाई सम्झौता बमोजिम उपलब्ध गराउनु पर्ने कुरा उपलब्ध नगराएको,
+
+                    </p>
+                    <p class="text-align">
+                        (ख) ऐनको दफा ६७ (क) बमोजिम कागजात झिकाएको कारणबाट काममा ढिलाई
+                        भएको, वा
+                    </p>
+                    <p class="text-align">
+                        (ग) विपद् वा अन्य काबु बाहिरको परिस्थितिको कारण सम्झौता बमोजिमको काम
+                        हुन सक्ने अवस्था नभएको
+                    </p>
+                    <p>" भनी उल्लेख भएको छ ।</p>
+                    <p>
+                        ठेक्का न. @Model.ThekkaNumber को विड डकुमेन्टको अध्ययन गर्दा
+                        उक्त योजनाको कार्यसम्पादन जमानतको म्याद थप सहित @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.Bank_guarantee_List.Select(x => x.MyadThapEndDate).FirstOrDefault())) सम्म
+                        भएको हुनाले सो जमानतको म्याद थप गर्नुपर्ने देखिदैन । अग्रिम पेश्की जमानतको
+                        म्याद समेत नसकिएको हुनाले थप गर्नुपर्ने देखिदैन ।
+                    </p>
+                    <p>
+                        यस सम्बन्धमा उक्त योजना कार्यान्वयनमा सिर्जना भएको परिस्थितिको अध्ययन गर्दा
+                        जग्गा विवादको कारण ३ महिना, कोरोना माहामारीको कारण ८ महिना र
+                        विपदबाट १ महिना गरि जम्मा १२ महिना निर्माण कार्य अबरुद्द भएकोले निज
+                        बोलपत्र दाताले पेश गरेको निवेदन, परिमार्जित निर्माण कार्यतालिका तथा
+                        बिभिन्न कारणबस काबु वाहिरको परिस्थिति सिर्जना भइ सम्झौता बमोजिमको काम
+                        सम्पन्न हुन नसक्ने देखिएकोले सार्वजनिक खरिद ऐन २०६३ को दफा ५६ तथा
+                        नियमावली २०६४ को नियम १२० को उपनियम १ र २ बमोजिम सम्झौता अनुसार
+                        बाँकी चरणको कार्य गर्न मिति @Model.ProjectEndDate गते सम्म सम्झौतामा उल्लेख भएका
+                        बाँकी कार्यहरू सम्पन्न गर्ने गरि म्याद थप गर्न मनासिव देखिएको हुदा निर्णायार्थ
+                        पेश गर्दछु ।
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-5 col-5">
+                <p>तयार गर्ने</p>
+                <p>मोबिर पुन</p>
+                <p>साइट इन्चार्ज</p>
+            </div>
+            <div class="col-md-4 col-4">
+                <p>सिफारिस गर्ने</p>
+                <p>शरद दाहाल</p>
+                <p>इन्जिनियर</p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p>सदर गर्ने</p>
+                <p>सुमन लिङदेन लिम्बु</p>
+                <p>प्रमुख प्रशासकीय अधिकृत</p>
+            </div>
+        
+        </div>
+    </div>
+</div>
+
+
+<script>
+            function Print(divele) {
+                debugger;
+                var elementHTML = document.getElementById(divele).innerHTML;
+                var oldPage = document.body.innerHTML;
+                document.body.innerHTML =
+                    "<html><head><title></title></head><body>" +
+                    elementHTML + "</body></html>";
+                window.print();
+                document.body.innerHTML = oldPage;
+            }
+</script>
+
+
+
+
+
+
+

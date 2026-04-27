@@ -1,0 +1,285 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCReportByBUIDViewModel
+@{
+    ViewBag.Title = "AllKaryakaram_BUID";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 0;
+    decimal totalApprovedBudget = 0;
+    var value = "";
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<link href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/buttons/2.0.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css">
+
+<style>
+    .dt-button-collection .dt-button {
+        background-color: #999999 !important;
+    }
+
+        .dt-button-collection .dt-button:hover {
+            background-color: #898282 !important;
+        }
+</style>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">कार्यक्रम तर्जुमा</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>कार्यक्रम तर्जुमा</h2>
+                </div>
+                <hr />
+                <div class="panel-body">
+                    @using (Html.BeginForm("AllKaryakaram", "PIU_PUDBC", FormMethod.Get, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="col-lg-2 col-md-6">
+                            <div class="form-group">
+                                <label>आर्थिक वर्ष</label>
+                                @Html.DropDownListFor(model => model.FYId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @disabled = "disabled", @readonly = "readonly" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>ब.उ.शि.नं.</label>
+                                @Html.DropDownListFor(model => model.BUId, Planning.Utility.CommonUtility.GetBudgetUpasirshakList(), "छान्नुहोस्", new { @class = "form-control budgetsirskak" })
+                                @*@Html.ValidationMessageFor(model => model.BUId, "", new { @class = "text-danger" })*@
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>कार्यालय</label>
+                                @Html.DropDownListFor(model => model.OId, Planning.Utility.CommonUtility.GetOfficeList(), "छान्नुहोस्", new { @class = "form-control budgetsirskak" })
+                                @*@Html.ValidationMessageFor(model => model.OId, "", new { @class = "text-danger" })*@
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="form-group" style="display: flex; justify-content: space-around; margin-top: 18px;">
+                                <div style="border: 1px solid #777; padding-right: 26px; padding-top: 6px; padding-left: 7px; border-radius: 80%; border-radius: 6px; ">
+                                    <label>चालु</label>
+                                    @Html.RadioButtonFor(model => model.CorP, "1", new { @class = "chalu" }) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label>पुँजीगत</label>
+                                    @Html.RadioButtonFor(model => model.CorP, "2", new { @class = "punjigat" }) &nbsp;
+                                    @*@Html.ValidationMessageFor(model => model.CorP, "", new { @class = "text-danger" })*@
+                                </div>
+                                <div style="border: 1px solid #777; padding-right: 26px; padding-top: 6px; padding-left: 7px; border-radius: 80%; border-radius: 6px;">
+                                    <label>नया</label>
+                                    @Html.RadioButtonFor(model => model.NOrK, "1", new { @class = "chalu" }) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                                    <label>क्रमागत</label>
+                                    @Html.RadioButtonFor(model => model.NOrK, "2", new { @class = "punjigat" })&nbsp;
+                                    @*@Html.ValidationMessageFor(model => model.NOrK, "", new { @class = "text-danger" })*@
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2"></div>
+                        <div class="col-md-2">
+                            <br />
+                            <button class="btn btn-success form-control" style="margin-top:9px;">खोज्नुहोस्</button>
+                        </div>
+                    }
+                </div>
+                @if (Model.list.Count > 0)
+                {
+                    i = 1;
+                    <fieldset>
+                        <table id="table_id" class="table table-bordered display">
+                            <thead>
+                                @*<tr>
+                                        <th>S.N. </th>
+                                        <th>ब.उ.शि.नं.</th>
+                                        <th>कार्यालयको नाम</th>
+                                        <th>कार्यक्रम </th>
+                                        <th>खर्च शीर्षक </th>
+                                        <th>बजेट</th>
+                                        <th>LMVIS</th>
+                                    </tr>*@
+                                <tr>
+                                    <th>S.N. </th>
+                                    <th>ब.उ.शि.नं.</th>
+                                    <th>कार्यालयको नाम</th>
+                                    <th>LMBIS</th>
+                                    <th>कार्यक्रम </th>
+                                    <th>खर्च शीर्षक </th>
+                                    <th>लागत अनुमान </th>
+                                    <th>अनुमानित खर्च</th>
+                                    <th>सिर्जित दायित्व</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.list)
+                                {
+                                    @*if (item.LMBISCode != null && item.LMBISCode != "")
+                                        {
+                                         @item.LMBISCode;
+
+                                        }
+                                        else
+                                        {
+                                            @item.LMBISCode1;
+
+                                        }*@
+
+                                    <tr>
+                                        <td>@i</td>
+                                        <td>@item.BudgetUpaSirshakName</td>
+                                        <td>@item.OfficeName</td>
+                                        <td>
+                                            @if (item.LMBISCode != null && item.LMBISCode != "")
+                                            {
+                                            @item.LMBISCode;
+
+                                            }
+                                            else
+                                            {
+                                            @item.LMBISCode1;
+
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.KaryaKaram != null)
+                                            {
+                                                @item.KaryaKaram
+
+                                            }
+                                            else
+                                            {
+                                                 @item.KaryaKaram1
+
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.KarchaSirshark != null)
+                                            {
+                                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaSirshark)
+
+                                            }
+                                            else
+                                            {
+                                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaSirshark1)
+
+                                            }
+
+                                        </td>
+                                        <td>
+                                            @if (item.Budget != null && item.Budget != "")
+                                            {
+                                                <span>
+                                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>
+                                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget1)
+                                                </span>
+                                            }
+
+                                        </td>
+                                        <td>
+                                            @if (item.KarchaAmount != null && item.KarchaAmount != "")
+                                            {
+                                                <span>
+                                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaAmount)
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>
+                                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.KarchaAmount1)
+                                                </span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.Budget != null && item.Budget != "")
+                                            {@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget)}
+                                            else
+                                            {
+                                           <span>
+                                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Budget1)
+                                           </span>
+                                            }
+
+                                        </td>
+                                       
+                                    </tr>
+                                    i++;
+                                }
+                            </tbody>
+
+                        </table>
+                    </fieldset>
+                }
+                else 
+                { 
+            <fieldset>
+                <table id="table_id" class="table table-bordered display">
+                    <thead>
+                        @*<tr>
+                    <th>S.N. </th>
+                    <th>ब.उ.शि.नं.</th>
+                    <th>कार्यालयको नाम</th>
+                    <th>कार्यक्रम </th>
+                    <th>खर्च शीर्षक </th>
+                    <th>बजेट</th>
+                    <th>LMVIS</th>
+                </tr>*@
+                        <tr>
+                            <th>S.N. </th>
+                            <th>ब.उ.शि.नं.</th>
+                            <th>कार्यालयको नाम</th>
+                            <th>LMBIS</th>
+                            <th>कार्यक्रम </th>
+                            <th>खर्च शीर्षक </th>
+                            <th>लागत अनुमान </th>
+                            <th>अनुमानित खर्च</th>
+                            <th>सिर्जित दायित्व</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                 
+                    </tbody>
+
+                </table>
+            </fieldset>
+                      }
+            </div>
+
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.15/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/buttons.colVis.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.27/build/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.27/build/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.3.1/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/plug-ins/1.10.15/filtering/row-based/range_dates.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#table_id').DataTable({
+            dom: 'Blfrtip',
+            buttons: [
+                'excel', { extend: 'colvis', text: 'Show/Hide columns' }
+            ]
+        });
+    });
+</script>

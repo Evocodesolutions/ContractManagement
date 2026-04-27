@@ -1,0 +1,69 @@
+﻿@model Planning.Planning.Entities.Bank_Setup
+@{
+    ViewBag.Title = "बैंक";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Model.BankLavel = string.IsNullOrWhiteSpace(Model.BankLavel) ? "क" : Model.BankLavel;
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बैंक</li>
+    </ul>
+</div>
+<style>
+    th, td {
+        padding: 1px !important;
+    }
+</style>
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <h3 class="step_ttl">बैंक राख्नुहोस</h3>
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                        {
+                            @*@Html.ValidationSummary()*@
+
+                            <fieldset>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.HiddenFor(model => model.BankId)
+                                            @Html.Label("नाम")
+                                            @Html.TextBoxFor(model => model.BankName, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.BankName, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.Label("वर्ग")
+                                            @Html.TextBoxFor(model => model.BankLavel, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.BankLavel, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-1 col-lg-offset-10">
+                                        <button type="submit" class="btn btn-success btn-sm"><span class='fa fa-check fa-1x'></span> सुरक्षित गर्नुहोस</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+   
+}
+

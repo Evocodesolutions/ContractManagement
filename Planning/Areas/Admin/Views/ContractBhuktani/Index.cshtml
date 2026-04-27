@@ -1,0 +1,152 @@
+﻿@model IEnumerable<Planning.Areas.Admin.Models.ContractManagementViewModel.ContractBhuktaniViewModel>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        @*<li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>*@
+        <li class="active">सम्झौता  </li>
+    </ul>
+</div><!-- breadcrumb -->
+
+
+@if (TempData["Msg"] != null)
+{
+    <script>alert("@TempData["Msg"]");</script>
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2><strong style="color:red"> @Planning.Utility.CommonUtility.GetYojanaName(ViewBag.ContractId ?? 0) </strong> को भुक्तानि विवरण</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ राख्नुहोस", "CreateBhuktani", new { contractId = ViewBag.ContractId }, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>SN</th>
+                            <th>@Html.DisplayNameFor(model => model.FiscalYearId)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractId)</th>
+                            <th>@Html.DisplayNameFor(model => model.PaymentTypeId)</th>
+                            <th>@Html.DisplayNameFor(model => model.KaryDiyekoAmount)</th>
+                            <th>@Html.DisplayNameFor(model => model.PrabidhikDetailsAmount)</th>
+                            <th>@Html.DisplayNameFor(model => model.BhuktaniAmount)</th>
+                            <th>@Html.DisplayNameFor(model => model.ContractAmt)</th>
+                            <th>@Html.DisplayNameFor(model => model.RunningBill)</th>
+                            <th>जम्मा कट्टी रकम </th>
+                            <th>
+                                कार्य
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @(Model.ToList().IndexOf(item) + 1)
+                                </td>
+                                <td>@item.FiscalYearName</td>
+                                <td>@item.ContractName</td>
+                                <td>@item.PaymentTypeName</td>
+                                <td>@item.KaryDiyekoAmount</td>
+                                <td>@item.PrabidhikDetailsAmount</td>
+                                <td>@item.BhuktaniAmount</td>
+                                <td>@item.ContractAmt</td>
+                                <td>@item.RunningBill</td>
+                                <td>@item.BhuktaniTaxList.Sum(x=> x.Amount)</td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Create" href="@Url.Action("CreateBhuktani", "ContractBhuktani", new { id = item.Id, contractId = item.ContractId })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-primary btn-sm" title="" href="@Url.Action("ContractBhukataniReportByType", "Contract", new { id = item.ContractId, typeId = item.PaymentTypeId })"><i class="fa fa-info-circle"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">अफिस विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+                var $ = jQuery.noConflict();
+                $('#btn-Add').on('click', function () {
+                    debugger;
+                    $.ajax({
+                        url: '@Url.Action("create", "milestone")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('.milestone').append(result);
+                        },
+                        error: function () {
+                        }
+                    });
+                });
+</script>
+@section Scripts {
+    <script src="~/js/jquery.js"></script>
+    <script src="~/SweetAlert/src/SweetAlert.js"></script>
+    <script src="~/SweetAlert/src/sweetalert2.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </script>
+    @if (ViewBag.Result == true)
+    {
+        <script>
+            Swal.fire(
+                'Good job!',
+                'Data saved Sucessfully',
+                'success',
+                'timer: 3000',
+            );
+        </script>
+
+    }
+}

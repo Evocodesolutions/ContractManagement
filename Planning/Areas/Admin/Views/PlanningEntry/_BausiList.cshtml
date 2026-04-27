@@ -1,0 +1,512 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@using Planning.Helpers
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+<script src="~/Scripts/select2.js"></script>*@
+
+@using (Html.BeginCollectionItem("BausiNoList"))
+{
+    @*<div id="BausiFormgroup">
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.subBudgetId)</label>
+            <div class="col-lg-7 col-md-7 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-11">@Html.DropDownListFor(model => model.subBudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetListFromBudgetEntry(Model.FiscalYearRecordId ?? 0), "-- छान्नुहोस --", new { @class = "form-control subbudget", @required = "required" }) </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="btn-delete col-lg-2">
+                <a href='javascript:;' onclick=javascript:removeBausi()><span class='fa fa-minus-square fa-2x'></span></a>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>*@
+
+    <div id="BausiFormgroup">
+        <div class="form-group">
+            <div class="inputGroupContainer">
+                <div class="row">
+                   
+
+                    @*<div class="col-md-3">
+                        @Html.LabelFor(model => model.subBudgetId)
+                        <div class="selectContainer input-group control-group">
+                            @Html.DropDownListFor(model => model.subBudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetListFromBudgetEntry(Model.FiscalYearRecordId ?? 0), "-- छान्नुहोस --", new { @class = "form-control subBudgetId", @id = "subBudgetId", @OnChange = "GetSourceDetailBySubBudgetId(this)" })
+                            <div class="input-group-btn">
+                                <span data-toggle="modal" data-target="#setModalSubBudgetName">
+                                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ ब.उ.सि.न. थप्नुहोस्" data-toggle="tooltip" onclick="getNewSubBudgetName()"><i class="glyphicon glyphicon-plus"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>*@
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">
+                                @Html.LabelFor(model => model.subBudgetId)
+                            </label>
+                            <div class="selectContainer">
+                               @Html.DropDownListFor(model => model.subBudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetListFromBudgetEntry(Model.FiscalYearRecordId ?? 0), "-- छान्नुहोस --", new { @class = "form-control subBudgetId", @id = "subBudgetId", @OnChange = "GetSourceDetailBySubBudgetId(this)" })
+                                @Html.ValidationMessageFor(model => model.subBudgetId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">
+                                @Html.LabelFor(model => model.SourceName)
+                            </label>
+                            <div class="selectContainer">
+                                @Html.DropDownListFor(model => model.SourceId, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control SourceId", @id = "SourceId", @OnChange = "GetSourceSubTypeBySourceId(this)" })
+                                @Html.ValidationMessageFor(model => model.SourceId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">
+                                @Html.LabelFor(model => model.Source_Type)
+                            </label>
+                            <div class="selectContainer">
+                                @Html.DropDownListFor(model => model.SourceTypeId, Planning.Utility.CommonUtility.GetSourceSubTypeList(), "-- छान्नुहोस --", new { @class = "form-control SourceTypeId", @id = "SourceTypeId" })
+                                @Html.ValidationMessageFor(model => model.SourceTypeId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    @*<div class="col-md-3">
+                        @Html.LabelFor(model => model.SourceName)
+                        <div class="selectContainer input-group control-group">
+                            @Html.DropDownListFor(model => model.SourceId, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control SourceId", @id = "SourceId", @OnChange = "GetSourceSubTypeBySourceId(this)" })
+                            <div class="input-group-btn">
+                                <span data-toggle="modal" data-target="#setModalSourceName">
+                                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ स्राेत थप्नुहोस्" data-toggle="tooltip" onclick="getNewSourceName()"><i class="glyphicon glyphicon-plus"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Source_Type)
+                        <div class="selectContainer input-group control-group">
+                           @Html.DropDownListFor(model => model.SourceTypeId, Planning.Utility.CommonUtility.GetSourceSubTypeList(), "-- छान्नुहोस --", new { @class = "form-control SourceTypeId", @id = "SourceTypeId" }) 
+                            <div class="input-group-btn">
+                                <span data-toggle="modal" data-target="#setModalSourceSubName">
+                                    <button type="button" class="btn btn-success" data-placement="top" title="नयाँ स्राेत उपप्रकार थप्नुहोस्" data-toggle="tooltip" onclick="getNewSourceSubName()"><i class="glyphicon glyphicon-plus"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>*@
+
+                   
+
+                    <div class="btn-delete col-lg-1 col-md-6">
+                        <label>&nbsp;</label>
+                        @*<div><a href='javascript:;' class="btn btn-danger btn-sm" onclick=javascript:removeBausi()><span class='fa fa-minus fa-1x'></span></a></div>*@
+                        <div><a href='javascript:;' class="btn btn-danger btn-sm remove"><span class='fa fa-minus fa-1x'></span></a></div>
+                        @*<div class="input-group-addon">
+                            <a href="javascript:void(0)" class="btn btn-danger remove"><span class="glyphicon glyphicon glyphicon-remove" aria-hidden="true"></span> Remove</a>
+                        </div>*@
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+}
+
+
+@* For Sub-Budget *@
+<div class="modal fade" id="setModalSubBudgetName" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">नयाँ ब.उ.सि.न. थप्नुहोस्</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getsubbudgetname"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="reset" class="btn btn-info">Clear</button>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewSubBudgetName">Save</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* For Source *@
+<div class="modal fade" id="setModalSourceName" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">नयाँ स्राेत थप्नुहोस्</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getsourcename"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="reset" class="btn btn-info">Clear</button>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewSourceName">Save</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* For Source_Sub *@
+<div class="modal fade" id="setModalSourceSubName" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">नयाँ स्राेत उपप्रकार थप्नुहोस्</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getsourcesubname"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="reset" class="btn btn-info">Clear</button>
+                        </div>
+                        <div class="col-md-6 text-left">
+                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewSourceSubName">Save</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    //function removeBausi() {
+    //    //$("#BausiFormgroup").remove();
+    //    $(this).parents("#BausiFormgroup").remove();
+    //}
+
+    $(".remove").click(function () {
+        $(this).parents("#BausiFormgroup").remove();
+    });
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceDetailBySubBudgetId(a) {
+        debugger;
+        var row = $(a).closest('.row');
+        var value = $(row).find('.subBudgetId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(row).find(".SourceId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceDetailBySubBudgetId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(row).find(".SourceId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId(a) {
+        debugger;
+        var row = $(a).closest('.row');
+        var value = $(row).find('.SourceId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(row).find(".SourceTypeId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(row).find(".SourceTypeId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+
+@*<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceDetailBySubBudgetId() {
+        debugger;
+        var value = $('#subBudgetId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#SourceId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceDetailBySubBudgetId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#SourceId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>*@
+
+@*<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId() {
+        debugger;
+        var value = $('#SourceId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#SourceTypeId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#SourceTypeId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>*@
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewSourceName() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetSourceView", "SourceSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getsourcename').empty();
+                $('#getsourcename').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script>
+
+    $('#setModalSourceName').on('click', '#AddNewSourceName', function () {
+        $('#setModalSourceName').modal('hide');
+       values = {
+           'Source_Name_Nepali': $('#Source_Name_Nepali').val(),
+       };
+
+       $.post("@Url.Action("GetSourceView", "SourceSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#SourceId").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewSubBudgetName() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetSubBudgetView", "SubBudgetSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getsubbudgetname').empty();
+                $('#getsubbudgetname').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script>
+
+    $('#setModalSubBudgetName').on('click', '#AddNewSubBudgetName', function () {
+        $('#setModalSubBudgetName').modal('hide');
+        values = {
+            'Budget_Id': $('#Budget_Id').val(),
+            'Budget_Sub_Id_Name_Nepali': $('#Budget_Sub_Id_Name_Nepali').val(),
+            'Budget_Sub_Code': $('#Budget_Sub_Code').val(),
+       };
+
+       $.post("@Url.Action("GetSubBudgetView", "SubBudgetSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#subBudgetId").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewSourceSubName() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetSourceTypeView", "SourceType")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getsourcesubname').empty();
+                $('#getsourcesubname').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script>
+
+    $('#setModalSourceSubName').on('click', '#AddNewSourceSubName', function () {
+        $('#setModalSourceSubName').modal('hide');
+       values = {
+           'Source_Id': $('#Source_Id').val(),
+           'Source_Sub_Type_Id': $('#Source_Sub_Type_Id').val(),
+           'Source_Type_Name_Nepali': $('#Source_Type_Name_Nepali').val(),
+       };
+
+       $.post("@Url.Action("GetSourceTypeView", "SourceType")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#SourceTypeId").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+
+
+
+
+
+
+
+
+
+

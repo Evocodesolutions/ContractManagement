@@ -1,0 +1,165 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.js"></script>
+
+
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">कार्यक्रम तर्जुमा</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>कार्यक्रम तर्जुमा</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("कार्यक्रम तर्जुमा राख्नुहोस", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <div class="panel-heading">
+                    @Html.ActionLink("चालु Excel Upload", "ChaluExcelUpload", null, new { @class = "btn btn-success" })
+                    @Html.ActionLink("पुँजीगत Excel Upload", "ExcelUpload", null, new { @class = "btn btn-danger" })
+                </div>
+                <div class="panel-body">
+                    @using (Html.BeginForm("Index", "PIU_PUDBC", FormMethod.Get, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>आर्थिक वर्ष</label>
+                                @Html.DropDownList("FiscalYearId", Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @readonly = "readonly" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>ब.उ.शि.नं.</label>
+                                @Html.DropDownList("BudgetUpasirshakId", Planning.Utility.CommonUtility.GetBudgetUpasirshakList(),"छान्नुहोस्", new { @class = "form-control budgetsirskak" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>कार्यालय</label>
+                                @Html.DropDownList("OfficeId", Planning.Utility.CommonUtility.GetOfficeList(), "छान्नुहोस्", new { @class = "form-control budgetsirskak" })
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <br />
+                            <button class="btn btn-success form-control" style="margin-top:7px;">खोज्नुहोस्</button>
+                        </div>
+                    }
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped" id="table_id">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>बजेट उपशीर्षक नं</th>
+                            <th>कार्यालय</th>
+                            <th>चालु/पुँजीगत</th>
+                            <th>कार्य</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.list)
+                        {
+                            <tr>
+                                <td>
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali(@i.ToString())
+                                </td>
+                                <td>
+                                    @item.BudgetUpaSirshakName
+                                </td>
+                                <td>
+                                    @item.OfficeName
+                                </td>
+                                <td>
+                                    @if (item.ChaluOrPunjigat == 1)
+                                    {
+                                        <span>चालु</span>
+                                    }
+                                    else
+                                    {
+                                        <span>पुँजीगत</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Create", "PIU_PUDBC", new { id = item.Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-success btn-sm" title="सम्पूर्ण कार्यक्रम" target="_blank" href="@Url.Action("GetAllKaryakaramByPIUId", "PIU_PUDBC", new { id = item.Id })"><i class="fa fa-archive"></i> सम्पूर्ण कार्यक्रम</a>
+
+                                    @*<a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "PIU_PUDBC", new { id = item.State_ID})" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>*@
+
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @* For WorkArea *@
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">खर्चको विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+                                    @*<div class="col-md-6">
+                                            <button type="reset" class="btn btn-info">Clear</button>
+                                        </div>
+                                        <div class="col-md-6 text-left">
+                                            <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                                        </div>
+                                        <div class="clearfix"></div>*@
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#table_id').DataTable();
+        $('#BudgetUpasirshakId').select2(
+            { width: '100%' });
+        $('#OfficeId').select2(
+            { width: '100%' });
+    });
+</script>

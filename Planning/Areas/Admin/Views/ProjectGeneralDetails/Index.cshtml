@@ -1,0 +1,174 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ProjectGeneralDetailsViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">सम्झौता  </li>
+    </ul>
+</div><!-- breadcrumb -->
+@*@if (TempData["SuccessMsg"] != null)
+    {
+        <script>alert("@TempData["SuccessMsg"]");</script>
+    }*@
+
+@if (TempData["Msg"] != null)
+{
+    <script>alert("@TempData["Msg"]");</script>
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>सम्झौता </h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ राख्नुहोस", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>SN</th>
+                            <th>योजनाको नाम</th>
+                            <th>@Html.DisplayNameFor(model => model.StateId)</th>
+                            <th>@Html.DisplayNameFor(model => model.DistrictId)</th>
+                            <th>@Html.DisplayNameFor(model => model.PalikaId)</th>
+                            <th>@Html.DisplayNameFor(model => model.Length)</th>
+                            <th>@Html.DisplayNameFor(model => model.LeftDistrictId)</th>
+                            <th>@Html.DisplayNameFor(model => model.LeftPalikaId)</th>
+                            <th>@Html.DisplayNameFor(model => model.RightPalikaId)</th>
+                            <th>@Html.DisplayNameFor(model => model.RightPalikaId)</th>
+
+                            <th>
+                                कार्य
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ProjectGeneralDetailsList)
+                        {
+                            <tr>
+                                <td>
+
+                                </td>
+                                <td>
+                                    @item.ProjectName
+                                </td>
+                                <td>
+                                    @item.StateName
+                                </td>
+                                <td>
+                                    @item.DistrictName
+                                </td> 
+                                <td>
+                                    @item.PalikaName
+                                </td>
+                                <td>
+                                    @item.Length
+                                </td>
+                                <td>
+                                    @item.LeftDistrictName
+                                </td> <td>
+                                    @item.LeftPalikaName
+                                </td>
+                                <td>
+                                    @item.RightDistrictName
+                                </td>
+                                <td>
+                                    @item.RightPalikaName
+                                </td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Create", "ProjectGeneralDetails", new { id = item.ProjectGendetailId })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Details", "ProjectGeneralDetails", new { id = item.ProjectGendetailId })"><i class="fa fa-circle"></i> विवरण </a>
+                                    <a class="btn btn-info btn-sm" title="कागजातहरु" href="@Url.Action("UploadDocument", "Document", new { id = item.ProjectGendetailId})"><i class="fa fa-plus"></i>&nbsp; कागजातहरु</a>
+                                    <a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "ProjectGeneralDetails", new { id = item.ProjectGendetailId })" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                </td>
+                            </tr>
+         
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">अफिस विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+                var $ = jQuery.noConflict();
+                $('#btn-Add').on('click', function () {
+                    debugger;
+                    $.ajax({
+                        url: '@Url.Action("create", "milestone")',
+                        type: 'GET',
+                        data: {
+                        },
+                        success: function (result) {
+                            $('.milestone').append(result);
+                        },
+                        error: function () {
+                        }
+                    });
+                });
+</script>
+@section Scripts {
+    <script src="~/js/jquery.js"></script>
+    <script src="~/SweetAlert/src/SweetAlert.js"></script>
+    <script src="~/SweetAlert/src/sweetalert2.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </script>
+    @if (ViewBag.Result == true)
+    {
+        <script>
+            Swal.fire(
+                'Good job!',
+                'Data saved Sucessfully',
+                'success',
+                'timer: 3000',
+            );
+        </script>
+
+    }
+}

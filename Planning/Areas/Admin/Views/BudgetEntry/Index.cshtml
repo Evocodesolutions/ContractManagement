@@ -1,0 +1,273 @@
+﻿
+@model Planning.Areas.Admin.Models.BudgetEntryViewModel.BudgetEntryViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = 1;
+}
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">बजेट कार्यान्वयन</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>बजेट कार्यान्वयन</h2>
+                </div>
+@*<<<<<<< HEAD*@
+                <hr />    
+@*=======*@
+                <hr />
+                <div>
+                    @using (Html.BeginForm("", "", FormMethod.Get, new { @id = "GetSearchForm" }))
+            {
+                        <fieldset>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label>आर्थिक वर्ष</label>
+                                            @Html.DropDownList("fiscalyearid", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>बजेट</label>
+                                            @Html.DropDownList("budgectId", Planning.Utility.CommonUtility.GetBudgetList(), "-- छान्नुहोस --", new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>चालु्/पुँजि</label>
+                                            @Html.DropDownList("Chalu_Punji", Planning.Utility.CommonUtility.GetBudgetCategoryList(),"-- छान्नुहोस --", new { @class = "form-control" })
+                                        </div>
+                                
+                                        <div class="col-md-2">
+                                            <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn btn-info " />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    }
+                </div>
+                <div class="clearfix">
+
+                </div>
+                <br />
+                <br />
+
+          
+                
+
+@*>>>>>>> 68cc6fe485fe2e090093292e840900eb2d24253c*@
+
+                <div class="panel-heading">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-4">
+                            @Html.ActionLink("नयाँ बजेट कार्यान्वयन गर्नुहोस्", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                        </div>
+                        <div class="col-md-8 col-sm-8 text-right">
+                            @Html.ActionLink("नयाँ बजेट राख्नुहोस", "CreateBudget", "BudgetSetup", null, new { @class = "btn btn-info btn_add btn-xs" })
+                            @Html.ActionLink("उप बजेट राख्नुहोस", "CreateSubBudget", "SubBudgetSetup", null, new { @class = "btn btn-info btn_add btn-xs" })
+                            @Html.ActionLink("बजेट विवरण", "BudgetIndex", "BudgetSetup", null, new { @class = "btn btn-info btn_add btn-xs" })
+                            @Html.ActionLink("उप बजेट विवरण", "SubBudgetIndex", "SubBudgetSetup", null, new { @class = "btn btn-info btn_add btn-xs" })
+                        </div>
+                        <div class="clearfix"></div>
+@*<<<<<<< HEAD*@
+                    </div>                    
+                </div>               
+@*=======*@
+                    </div>
+                    
+                </div>
+                <div class="clearfix">
+
+                </div>
+         
+@*>>>>>>> 68cc6fe485fe2e090093292e840900eb2d24253c*@
+
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>@Html.DisplayNameFor(model => model.FiscalYearRecord)</th>
+                            <th>@Html.DisplayNameFor(model => model.BudgetName)</th>
+                            <th>@Html.DisplayNameFor(model => model.SubBudgetName)</th>
+                            <th>@Html.DisplayNameFor(model => model.ChaluPunji)</th>
+                            <th>@Html.DisplayNameFor(model => model.Amount)</th>
+                            <th>
+
+                            </th>
+                            <th>
+                                विवरण
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.BudgetEntryViewModelList)
+                        {
+                            <tr>
+                                <td>@i</td>
+                                <td>@Html.DisplayFor(modelItem => item.FiscalYearRecord)</td>
+                                <td>@Html.DisplayFor(modelItem => item.BudgetName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.SubBudgetName)</td>
+                                <td>
+                                    @if (item.Chalu_Punji == 1)
+                                    { <span>चालु्</span>}
+                                    else
+                                    { <span>पुँजि</span>}
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.Amount)</td>
+                                <td>
+                                    <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Edit", "BudgetEntry", new { id = item.Budget_Entry_Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                 
+                                </td>
+                                <td>
+                                    <div class="input-group-btn">
+                                        <span data-toggle="modal" data-target="#setModalWorkArea">
+                                            <button type="button" class="btn btn-info budgetdetail" id="kharcha_@item.Budget_Entry_Id" data-placement="top" title="विवरण " data-toggle="tooltip"><i class="glyphicon glyphicon-list-alt"></i></button>
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</div>
+<div class="modal fade" id="setModalWorkArea" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">कार्यान्वयन बजेटको विवरण</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body" id="details">
+                    <div id="getworkarea"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        @*<div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                            </div>
+                            <div class="clearfix"></div>*@
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@*<<<<<<< HEAD
+=======
+
+
+>>>>>>> 68cc6fe485fe2e090093292e840900eb2d24253c*@
+@*<div class="modal fade" id="myModalBudget" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Modal Header</h4>
+            </div>
+            <div class="modal-body">
+                <p>Some text in the modal.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>*@
+
+<script>
+    $(".budgetdetail").click(function (e) {
+        e.preventDefault();
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("detail", "BudgetEntry")',
+            data: {
+                id: id[1] , // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+
+
+<script src="~/Scripts/jquery.simplePagination.js"></script>
+<script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                selectOnClick:false,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                //hrefTextPrefix: '/Admin/PlanningEntry/PlanningEntryReport?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3,
+                onPageClick:function(pageNumber, event){
+                    debugger;
+                    $('#Pager_CurrentPage').val(pageNumber);
+                    event.preventDefault();
+                    var FormToGet=$('#GetSearchForm');
+                    var fiscalyearid=$('#fiscalyearid').val(),budgectId=$('#budgectId').val(),Chalu_Punji=$('#Chalu_Punji').val();
+                    window.location = '/Admin/BudgetEntry/Index?fiscalyearid='+fiscalyearid+'&budgectId='+budgectId+'&Chalu_Punji='+Chalu_Punji+'&Page='+pageNumber;
+                    debugger;
+                }
+            });
+        });
+</script>
+<script>
+    $('#fiscalyearid').select2();
+    $('#budgectId').select2();
+    $('#Chalu_Punji').select2();
+    //$('#PlaningEntrytypeID').select2();
+</script>

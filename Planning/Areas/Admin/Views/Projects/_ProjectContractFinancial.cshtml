@@ -1,0 +1,170 @@
+﻿
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+@using Planning.Helpers
+
+                        
+
+    @using (Html.BeginCollectionItem("ProjectContractFinancialViewModelList1"))
+    {
+        @Html.HiddenFor(model => model.Kista_Kram, new { @class = "form-control", @Value = "पहिलो" })
+        <div class="col-md-1">पहिलो किस्ता</div>
+        <div class="col-md-2">@Html.TextBoxFor(model => model.Kista_Rakam, new { @class = "form-control", @id = "Kista_Rakam1" })</div>
+        <div class="col-md-2">@Html.TextBoxFor(model => model.Payment_Date, new { @class = "form-control", @id = "Payment_Date1", @placeholder = "____/__/__" })</div>
+        <div class="col-md-2">@Html.TextBoxFor(model => model.Peski_Bhuktani, new { @class = "form-control", @id = "Peski_Bhuktani1",@readonly="readonly"})</div>
+        <div class="col-md-2">@Html.TextBoxFor(model => model.Sarta, new { @class = "form-control", @id = "Sarta1" })</div>
+        <div class="col-md-3 form-group">@Html.TextAreaFor(model => model.Remarks, new { @class = "form-control", @id = "Description1" })</div>
+        <div class="clearfix"></div>
+     }
+              
+<script>
+    $("#Payment_Date1").nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+
+</script>          
+         
+  
+
+
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Payment_Type_Id)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @if (Model.Payment_Type_Id != null)
+            {
+                @Html.DropDownListFor(model => model.Payment_Type_Id, Planning.Utility.CommonUtility.GetPaymentType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @readonly = "readonly" })
+            }
+            else
+            {
+                @Html.DropDownListFor(model => model.Payment_Type_Id, Planning.Utility.CommonUtility.GetPaymentType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                @Html.ValidationMessageFor(model => model.Payment_Type_Id, "", new { @class = "text-danger" })
+            }
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Amount_In_Figure)</label>
+        <div class="col-lg-7 col-md-7 inputGroupContainer">
+            @if (Model.Amount_In_Figure != null)
+            {
+                @Html.EditorFor(model => model.Amount_In_Figure, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            }
+            else
+            {
+                @Html.EditorFor(model => model.Amount_In_Figure, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Amount_In_Figure, "", new { @class = "text-danger" })
+            }
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Contract_Amount)</label>
+        <div class="col-lg-7 col-md-7 inputGroupContainer">
+            @if (Model.Contract_Amount != null)
+            {
+                @Html.EditorFor(model => model.Contract_Amount, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+            }
+            else
+            {
+                @Html.EditorFor(model => model.Contract_Amount, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Contract_Amount, "", new { @class = "text-danger" })
+            }
+
+        </div>
+    </div>
+
+    @if (Model.AllSourceListForBUNo != null)
+    {
+        for (int i = 0; i < Model.AllSourceListForBUNo.Count; i++)
+        {
+            if (Model.AllSourceList != null)
+            {
+                <label>@Model.AllSourceListForBUNo[i].SubBudgetName</label><label>(@Model.AllSourceListForBUNo[i].BausiNumber)</label>
+                for (int j = 0; j < Model.AllSourceList.Count; j++)
+                {
+                    if (Model.AllSourceListForBUNo[i].SubBudgetName == Model.AllSourceList[j].SubBudgetName)
+                    {
+                        <div class="form-group">
+                            @Html.HiddenFor(x => x.AllSourceList[j].PlanningSourceApprovalId)
+                            @Html.HiddenFor(x => x.AllSourceList[j].SourceTypeId)
+                            @Html.HiddenFor(x => x.AllSourceList[j].LoanGrantId)
+                            @Html.HiddenFor(x => x.AllSourceList[j].DemandNoDemandId)
+                            @Html.HiddenFor(x => x.AllSourceList[j].Sub_Budget_Id)
+
+                            @{
+                                decimal SourceAmount = @Model.BudgetSourceList.Where(x => x.SourceTypeId == Model.AllSourceList[j].SourceTypeId && x.Sub_Budget_Id == Model.AllSourceList[j].Sub_Budget_Id && x.LoanGrantId == Model.AllSourceList[j].LoanGrantId && x.DemandNoDemandId == Model.AllSourceList[j].DemandNoDemandId).Select(x => x.Amount).FirstOrDefault();
+                                decimal ContractFinancialSourceAmount = Model.ProjectContractFinancialSourceAmountList.Where(x => x.SourceTypeId == Model.AllSourceList[j].SourceTypeId && x.Sub_Budget_Id == Model.AllSourceList[j].Sub_Budget_Id && x.LoanGrantId == Model.AllSourceList[j].LoanGrantId && x.DemandNoDemandId == Model.AllSourceList[j].DemandNoDemandId).Select(x => x.Amount).FirstOrDefault();
+                                decimal RemainingAmt = SourceAmount - ContractFinancialSourceAmount;
+                            }
+
+                            @{var sourcetype = Planning.Utility.CommonUtility.GetSourceTypeById(Model.AllSourceList[j].SourceTypeId);}
+                            @{var loangrant = Planning.Utility.CommonUtility.GetLoanGrantNameById(Model.AllSourceList[j].LoanGrantId);}
+                            @{var demand = Planning.Utility.CommonUtility.GetDemandOrNoDemand(Model.AllSourceList[j].DemandNoDemandId);}
+                            <div class="col-md-3">@Html.LabelFor(model => model.SourceTypeId)@Html.EditorFor(x => sourcetype, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                            <div class="col-md-3">@Html.LabelFor(model => model.LoanGrantId)@Html.EditorFor(x => loangrant, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                            <div class="col-md-3">@Html.LabelFor(model => model.DemandNoDemandId)@Html.EditorFor(x => demand, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+
+                            <div class="col-md-3">
+                                <label>BudgetAmount</label><input type="text" id="hidenSourceAmount" class="budget" value="@SourceAmount" readonly="readonly" />
+                                <label>FinancialAmount</label><input type="text" id="hidenFinancialSourceAmount" class="financial" value="@ContractFinancialSourceAmount" readonly="readonly" />
+                                <label>RemainingAmount</label><input type="text" id="hidenRemainingSourceAmount-@j" class="total" value="@RemainingAmt" disabled="disabled" />
+                            </div>
+                            <div class="col-md-3">@Html.LabelFor(model => model.Amount)@Html.EditorFor(x => x.AllSourceList[j].Amount, new { htmlAttributes = new { @class = "form-control", @id = "amount-" + @j, onkeyup = "checkAmount(" + @j + ")" } })</div>
+                        </div>
+                                        }
+                                    }
+                                }
+                                <hr />
+                                    }
+                                }
+
+
+
+
+    <script>
+        function checkAmount(j) {
+            debugger;
+            var budgetSourceAmount = parseInt(document.getElementById('hidenRemainingSourceAmount-' + j).value)
+            var contractFinancialSourceAmount = parseInt($("#amount-" + j).val())
+            if (contractFinancialSourceAmount > budgetSourceAmount) {
+                alert('यो रकम बजेटको स्रोत रकम भन्दा धेरेे भयो।')
+                $("#amount-" + j).val('')
+            }
+        };
+    </script>*@
+
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.FinancialStatus)</label>
+        <div class="col-lg-7 col-md-7">
+            @if (Model.FinancialStatus == true)
+            {
+                @Html.CheckBoxFor(model => model.FinancialStatus, new { @readonly = "readonly" })
+            }
+            else
+            {
+                @Html.CheckBoxFor(model => model.FinancialStatus, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.FinancialStatus, "", new { @class = "text-danger" })
+            }
+        </div>
+    </div>*@
+    @*<div class="clearfix"></div>*@
+
+    <!-- Button -->
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("Index", "PlanningEntry")'">मुख्य मेनु</button>
+        </div>
+    </div>*@
+
+@*</fieldset>*@
+
+
+
+
+@*<script type="text/javascript">
+    jQuery(function ($) {
+        $("#Payment_Date1").mask("9999/99/99");
+    });
+</script>*@

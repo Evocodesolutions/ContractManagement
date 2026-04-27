@@ -1,0 +1,176 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.YojanaSetupViewModel
+@{
+    ViewBag.Title = "योजना";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">योजना</li>
+    </ul>
+</div>
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">योजना राख्नुहोस</h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.HiddenFor(model => model.Yojana_Id)
+                                                @Html.DisplayNameFor(model => model.YojanaNameNepali)
+                                                @Html.TextBoxFor(model => model.YojanaNameNepali, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.YojanaNameNepali, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.YojanaNameEnglish)
+                                                @Html.TextBoxFor(model => model.YojanaNameEnglish, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.YojanaNameEnglish, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.EstimatedAmt)
+                                                @Html.TextBoxFor(model => model.EstimatedAmt, new { @class = "form-control", @type = "number" })
+                                                @Html.ValidationMessageFor(model => model.EstimatedAmt, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.YojanaCode)
+                                                @Html.TextBoxFor(model => model.YojanaCode, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.YojanaCode, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Address)
+                                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Latitude)
+                                                @Html.TextBoxFor(model => model.Latitude, new { @class = "form-control", @type = "number" })
+                                                @Html.ValidationMessageFor(model => model.Latitude, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                @Html.DisplayNameFor(model => model.Longitude)
+                                                @Html.TextBoxFor(model => model.Longitude, new { @class = "form-control", @type = "number" })
+                                                @Html.ValidationMessageFor(model => model.Longitude, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12 col-md-6">
+                                            <div class="form-group">
+                                                <h4><b> बजेट व्यहोर्ने श्रोत हरु</b> </h4>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12"><button type="button" id="btn-AddShrot" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; श्रोत थप्नुहोस</button></div>
+                                        <div class="col-12" id="ShrotPartial" style="min-height: 50px; margin: 0px 20px;">
+                                            @if (Model.ShrotList.Count > 0)
+                                            {
+                                                foreach (var item in Model.ShrotList)
+                                                {
+                                                    <div>
+                                                        @Html.Partial("_PartialShrot", item)
+                                                    </div>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <div>
+                                                    @Html.Action("PartialShrot")
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <div class="col-lg-offset-6 col-md-6">
+                                            <div class="form-group">
+                                                <label>जम्मा रकम</label>
+                                                <input type="text" disabled id="totalAmount" class="form-control" />
+                                            </div>
+                                        </div>
+
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                            <div class="clearfix"></div>
+                            <div id="mapOfLeaflet" style="height: 50vh; width: 100%; cursor: crosshair;">yojana</div>
+                        </div>
+                        <div class="clearfix"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="~/Scripts/mapOfLeaflet.js"></script>
+    <script>
+        $('#btn-AddShrot').click(function () {
+            $.ajax({
+                url: '@Url.Action("PartialShrot")',
+                success: function (result) {
+                    $('#ShrotPartial').append(result);
+                },
+                error: function () {
+                }
+            })
+        })
+        function RemoveRow(a) {
+            if (confirm("Are you sure you want to delete this?")) {
+                $(a).parents(".newRow").remove();
+            } else {
+                return false;
+            }
+        }
+    </script>
+    <script>
+        $(document).ready(function () {
+            var btnRemoveDivList = document.getElementsByClassName('btnRemoveDiv');
+            if (btnRemoveDivList.length == 1) {
+                btnRemoveDivList[0].remove();
+            }
+
+            SumShrotAmount();
+        })
+        function SumShrotAmount() {
+            var amtlist = document.getElementsByClassName('shrotAmount');
+            var total = 0;
+            for (var i = 0; i < amtlist.length; i++) {
+                total += parseFloat(amtlist[i].value)
+            }
+            $('#totalAmount').val(total)
+        }
+
+    </script>
+    <script>
+        //$(function () {
+        //})
+    </script>
+}
+

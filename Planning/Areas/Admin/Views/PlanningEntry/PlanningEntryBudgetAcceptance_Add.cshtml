@@ -1,0 +1,437 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+<fieldset>
+    @Html.HiddenFor(model => model.FiscalYearRecordId)
+    <div class="row">
+
+        <div class="choose_sec">
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-sm-5"><h4>योजना तथा कार्यक्रम : </h4></div>
+                <div class="col-lg-9 col-md-8 col-sm-7">
+                    <div class="i-checks">
+                        @Html.RadioButtonFor(model => model.PlanningEntryType, "O", new { @id = "oda", @class = "form-control-custom radio-custom", disabled = "disabled" })
+                        <label for="oda">वडा स्तररिय</label>
+
+                        @Html.RadioButtonFor(model => model.PlanningEntryType, "N", new { @id = "nagar", @class = "form-control-custom radio-custom", disabled = "disabled" })
+                        <label for="nagar">नगर स्तररिय</label>
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">
+                    @Html.LabelFor(model => model.FiscalYearRecordId)
+                </label>
+                <div class="selectContainer">
+                    @Html.TextBoxFor(model => model.FiscalYearRecord, Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), new { @class = "form-control", @placeholder = @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), @disabled = "disabled" })
+                    @Html.ValidationMessageFor(model => model.FiscalYearRecordId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.WorkAreaId)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.WorkAreaId, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.WorkAreaId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Planning_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.Planning_Id, Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.Planning_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Karyakram_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.Karyakram_Id, Planning.Utility.CommonUtility.GetKaryakramListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.Karyakram_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Executer_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.Executer_Id, Planning.Utility.CommonUtility.GetExecuterListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.Executer_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Unit_Ikai_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.Unit_Ikai_Id, Planning.Utility.CommonUtility.GetUnitIkaiListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.Unit_Ikai_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.State_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.State_Id, Planning.Utility.CommonUtility.GetStateListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetStateDistrictByStateId()", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.State_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.District_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.District_Id, Planning.Utility.CommonUtility.GetDistrictTypeListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetDistrictMunicipalityByDistrictId()", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.District_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Municipality_Id)</label>
+                <div class="selectContainer">
+                    @Html.DropDownListFor(model => model.Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetMunicipalityWardByMunicipalityId()", @disabled = "true" })
+                    @Html.ValidationMessageFor(model => model.Municipality_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        @if (Model.WardSetupViewModelList.Count() != 0)
+            {
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.WardName)
+                    <div class="radio">
+                        @if (Model.WardSetupViewModelList.Count() > 0)
+                {
+                    for (int i = 0; i < Model.WardSetupViewModelList.Count; i++)
+                    {
+                        <label>
+                            @Html.CheckBoxFor(m => m.WardSetupViewModelList[i].CheckType, new { @name = "wardList" , @disabled = "true" })
+                            @Html.HiddenFor(m => m.WardSetupViewModelList[i].Ward_Id)
+                            @Html.DisplayFor(x => x.WardSetupViewModelList[i].Ward_Name_Nepali)
+                        </label>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.NirwachanChetraSetupViewModelList.Count() != 0)
+            {
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.NirwachanChetraName)
+                    <div class="radio">
+                        @if (Model.NirwachanChetraSetupViewModelList.Count() > 0)
+                        {
+                            for (int i = 0; i < Model.NirwachanChetraSetupViewModelList.Count; i++)
+                            {
+                        <label>
+                            @Html.CheckBoxFor(m => m.NirwachanChetraSetupViewModelList[i].CheckType, new { @name = "nirwachanChetraList", @disabled = "true" })
+                            @Html.HiddenFor(m => m.NirwachanChetraSetupViewModelList[i].Nirwachan_Chetra_Id)
+                            @Html.DisplayFor(x => x.NirwachanChetraSetupViewModelList[i].Nirwachan_Chetra_Name_Nepali)
+                        </label>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.KriyakalapSetupViewModelList.Count() != 0)
+            {
+            <div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.KriyakalapName)
+                    <div class="radio">
+                        @if (Model.KriyakalapSetupViewModelList.Count() > 0)
+                        {
+                            for (int i = 0; i < Model.KriyakalapSetupViewModelList.Count; i++)
+                            {
+                        <label>
+                            @Html.CheckBoxFor(m => m.KriyakalapSetupViewModelList[i].CheckType, new { @name = "kriyakalapList", @disabled = "true" })
+                            @Html.HiddenFor(m => m.KriyakalapSetupViewModelList[i].Kriyakalap_Id)
+                            @Html.DisplayFor(x => x.KriyakalapSetupViewModelList[i].Kriyakalap_Name_Nepali)
+                        </label>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="box-tools col-md-8">
+            @Html.LabelFor(model => model.BeneficiariesGroupName, new { @class = "control-label est_day" })
+        </div>
+        @if (Model.BeneficiariesGroupList.Count == 0)
+        {
+            @Html.Partial("_BeneficiariesGroupName")
+        }
+        else
+        {
+            foreach (var item in Model.BeneficiariesGroupList)
+            {
+                @Html.Partial("_BeneficiariesGroupName", item)
+            }
+        }
+        <div class="col-lg-12 col-md-12">
+            <div class="row">
+                <div id="allListFromMunicipality"></div>
+                <div id="ListOfKriyakalap"></div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Planning_Estimated_Amount)</label>
+                <div class="inputGroupContainer">
+                    @Html.EditorFor(model => model.Planning_Estimated_Amount, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Planning_Estimated_Amount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Quantity)</label>
+                <div class="inputGroupContainer">
+                    @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+@if (Model.PlanningEntryType == "N")
+{
+        <div class="col-lg-4 col-md-6" id="chalupunji">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Chalu_Punji)</label>
+                <div class="inputGroupContainer">
+                    @Html.DropDownListFor(model => model.Chalu_Punji, Planning.Utility.CommonUtility.GetBudgetCategoryList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Chalu_Punji, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+}
+
+        <div class="clearfix"></div>
+        <div class="box-tools col-lg-10 col-md-10 col-sm-12">
+            <label class = "control-label est_day">बजेट उप शीर्षक </label>
+            <a class="btn btn-primary btn-add pull-right" onclick="AddBausi(@Model.FiscalYearRecordId)">ब.उ.सि.न. थप्नुहोस</a>
+            @*@if (Model.BausiNoList != null)*@
+            @if (Model.BausiNoList.Count > 0)
+            {
+                foreach (var item in Model.BausiNoList)
+                {
+                    @Html.Partial("_BausiList", item)
+                }
+            }
+            else
+            {
+                @Html.Partial("_BausiList")
+            }
+        </div>
+        <div class="clearfix"></div>
+        @*@Html.Partial("_BausiList")*@
+        <div id="getBausiNo">
+        </div>
+
+        <script type="text/javascript">
+            var $ = jQuery.noConflict();
+            function AddBausi(id) {
+                debugger;
+                var id = document.getElementById('FiscalYearRecordId').value;
+                $.ajax({
+                    url: '@Url.Action("AddMoreBausiNo", "PlanningEntry")',
+                    type: 'GET',
+                    data: {
+                        id: id
+                    },
+                    success: function (result) {
+                        $('#getBausiNo').append(result);
+                    },
+                    error: function () {
+                    }
+                });
+            }
+        </script>
+        <div class="clearfix"></div>
+        <p></p>
+
+        <div class="col-lg-12 col-md-12">
+            <div>
+                @Html.LabelFor(model => model.Estimated_Days, new { @class = "control-label est_day" })
+                <div class="inputGroupContainer">
+                    <div class="row">
+                        <div class="col-md-3">@Html.LabelFor(model => model.year)@Html.EditorFor(model => model.year, new { htmlAttributes = new { @class = "form-control", @id = "year", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.month)@Html.EditorFor(model => model.month, new { htmlAttributes = new { @class = "form-control", @id = "month", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.day)@Html.EditorFor(model => model.day, new { htmlAttributes = new { @class = "form-control", @id = "day", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.totalDays) @Html.EditorFor(model => model.Estimated_Days, new { htmlAttributes = new { @class = "form-control", @id = "Estimated_Days", @readonly = "readonly" } })</div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-12 col-md-12">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.Remarks)</label>
+                <div class="inputGroupContainer">
+                    @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control ", @rows = "3" })
+                    @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.FilePath)</label>
+                <div class="inputGroupContainer">
+                    <div style="position:relative;">
+                        <input id="uploadFile2" class="form-control" placeholder="Choose File" disabled="disabled" />
+                        <div class="fileUpload2 btn btn-info">
+                            <span>Upload</span>
+                            <input id="File" type="file" name="File" class="upload" />
+                            @Html.ValidationMessageFor(model => model.FilePath, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById("File").onchange = function () {
+                document.getElementById("uploadFile2").value = this.value;
+            };
+        </script>
+        <div class="col-lg-6 col-md-6">
+            <div class="form-group">
+                <label class="control-label">@Html.LabelFor(model => model.OtherFile)</label>
+                <div class="inputGroupContainer">
+                    <div style="position:relative;">
+                        <input id="uploadFile3" class="form-control" placeholder="Choose File" disabled="disabled" />
+                        <div class="fileUpload2 btn btn-info">
+                            <span>Upload</span>
+                            <input id="File1" type="file" name="File1" class="upload" />
+                            @Html.ValidationMessageFor(model => model.OtherFile, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            document.getElementById("File1").onchange = function () {
+                document.getElementById("uploadFile3").value = this.value;
+            };
+        </script>
+
+
+        <div class="form-group">
+            <label class="col-lg-2  col-md-4 control-label" style="color:blue">योजना स्वीकृत गर्नुहोस</label>
+            <div class="col-lg-7 col-md-7">
+                @*@Html.CheckBoxFor(model => model.Planing_Entry_Acceptance, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                @Html.ValidationMessageFor(model => model.Planing_Entry_Acceptance, "", new { @class = "text-danger" })*@
+
+               @if (Model.Planing_Entry_Acceptance == true)
+               {
+                @Html.CheckBoxFor(model => model.Planing_Entry_Acceptance, new { @class = "form-control", @disabled = "disabled"  })
+               }
+               else
+               {
+                @Html.CheckBoxFor(model => model.Planing_Entry_Acceptance, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                @Html.ValidationMessageFor(model => model.Planing_Entry_Acceptance, "", new { @class = "text-danger" })
+               }
+
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <p></p>
+        
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                @if (Model.Planing_Entry_Acceptance == true)
+                {
+                    <button type="submit" class="btn btn-success" @(Model.Planing_Entry_Acceptance == true ? "disabled='disabled'" : "")>सुरक्षित गर्नुहोस र योजना सम्झौतामा जानुहोस्</button>
+
+                    @*<label>योजना स्वीकृत भेेसकेको छ।</label>*@
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस र योजना सम्झौतामा जानुहोस्</button>
+                }
+                @*<button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस र योजना सम्झौतामा जानुहोस्</button>*@
+                <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("PlanningEntryAcceptanceIndex", "PlanningEntry")'">मुख्य मेनु</button>
+            </div>
+        </div>
+
+    </div>
+</fieldset>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId() {
+        var value = $('#SourceId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#SourceTypeId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                var items = "";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#SourceTypeId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        debugger;
+        var totaldays = $('#Estimated_Days').val();
+        var years=365;
+        var months=30;
+        var days = 1;
+
+        //var remainder = totaldays % years;
+        //var casio = remainder % months;
+        //year = (totaldays - remainder) / years;
+        //month = (remainder - casio) / months;
+        //day = casio;
+        var yrs = totaldays % years;
+        var mth = yrs % months;
+        year = (totaldays - yrs) / years;
+        month = (yrs - mth) / months;
+        day = mth;
+
+        $('#year').attr('value', year);
+        $('#month').attr('value', month);
+        $('#day').attr('value', day);
+    });
+</script>
+
+

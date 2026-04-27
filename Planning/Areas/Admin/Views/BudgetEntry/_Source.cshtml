@@ -1,0 +1,375 @@
+﻿
+@model Planning.Areas.Admin.Models.BudgetEntryViewModel.BudgetEntryViewModel
+
+@using Planning.Helpers
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+@{ int i = 1;}
+
+@using (Html.BeginCollectionItem("SourceList"))
+{
+    @*<div id="SourceFormgroup">
+            <div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.SourceName)</label>
+                <div class="col-lg-7 col-md-7 inputGroupContainer">
+                    <div class="row">
+                        <div class="col-md-4">@Html.LabelFor(model => model.Source_Id)@Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSourceSubTypeBySourceId()" }) </div>
+                        <div class="col-md-4">@Html.LabelFor(model => model.Source_Sub_Type_Id)@Html.DropDownListFor(model => model.Source_Sub_Type_Id, Planning.Utility.CommonUtility.GetSourceSubTypeList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" }) </div>
+                        <div class="col-md-4">@Html.LabelFor(model => model.Source_Type_Id)@Html.DropDownListFor(model => model.Source_Type_Id, Planning.Utility.CommonUtility.GetSourceTypeList(), "-- छान्नुहोस --", new { @class = "form-control"}) </div>
+                        <div class="col-md-4">@Html.LabelFor(model => model.Loan_Grant_Id)@Html.DropDownListFor(model => model.Loan_Grant_Id, Planning.Utility.CommonUtility.GetLoanGrantTypeNepali(), "-- छान्नुहोस --", new { @class = "form-control" }) </div>
+                        <div class="col-md-4">@Html.LabelFor(model => model.Demand_NoDemand_Id)@Html.DropDownListFor(model => model.Demand_NoDemand_Id, Planning.Utility.CommonUtility.GetDemandNoDemandNepali(), "-- छान्नुहोस --", new { @class = "form-control" }) </div>
+                        <div class="col-md-4">@Html.LabelFor(model => model.Amount)@Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control", @required = "required" } }) </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="btn-delete col-lg-2">
+                    <a href='javascript:;' onclick=javascript:removeSource()><span class='fa fa-minus-square fa-2x'></span></a>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>*@
+
+    <div id="SourceFormgroup">
+        <div class="form-group">
+            <div class="col-lg-12 col-md-12 inputGroupContainer">
+                <div class="row">
+                    <div class="col-md-2">@Html.LabelFor(model => model.Source_Id)@Html.DropDownListFor(model => model.Source_Id, Planning.Utility.CommonUtility.GetSourceList(), "-- छान्नुहोस --", new { @class = "form-control Source_Id", @required = "required", @OnChange = "GetSourceSubTypeBySourceId(this)", @id = "Source_Id" }) </div>
+                    <div class="col-md-3"><label>उप स्रोत</label> @Html.DropDownListFor(model => model.Source_Sub_Type_Id, Planning.Utility.CommonUtility.GetSourceSubTypeList(Model.Source_Id), "-- छान्नुहोस --", new { @class = "form-control Source_Sub_Type_Id", @required = "required", @OnChange = "GetSourceTypeBySourceSubId(this)", @id = "Source_Sub_Type_Id" }) </div>
+                    <div class="col-md-3"><label>उप स्रोत प्रकार</label> @Html.DropDownListFor(model => model.Source_Type_Id, Planning.Utility.CommonUtility.GetSourceTypeList(Model.Source_Sub_Type_Id), "-- छान्नुहोस --", new { @class = "form-control Source_Type_Id", @id = "Source_Type_Id" }) </div>
+                    <div class="col-md-3">@Html.LabelFor(model => model.estimatedAmount)@Html.EditorFor(model => model.estimatedAmount, new { htmlAttributes = new { @class = "form-control estimatedAmount", @required = "required", @readonly = "readonly" } }) </div>
+                    <div class="col-md-3">@Html.LabelFor(model => model.RemainingAmount)@Html.EditorFor(model => model.RemainingAmount, new { htmlAttributes = new { @class = "form-control RemainingAmount", @required = "required", @readonly = "readonly" } }) </div>
+                    <div class="col-md-3">@Html.LabelFor(model => model.Amount)@Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control Amount", @required = "required" } }) </div>
+
+                    <div class="btn-delete col-md-1">
+                        <label>&nbsp;</label>
+                        <div><a href='javascript:;' class="btn btn-danger btn-sm removesource"><span class='fa fa-minus fa-1x'></span></a></div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="previousBudgectindex">
+                        @if (Model.Source_Type_Id > 0)
+                        {
+                            <div class="previousBudgectindex" id="previousBudgect_@Model.Source_Type_Id">
+                            </div>
+                        }
+                    </div>
+                    @if (Model.Source_Type_Id > 0)
+                    {
+                        <script>
+
+                    $(document).ready(function () {
+                        debugger;
+                        var id = @Model.Source_Type_Id;
+                        @*alert(@Model.Source_Type_Id );
+                        alert(id)*@
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("ShowAllocatedBudgets", "BudgetEntry", new { @area="Admin"})",
+                            data: { 'id':id  }
+
+                    }).done(function (result) {
+                        // alert("asdasd");
+                        $('#SourceFormgroup').closest(".row").find('#previousBudgect_@Model.Source_Type_Id').html('');
+                        $('#SourceFormgroup').closest(".row").find('#previousBudgect_@Model.Source_Type_Id').append(result);
+                        // alert(Sourcearray[1]);
+                    });
+                    });
+
+
+
+
+
+                        </script>
+                    }
+
+
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+}
+
+
+<script>
+    //function removeSource() {
+    //    $("#SourceFormgroup").remove();
+    //}
+
+    $(".removesource").click(function () {
+        $(this).parents("#SourceFormgroup").remove();
+    });
+
+
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceSubTypeBySourceId(a) {
+        debugger;
+        var row = $(a).closest('.row');
+        var value = $(row).find('.Source_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(row).find(".Source_Sub_Type_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceSubTypeListBySourceId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(row).find(".Source_Sub_Type_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceTypeBySourceSubId(a) {
+        debugger;
+        var row = $(a).closest('.row');
+        var valueSource = $(row).find('.Source_Id option:selected').val();
+        var value = $(row).find('.Source_Sub_Type_Id option:selected').val();
+        if (valueSource <= 0) {
+            alert("स्रोत राख्नुहोस");
+            $(a).val("");
+            return;
+        }
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $(row).find(".Source_Type_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetSourceTypeBySourceandSourceSubId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value ,id1:valueSource},
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    debugger;
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $(row).find(".Source_Type_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+
+
+
+
+@*<script type="text/javascript">
+        var $ = jQuery.noConflict();
+        function GetSourceSubTypeBySourceId() {
+            debugger;
+            var value = $('#Source_Id option:selected').val();
+            if (value == null || value == 0) {
+                var item = "<option>-- छान्नुहोस --</option>";
+                $("#Source_Sub_Type_Id").html(item);
+                return false;
+            }
+            $.ajax({
+                url: "@Url.Action("GetSourceSubTypeListBySourceId", "CommonAjax",new { @area="Admin"})",
+                type: 'get',
+                datatype: "json",
+                data: { id: value },
+                success: function (data) {
+                    //var items = "";
+                    var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                    $.each(data, function (i, item) {
+                        items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                    });
+                    $("#Source_Sub_Type_Id").html(items);
+                },
+                failure: function () {
+                    alert('An error occurred.');
+                }
+            })
+        }
+    </script>
+
+    <script type="text/javascript">
+        var $ = jQuery.noConflict();
+        function GetSourceTypeBySourceSubId() {
+            debugger;
+            var valueSource = $('#Source_Id option:selected').val();
+            var value = $('#Source_Sub_Type_Id option:selected').val();
+            if (value == null || value == 0) {
+                var item = "<option>-- छान्नुहोस --</option>";
+                $("#Source_Type_Id").html(item);
+                return false;
+            }
+            $.ajax({
+                url: "@Url.Action("GetSourceTypeBySourceandSourceSubId", "CommonAjax",new { @area="Admin"})",
+                type: 'get',
+                datatype: "json",
+                data: { id: value ,id1:valueSource},
+                success: function (data) {
+                    //var items = "";
+                    var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                    $.each(data, function (i, item) {
+                        debugger;
+                        items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                    });
+                    $("#Source_Type_Id").html(items);
+                },
+                failure: function () {
+                    alert('An error occurred.');
+                }
+            })
+        }
+    </script>*@
+
+
+
+
+@*<script>
+        var kk = jQuery.noConflict();
+        kk(document).ready(function () {
+            kk("#Source_Id").select2();
+            kk("#Source_Sub_Type_Id").select2();
+            kk("#Source_Type_Id").select2();
+            kk("#Loan_Grant_Id").select2();
+            kk("#Demand_NoDemand_Id").select2();
+        });
+    </script>*@
+
+
+@*<script>
+        $('.Source_Type_Id').change(function () {
+            debugger;
+            var id = $(this).val();
+            var Source_Id = $(this).closest('.row').find('.Source_Id').val();
+            var Source_Sub_Type_Id = $(this).closest('.row').find('.Source_Sub_Type_Id').val();
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("getsourcermaing", "KharchaEntry", new { @area="Admin"})",
+                data: { 'Source_Type_Id': id, 'Source_Id': Source_Id, 'Source_Sub_Type_Id': Source_Sub_Type_Id }
+
+            }).done(function (Sourcearray) {
+                $(".Source_Type_Id").closest('.row').find('.RemainingAmount').val(Sourcearray[2]);
+
+                $(".Source_Type_Id").closest('.row').find('.budgetamount').val(Sourcearray[0]);
+
+               // alert(Sourcearray[1]);
+            });
+        });
+    </script>*@
+<script>
+        $('.Source_Type_Id').change(function () {
+            debugger;
+            var myArray = [];
+
+            $('.Source_Type_Id').each(function () {
+                    myArray.push($(this).val());
+                  //  console.log(myArray);
+                    //alert(myArray);
+                    return;
+            });
+            debugger;
+            var check = hasNoDuplicates(myArray);
+            if (check!=true) {
+                alert("नया उप स्रोत");
+                $(this).val("");
+                return;
+            }
+
+
+
+            var row = $(this).closest('.row');
+            var id = $(row).find('.Source_Type_Id').val();
+            var Source_Id = $(row).find('.Source_Id').val();
+            var Source_Sub_Type_Id = $(row).find('.Source_Sub_Type_Id').val();
+            if (Source_Id <= 0 || Source_Sub_Type_Id <= 0) {
+                alert("उप र स्रोत  राख्नुहोस  ");
+                $(this).val("");
+                return;
+            }
+            if (id==null ||id=="")
+            {
+                return;
+                }
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("getremainingAmountFromEstimatedAmount", "KharchaEntry", new { @area="Admin"})",
+                data: { 'Source_Type_Id': id, 'Source_Id': Source_Id, 'Source_Sub_Type_Id': Source_Sub_Type_Id }
+
+            }).done(function (Sourcearray) {
+                $(row).find('.RemainingAmount').val(Sourcearray[2]);
+
+                $(row).find('.estimatedAmount').val(Sourcearray[1]);
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("ShowAllocatedBudgets", "BudgetEntry", new { @area="Admin"})",
+                    data: { 'id': id }
+
+            }).done(function (result) {
+                // alert("asdasd");
+                $(row).find('.previousBudgectindex').html('');
+                $(row).find('.previousBudgectindex').append(result);
+                // alert(Sourcearray[1]);
+            });
+
+               // alert(Sourcearray[1]);
+            });
+        });
+
+
+
+    function hasNoDuplicates(arr) {
+        return arr.every(num => arr.indexOf(num) === arr.lastIndexOf(num));
+    }
+
+</script>
+<script>
+    $('.Amount').change(function () {
+        //alert("asdasda");
+        debugger;
+        var row = $(this).closest('.row');
+
+        var amount = $(row).find('.Amount').val();
+        var decAmount = parseFloat(amount);
+        // $(row).find(".Source_Sub_Type_Id").html(items); RemainingAmount
+        var remainingAmount = $(row).find(".RemainingAmount").val();
+        var decremainingamount = parseFloat(remainingAmount);
+        if (decAmount > decremainingamount) {
+            alert("खर्च रकम(" + amount + ") बाँकी रकम(" + remainingAmount + ")भन्दा अधिक छ...नयाँ रकम घुसाउनुहोस् ");
+            $(this).val("");
+        }
+    });
+    //$('.Amount').change(function () {
+    //    //alert("asdasda");
+    //    debugger;
+    //    var amount = $(this).val();
+    //    var decAmount = parseFloat(amount);
+    //    var remainingAmount = $(".Amount").closest('.row').find('.RemainingAmount').val();
+    //    var decremainingamount = parseFloat(remainingAmount);
+    //    if (decAmount > decremainingamount) {
+    //        alert("खर्च रकम(" + amount + ") बाँकी रकम(" + remainingAmount + ")भन्दा अधिक छ...नयाँ रकम घुसाउनुहोस् ");
+    //        $(this).val("");
+    //    }
+    //});
+</script>

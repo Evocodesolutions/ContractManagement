@@ -1,0 +1,371 @@
+﻿@model Planning.Areas.Admin.Models.AnuSuchiViewModel.AnuSuchiViewModel
+
+
+
+@{
+    int i = 1;
+}
+
+
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+
+    <style type="text/css" media="print">
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #333333 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                color: #333333 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+         @@media print {
+            tr.anusuchiHeading2 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading2 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading3 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading3 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            table tr.anusuchiBody {
+                background-color: #eeeeee !important;
+                border-color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+        }
+    </style>
+
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td><img src="~/img/gov-logo.png" style="max-height:150px; max-width:100%;" /></td>
+            <td>
+                <h5>अनुसूची (२)</h5>
+                <h2><strong>आ.ब.&nbsp;&nbsp; @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.RunningFiscalYear) &nbsp;&nbsp; को वार्षिक योजना तथा कार्यक्रम</strong></h2>
+                <h3><strong> @Model.Organization_Name को &nbsp;&nbsp; @*नगरपालिकाको*@</strong></h3>
+                <h4><strong> नगरस्तरीय योजनातर्फ</strong></h4>
+            </td>
+        </tr>
+    </table>
+    <p></p>
+    <table width="100%" border="0" cellpadding="10">
+        <tr>
+            <td style="text-align:right;"><strong>रु. हजारमा</strong></td>
+        </tr>
+    </table>
+    <table width="100%" border="1" cellpadding="8" cellspacing="0" style="font-size:12px !important; border-color:#ffffff !important;">
+
+        <tr class="anusuchiHeading" style="background:#333333; color:#ffffff; border-color:#ffffff;">
+            <th scope="col" rowspan="3">क्र.सं.</th>
+            <th scope="col" rowspan="3">ब.ख.शि.नं.</th>
+            <th scope="col" rowspan="3">योजना/कार्यक्रम/क्रियाकलाप</th>
+            <th scope="col" rowspan="3">इकाई</th>
+            <th scope="col" colspan="12">प्रस्तावित ....... आ. व. को वार्षिक योजना र कार्यक्रम</th>
+            <th scope="col" rowspan="3">बजेटको श्रोत</th>
+            <th scope="col" rowspan="3">प्राथमिकता क्रम</th>
+        </tr>
+        <tr class="anusuchiHeading" style="background:#333333; color:#ffffff; border-color:#ffffff;">
+            <th scope="col" colspan="3">वार्षिक लक्ष्य</th>
+            <th scope="col" colspan="3">प्रथम चौमासिक</th>
+            <th scope="col" colspan="3">दोस्रो चौमासिक</th>
+            <th scope="col" colspan="3">तेस्रो चौमासिक</th>
+        </tr>
+
+        <tr class="anusuchiHeading" style="background:#333333; color:#ffffff; border-color:#ffffff;">
+            <th scope="col">परिमाण</th>
+            <th scope="col">भार</th>
+            <th scope="col">बजेट</th>
+            <th scope="col">परिमाण</th>
+            <th scope="col">भार</th>
+            <th scope="col">बजेट</th>
+            <th scope="col">परिमाण</th>
+            <th scope="col">भार</th>
+            <th scope="col">बजेट</th>
+            <th scope="col">परिमाण</th>
+            <th scope="col">भार</th>
+            <th scope="col">बजेट</th>
+        </tr>
+
+
+        @foreach (var workarea in Model.AnuSuchiViewModelListByWorkArea)
+        {
+            <tr class="anusuchiHeading" style="background-color:#444444 !important; color:#ffffff;">
+                <th scope="col" colspan="18" style="text-align:left;">@workarea.WorkArea</th>
+            </tr>
+            foreach (var planningName in Model.AnuSuchiViewModelListByPlanningName)
+            {
+                if (workarea.WorkArea == planningName.WorkArea)
+                {
+                <tr class="anusuchiHeading2" style="background-color:#666666 !important; color:#ffffff;">
+                    <th scope="col" colspan="18" style="text-align:left;">@planningName.Planning_Name</th>
+                </tr>
+                                decimal? totalAmount = 0;
+                                decimal? KulYearlyAmount = 0;
+                                foreach (var item in Model.NagarAnuSuchiViewModelList)
+                                {
+                                    decimal? totalSum = 0;
+                                    //decimal? FirstKista = Planning.Utility.CommonUtility.getFirstKista(item.Planning_Entry_Id);
+                                    //decimal? SecondKista = Planning.Utility.CommonUtility.getSecondKista(item.Planning_Entry_Id);
+                                    //decimal? ThirdKista = Planning.Utility.CommonUtility.getThirdKista(item.Planning_Entry_Id);
+                                    //decimal? yearlyBudget = FirstKista + SecondKista + ThirdKista;
+
+                                    decimal? yearlyBudget = item.Biniyojit_Rakam;
+
+                                    if (item.Planning_Name == planningName.Planning_Name)
+                                    {
+                            <tr class="anusuchiHeading3" style="background-color:#888888 !important; color:#ffffff;">
+
+                                @if (item.Chalu_Punji == 1)
+                {
+                                    <th scope="col" colspan="18" style="text-align:left;"><strong>चालु् तर्फ</strong></th>
+                                }
+                                else if (item.Chalu_Punji == 2)
+                                {
+                                    <th scope="col" colspan="18" style="text-align:left;"><strong>पूँजीगत तर्फ</strong></th>
+                                }
+                            </tr>
+                            if (item.Karyakram != null)
+                            {
+                            <tr class="anusuchiHeading3" style="background-color:#999999 !important; color:#ffffff;">
+                                @if (item.Chalu_Punji == 1)
+            {
+                                    <th scope="col" colspan="18" style="text-align:left;">@item.Karyakram</th>
+                                }
+                            </tr>
+                            }
+                            <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#999999 !important;">
+                                <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                                <td scope="col">@item.SubBudgetId</td>
+                                <td scope="col">
+                                    @if (item.Kriyakalap != null && item.Karyakram != null)
+                                    {
+                                        @item.Kriyakalap
+                                    }
+                                    else if (item.Karyakram != null)
+                                    {
+                                        @item.Karyakram
+                                    }
+                                </td>
+                                <td scope="col">@item.UnitIkai</td>
+                                @{ var a= String.Format("{0:0.##}", item.Quantity);}
+                                @*<td scope="col">@item.Quantity</td>*@
+                                <td scope="col">@a</td>
+                                <td scope="col">@item.Weightage</td>
+                                <td scope="col">@yearlyBudget</td>
+                                <td scope="col"></td>
+                                <td scope="col"></td>
+                                <td scope="col">@Planning.Utility.CommonUtility.getFirstKista(item.Planning_Entry_Id)</td>
+                                <td scope="col"></td>
+                                <td scope="col"></td>
+                                <td scope="col">@Planning.Utility.CommonUtility.getSecondKista(item.Planning_Entry_Id)</td>
+                                <td scope="col"></td>
+                                <td scope="col"></td>
+                                <td scope="col">@Planning.Utility.CommonUtility.getThirdKista(item.Planning_Entry_Id)</td>
+                                <td scope="col">@Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Id) / @Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Sub_Type_Id)</td>
+                                <td scope="col"></td>
+                            </tr>
+
+                            <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#999999 !important; color:#000000 !important;">
+                                <td scope="col" colspan="6"><label class="pull-right"> जम्मा</label></td>
+                                <td scope="col">
+                                    @{
+                                        totalSum = yearlyBudget + totalSum;
+                                        totalAmount = yearlyBudget + totalAmount;
+                                    }
+                                    <label>@totalSum</label>
+                                </td>
+                                <td scope="col" colspan="11">&nbsp;</td>
+                            </tr>
+
+                                            }
+                                        }
+                                        <tr class="anusuchiBody" style="background-color:lightblue !important; border-color:#999999 !important; color:#000000 !important;">
+                                            <td scope="col" colspan="6"><label class="pull-right">कुल जम्मा</label></td>
+                                            <td scope="col">
+                                                @{
+                                                    KulYearlyAmount = totalAmount + KulYearlyAmount;
+                                                }
+                                                <label>@KulYearlyAmount</label>
+                                            </td>
+                                            <td scope="col" colspan="11">&nbsp;</td>
+                                        </tr>
+                                                            }
+                                                        }
+                                                    }
+
+
+        @*@foreach (var chaluPunji in Model.AnuSuchiViewModelListByChaluPunji)
+        {
+            decimal? totalAmount = 0;
+            decimal? KulYearlyAmount = 0;
+
+            foreach (var item in Model.NagarAnuSuchiViewModelList)
+            {
+                if (chaluPunji.Chalu_Punji == item.Chalu_Punji)
+                {
+                    decimal? totalSum = 0;
+
+                    decimal? FirstKista = Planning.Utility.CommonUtility.getFirstKista(item.Planning_Entry_Id);
+                    decimal? SecondKista = Planning.Utility.CommonUtility.getSecondKista(item.Planning_Entry_Id);
+                    decimal? ThirdKista = Planning.Utility.CommonUtility.getThirdKista(item.Planning_Entry_Id);
+
+                    decimal? yearlyBudget = FirstKista + SecondKista + ThirdKista;
+                    var yearlyBudget1 = Planning.Utility.CommonUtility.getFirstKista(item.Planning_Entry_Id) + Planning.Utility.CommonUtility.getSecondKista(item.Planning_Entry_Id) + Planning.Utility.CommonUtility.getThirdKista(item.Planning_Entry_Id);
+
+
+                    <tr class="anusuchiHeading" style="background-color:#444444 !important; color:#ffffff;">
+                        <th scope="col" colspan="18" style="text-align:left;">@item.WorkArea</th>
+                    </tr>
+                    <tr class="anusuchiHeading2" style="background-color:#666666 !important; color:#ffffff;">
+                        <th scope="col" colspan="18" style="text-align:left;">@item.Planning_Name</th>
+                    </tr>
+
+                  
+                    <tr class="anusuchiHeading3" style="background-color:#888888 !important; color:#ffffff;">
+                        
+                        @if (chaluPunji.Chalu_Punji == 1)
+                        {
+                            <th scope="col" colspan="18" style="text-align:left;"><strong>चालु् तर्फ</strong></th>
+                        }
+                        else if (chaluPunji.Chalu_Punji == 2)
+                        {
+                            <th scope="col" colspan="18" style="text-align:left;"><strong>पूँजीगत तर्फ</strong></th>
+                        }
+                    </tr>
+
+                    <tr class="anusuchiHeading3" style="background-color:#999999 !important; color:#ffffff;">
+                        @if (chaluPunji.Chalu_Punji == 1)
+                        {
+                            <th scope="col" colspan="18" style="text-align:left;">@item.Karyakram</th>
+                        }
+                    </tr>
+
+                    <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#999999 !important;">
+                        <td scope="col">@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                        <td scope="col">@item.SubBudgetId</td>
+                        <td scope="col">
+                            @if (item.Kriyakalap != null && item.Karyakram != null)
+                            {
+                                @item.Kriyakalap
+                            }
+                            else if (item.Karyakram != null)
+                            {
+                                @item.Karyakram
+                            }
+                        </td>
+                        <td scope="col">@item.UnitIkai</td>
+
+                        <td scope="col">१</td>
+                        <td scope="col">०.२६३ </td>
+                        <td scope="col">@yearlyBudget</td>
+                        <td scope="col">१</td>
+                        <td scope="col">०.०७८९</td>
+                        <td scope="col">@Planning.Utility.CommonUtility.getFirstKista(item.Planning_Entry_Id)</td>
+                        <td scope="col">१</td>
+                        <td scope="col">०.७८९</td>
+                        <td scope="col">@Planning.Utility.CommonUtility.getSecondKista(item.Planning_Entry_Id)</td>
+                        <td scope="col">१</td>
+                        <td scope="col">०.१०५</td>
+                        <td scope="col">@Planning.Utility.CommonUtility.getThirdKista(item.Planning_Entry_Id)</td>
+                        <td scope="col">@Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Id) / @Planning.Utility.CommonUtility.GetSourceNameById(item.Source_Sub_Type_Id)</td>
+                        <td scope="col">P1</td>
+                    </tr>
+
+                    <tr class="anusuchiBody" style="background-color:#f4f4f4 !important; border-color:#999999 !important; color:#000000 !important;">
+                        <td scope="col" colspan="6"><label class="pull-right"> जम्मा</label></td>
+                        <td scope="col">
+                            @{
+                                totalSum = yearlyBudget + totalSum;
+                                totalAmount = yearlyBudget + totalAmount;
+                            }
+                            <label>@totalSum</label>
+                        </td>
+                        <td scope="col" colspan="11">&nbsp;</td>
+                    </tr>
+                                    }
+                                }
+                                <tr class="anusuchiBody" style="background-color:lightblue !important; border-color:#999999 !important; color:#000000 !important;">
+                                    <td scope="col" colspan="6"><label class="pull-right">कुल जम्मा</label></td>
+                                    <td scope="col">
+                                        @{
+                                            KulYearlyAmount = totalAmount + KulYearlyAmount;
+                                        }
+                                        <label>@KulYearlyAmount</label>
+                                    </td>
+                                    <td scope="col" colspan="11">&nbsp;</td>
+                                </tr>
+                                            }*@
+    </table>
+
+</div>
+
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+
+
+

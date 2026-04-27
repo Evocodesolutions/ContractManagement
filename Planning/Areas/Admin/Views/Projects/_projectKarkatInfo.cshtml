@@ -1,0 +1,76 @@
+﻿
+
+
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+
+@using Planning.Helpers
+
+@using (Html.BeginCollectionItem("karkatiViewModelList"))
+{
+    <div class="row">
+        @Html.HiddenFor(model => model.PlaningKarkati_id, new { @class = "form-control", @id = "PlaningKarkati_id" })
+        @Html.HiddenFor(model => model.Planning_Entry_Id, new { @class = "form-control", @id = "Planning_Entry_Id" })
+        @Html.HiddenFor(model => model.Karkati_Id, new { @class = "form-control", @id = "Karkati_Id" })
+        @Html.HiddenFor(model => model.Karkatipercntage)
+        @*<div class="col-md-4">दोश्रो किस्ता</div>*@
+        <div class="col-md-3">@Html.TextBoxFor(model => model.karkatiname, new { @class = "form-control", @id = "karkatiname" , @readonly = "readonly" })</div>
+        <div class="col-md-1 form-group">
+            @Html.CheckBoxFor(model => model.taxIsactive, new { @class = "form-control taxIsactive", @id = "taxIsactive", @Value = string.Format("{0}", Model.taxamount) })
+
+
+           @* @Html.CheckBoxFor(model => model.taxIsactive, new { @class = "form-control taxIsactive", @id = "taxIsactive",@onclick= "changestatus(this)", @Value = string.Format("{0}", Model.taxamount) })*@
+            @*@Html.CheckBoxFor(model => model.taxIsactive, new { @class = "form-control", @id = "taxIsactive", @Value = "12" })*@
+           
+            @Html.HiddenFor(model => model.taxStatus, new { @class = "form-control taxstatus", @id = "taxstatus" })
+            @*@Html.TextBoxFor(model => model.karkatiname, new { @class = "form-control taxStatus", @id = "taxStatus" })*@
+        </div>
+        @*<div class="col-md-1">अन्तिम</div>*@
+        @*<div class="col-md-2">@Html.TextBoxFor(model => model.KaryakramName, new { @class = "form-control", @id = "KaryakramName" })</div>*@
+
+        <div class="col-md-2">@Html.TextBoxFor(model => model.kaarkatipercentagenepali, new { @class = "form-control", @id = "Karkatipercntage" ,@readonly = "readonly" })</div>
+        <div class="col-md-3">@Html.TextBoxFor(model => model.taxamountnepali, new { @class = "form-control ", @id = "taxamount", @readonly = "readonly" })</div>
+
+        <div class="col-md-3">@Html.TextBoxFor(model => model.taxableamount, new { @class = "form-control ", @id = "taxableamount" , @readonly = "readonly" })</div>
+        <div class="col-md-2">@Html.HiddenFor(model => model.taxamount, new { @class = "form-control ", @id = "TaxRemainingAount" })</div>
+        <div class="col-md-2">@Html.HiddenFor(model => model.taxableamounteng, new { @class = "form-control TaxRemainingAount", @id = "TaxRemainingAount" })</div>
+
+        <div class="clearfix"></div>
+    </div>
+    
+}
+
+@*<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function changestatus(a) {
+        debugger;
+        var row = $(a).closest('.row');
+        // var value = $(row).find('.taxIsactive');
+        alert("checked")
+        var valueSource = $(row).find('.taxIsactive');
+        if ($(this).prop("checked") == true) {
+            $(row).find(".taxstatus").prop('checked', true);
+            alert("checked")
+            //value.prop('disabled', true);
+        }
+        else if ($(this).prop("checked") == false) {
+           // $("#taxStatus").prop('checked', false);
+            $(row).find(".taxstatus").prop('checked', false);
+            alert("not_checked")
+        }
+     
+    }
+</script>*@
+
+<script>
+    $('.taxIsactive').click(function () {
+        var row = $(this).closest('.row');
+        if ($(this).prop("checked") == true) { //can also use $(this).prop("checked") which will return a boolean.
+           // alert("checked");
+            $(row).find(".taxstatus").val(true);
+        }
+        else if ($(this).prop("checked") == false) {
+           // alert("Checkbox is unchecked.");
+            $(row).find(".taxstatus").val(false);
+        }
+    });
+</script>

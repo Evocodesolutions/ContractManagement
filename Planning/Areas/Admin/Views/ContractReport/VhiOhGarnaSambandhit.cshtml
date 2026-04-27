@@ -1,0 +1,212 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    @@media print {
+        .paraStyle {
+            margin: 0 30px 0 90px;
+        }
+
+        .printpage {
+            width: 26cm;
+            padding: 0cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+        }
+
+        p {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            @Html.Partial("_HeaderWithLogo")
+
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं. :- @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FiscalYearName)
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                च.न.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;"><strong>मितिः <b class="ViewPrintDate"></b> </strong></p>
+                        </span>
+                        <span style=" display: inline-block; padding: 5px">
+
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+                    <h3><b>टिप्पणी र आदेश</b></h3>
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>भि.ओ गर्ने सम्बन्धमा।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p><b>श्रीमान‚</b></p>
+
+                    <p style="text-align: justify; line-height: 28px">
+                        प्रस्तुत विषयमा ठेक्का न. <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber)</b>
+                        को <b> (@string.Join(", ", Model.YojanDetails.ShrotList.Select(x => x.Name).ToList())) </b>
+                        बाट छनौट भएका <strong>@Model.ProjectName </strong>   शिर्षकमा यस गाउँपालिकाको <strong> @Model.WardName </strong> स्थित @Model.ProjectName
+                        सम्बन्धमा याङवरक गाउँपालिका र <b> @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) </b>  बिच
+                        मिति <b> @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate) </b> गते द्धिपक्षीय सम्झौता पत्रमा हस्ताक्षर भइ मिति
+                        <b>  @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate) </b> गते कार्यसम्पन्न गर्ने गरी कार्यादेश दिइएकोमा डि.पि.आर.
+                        रिपोर्टमा उल्लेखित ड्रइङ, डिजाइन अनुसार काम गर्दै जादा निर्माणाधिन भवनको भित्तामा पहिरोको जोखिम रहेकोले भवनमा क्षती पुग्ने देखिएको भनी
+
+
+                        बोलपत्र दाताबाट मिति <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.VariationList.OrderByDescending(x => x.VoDate).Select(x => x.VoDate).FirstOrDefault())</b>
+                        मा V.O.गरीदिन निवेदन प्राप्त भएको छ ।
+                    </p>
+                    <br />
+
+                    <p class="text-align">
+                        यस सम्बन्धमा सो सम्बन्धि अध्ययन गर्नको लागी यस गाँउपालिकाको प्राबिधिक
+                        शाखा प्रमुखको संयोजकत्वमा गठित बिषेशज्ञ समुहले V.O. गर्न सिफारिस
+                        गरेको छ । यसर्थ, सो कार्यको लागी गठित बिषेशज्ञ समुहको राय तथा सिफारिस
+                        बमोजिम, सार्वजनिक खरिद ऐन,२०६३ को दफा ५४ तथा सार्वजनिक खरिद
+                        नियामावली,२०६४ को नियम ११८ तथा गाँउपालिकाको सार्वजनिक खरिद
+                        नियामावली २०७६ को नियम १२७ मा व्यवस्था भए बमोजिम भि.ओ. स्वीकृत
+                        गर्न निणायार्थ पेश गर्दछु ।
+                    </p>
+                </div>
+            </div>
+            <br />
+            <br />
+            <br />
+            <div class="row" style="padding:0px 10px;">
+                <div class="col-md-3 col-3">
+                    <p>तयार गर्ने</p>
+                    <p>नाम :  <b>@Model.Tayargarne.Name</b></p>
+                    <p>पद : <b>@Model.Tayargarne.Post</b></p>
+                </div>
+                <div class="col-md-3 col-3">
+                    <p>पेश गर्ने</p>
+                    <p>नाम :  <b>@Model.PeshGarne.Name</b></p>
+                    <p>पद : <b>@Model.PeshGarne.Post</b></p>
+                </div>
+                <div class="col-md-3 col-3">
+                    <p>सिफारिस गर्ने</p>
+                    <p>नाम :  <b>@Model.SifarishGarne.Name</b></p>
+                    <p>पद : <b>@Model.SifarishGarne.Post</b></p>
+                </div>
+                <div class="col-md-3 col-3">
+                    <p>सदर गर्ने</p>
+                    <p>नाम :  <b>@Model.SwikritGarne.Name</b></p>
+                    <p>पद : <b>@Model.SwikritGarne.Post</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

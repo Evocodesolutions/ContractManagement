@@ -1,0 +1,31 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.BhuktaniTaxDeductionViewModel
+@using Planning.Helpers
+
+<div class="newRow">
+    @using (Html.BeginCollectionItem("BhuktaniTaxList"))
+    {
+        <div class="row deletebank">
+            <div class="col-lg-5 col-md-5">
+                <div class="form-group">
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.LabelFor(model => Model.KarkatiId)
+                    @Html.DropDownListFor(model => model.KarkatiId, Planning.Utility.CommonUtility.GetKarkatiList(), "-- छान्नुहोस --", new { @class = "form-control taxVATKarkatiId", @required = "required", @Onchange = "VerifyVatTax(this)" })
+                </div>
+            </div>
+            <div class="col-lg-5 col-md-5">
+                <div class="form-group">
+                    @Html.LabelFor(model => Model.Amount)
+                    @Html.TextBoxFor(model => model.Amount, new { @class = "form-control taxVATAmount", @required = "required", @type = "number", @readonly = "readonly" })
+                    @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="btn-delete col-lg-1 col-md-1">
+                <br />
+                <button type="button" onclick="RemoveRow(this)" class="btn btn-danger btn-sm"><span class='fa fa-trash-o fa-1x'></span></button>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+
+    }
+
+</div>

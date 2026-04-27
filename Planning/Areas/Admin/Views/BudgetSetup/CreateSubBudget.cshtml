@@ -1,0 +1,73 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Sub_Budget_SetupViewModel
+
+@{
+    ViewBag.Title = "Create Sub Budget";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">उप बजेट  राख्नुहोस</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+    @*<div class="row">
+        <div class="col-lg-8">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = " " }))
+            {
+                @Html.ValidationSummary()
+                @Html.Partial("SubBudget_Add");
+            }
+        </div>
+    </div>*@
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">उप बजेट राख्नुहोस </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+                                @Html.Partial("SubBudget_Add")
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+
+
+
+
+
+
+
+

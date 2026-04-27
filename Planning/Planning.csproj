@@ -1,0 +1,2473 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.3.2.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.3.2.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{63A3A97E-3CF4-41D5-A43C-EC64251B7D97}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Planning</RootNamespace>
+    <AssemblyName>Planning</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>3.2</TypeScriptToolsVersion>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EPPlus, Version=6.1.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.1.2\lib\net35\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net35\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net35\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.Core, Version=1.8.12.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.Core.1.8.12\lib\net451\Hangfire.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.SqlServer, Version=1.8.12.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.SqlServer.1.8.12\lib\net451\Hangfire.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Mvc.Expressions, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Web.Mvc.Expressions.1.0.6\lib\System.Web.Mvc.Expressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin">
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AnuSuchiController\AnuSuchiController.cs" />
+    <Compile Include="Areas\Admin\Controllers\BhuktaniController\BhuktaniController.cs" />
+    <Compile Include="Areas\Admin\Controllers\BudgectAllocationController.cs" />
+    <Compile Include="Areas\Admin\Controllers\BudgetEntryController\BudgetEntryController.cs" />
+    <Compile Include="Areas\Admin\Controllers\CommonAjaxController.cs" />
+    <Compile Include="Areas\Admin\Controllers\CompanyController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\BankGuaranteeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\BankSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\BidSecurityController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ConsultantController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ContractBhuktaniController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ContractController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ContractReportController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\DocumentController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\EmployeeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\InsuranceController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\MeetingController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\PostController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ProjectConstructionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ProjectGeneralDetailsController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ReportController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\SmsEmailController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\ThekkaTypeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ContractManagementController\YojanaController.cs" />
+    <Compile Include="Areas\Admin\Controllers\CopyRightController.cs" />
+    <Compile Include="Areas\Admin\Controllers\FundTransferController.cs" />
+    <Compile Include="Areas\Admin\Controllers\HomeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\KharchaEntryController\KharchaEntryController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NewSetupController\BudgetUpasirshakController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NewSetupController\BudgetUpasirshakDetailController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NewSetupController\KaryanawanController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NewSetupController\OfficeSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\NewSetupController\ParimanController.cs" />
+    <Compile Include="Areas\Admin\Controllers\OrganizationHeaderController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PaymentRecordController\PaymentRecordController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PIUReportController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PIU_PUDBCController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PlanningEntryController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ProjectHistoryController.cs" />
+    <Compile Include="Areas\Admin\Controllers\RoleAuthController\ActionRecordsController.cs" />
+    <Compile Include="Areas\Admin\Controllers\RoleAuthController\ActionRoleRecordsController.cs" />
+    <Compile Include="Areas\Admin\Controllers\RoleAuthController\ControllerRecordsController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\AdditionalSourceController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\AnumanitAayeSourceController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\BeneficiariesGroupSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\BudgetSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\DistrictSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\EthinicSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\ExecuterSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\FiscalYearRecordsController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\KarkatiSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\KaryakramSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\KriyakalapSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\MunicipalitySetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\MunicipalityTypeSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\NirwachanChetraSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\OrganizationTypeSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\Organization_BankController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\Organization_Detail_SetUpController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\PaymentTypeSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\PlanningSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\ProjectContractBasicInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\ProjectContractFinancialController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\ProjectSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\ProjectTechnicalController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\RinAnudanSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SartaNisartaSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\Shratha_SetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SouceSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SourceSubTypeSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SourceTypeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\StateSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SubBudgetSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\SubWorkAreaSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\TargetGroupSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\UnitIkaiSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\WardSetupByNagarPalikaController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\WardSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\WorkAreaSetupController.cs" />
+    <Compile Include="Areas\Admin\Models\AnuSuchiViewModel\AnuSuchiViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\BhuktaniViewModel\BhuktaniViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\BidSecurityViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\BudgetEntryViewModel\BudgetEntryViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\BankGuaranteeViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\ConsultantViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\ContractBhuktaniViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\ContractViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\DocumentViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\InsuranceViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\MeetingViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\ProjectGeneralDetailsViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\ReportViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\SmsEmailViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\VariationViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ContractManagementViewModel\YojanaSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\CopyRightViewModelscs.cs" />
+    <Compile Include="Areas\Admin\Models\ForChartVM.cs" />
+    <Compile Include="Areas\Admin\Models\FundTransferViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\KharchaEntryViewModel\KharchaEntryViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\NewSetupViewModel\BudgetUpasirshakViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\NewSetupViewModel\KaryanawanViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\NewSetupViewModel\OfficeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\NewSetupViewModel\ParimanViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\OrganizationHeaderViewModel\OrganizationHeaderViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PaginationViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PasswordChangeViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PaymentRecordViewModel\PaymentRecordViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PIU_PUDBCViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PlaningEntryViewModel\PlanningEntryViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ProjectsSetupViewModel\ProjectsSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\RoleAuthViewModel\ControllerRecordsViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\Additional_SourceViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\AnumanitAayeSourceViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\BeneficiariesGroupSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\BudgetSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\CompanyViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\DistrictSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\EthinicSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ExecuterSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\FiscalYearRecordsSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\KarkatiViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\KaryakramSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\KriyakalapSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\MunicipalitySetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\MunicipalityTypeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\NirwachanChetraSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\OrganizationTypeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\Organization_Detail_SetUpViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\Organization_Member_DetailViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\Orgination_Bank_DetailsViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\PaymentTypeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\PlanningSetupForCsvViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\PlanningSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ProjectContractBasicInfoViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ProjectContractFinancialViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ProjectSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ProjectTechnicalKriyakalapViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ProjectTechnicalViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\RinAnudanSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\SartaNisartaSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\ShrathaViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\SourceSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\SourceSubTypeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\SourceTypeSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\StateSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\SubWorkAreaSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\Sub_Budget_SetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\TargetGroupSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\UnitIkaiSetupModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\WardSetupByNagarpalikaViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\WardSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\WorkAreaSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\TriyougaNagarpalikaViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UsersCreatedByAdmin.cs" />
+    <Compile Include="Areas\Admin\Providers\AnuSuchiProvider\AnuSuchiProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\BhuktaniProvider\BhuktaniProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\BudgetEntryProvider\BudgetAllocationProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\BudgetEntryProvider\BudgetEntryProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\BankGuaranteeProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\BidSecurityProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ConsultantProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ContractBhuktaniProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ContractProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\DocumentProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\EmployeeProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\InsuranceProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\MeetingProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ProjectConstructionDetailsProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ProjectGeneralDetailsProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\ProjectHistoryProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\SmsEmailProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ContractManagementProvider\YojanaSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\FundTransferProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\KharchaEntryProvider\KharchaEntryProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\NewSetupProvider\BudgetUpasirshakProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\NewSetupProvider\KaryanawanProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\NewSetupProvider\OfficeSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\NewSetupProvider\ParimanProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\PaymentRecordProvider\PaymentRecordProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\PIU_PUDBCProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\PlanningEntryProvider\PlanningEntryProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\ProjectsSetupProvider\ProjectsSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\RoleAuthProvider\ActionRecordsProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\RoleAuthProvider\ActionRoleRecordsProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\RoleAuthProvider\ControllerProviders.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\Additional_SourceProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\AnumanitAayeSourceProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\BeneficiariesGroupSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\BudgetSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\CompanyProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\DistrictSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\EthinicSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ExecuterSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\FiscalYearRecordsProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\Karkati_setup_Provider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\KaryakramSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\KriyakalapSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\MunicipalitySetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\MunicipalityTypeSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\NirwachanChetraSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\OrganizationTypeSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\Organization_Bank_Provider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\Organization_Detail_SetUpProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\Organization_Member_DetailProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\PaymentTypeSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\PlanningSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ProjectContractBasicInfoProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ProjectContractFinancialProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ProjectSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ProjectTechnicalKriyakalapProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ProjectTechnicalProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\RinAnudanSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\SartaNisartaSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\ShrathaSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\SourceSubTypeSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\StateSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\SubWorkAreaSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\TargetGroupSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\UnitIkaiSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\WardSetupByNagarpalikaProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\WardSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\WorkAreaSetupProvider.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ControllerActionController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\DepartmentSetupController.cs" />
+    <Compile Include="Areas\Admin\Controllers\SetupControllers\DepartmentUnitSetupController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Areas\Admin\Views\AccountViewModels.cs" />
+    <Compile Include="Helpers\CSVImportcs.cs" />
+    <Compile Include="Helpers\Helper.cs" />
+    <Compile Include="Helpers\HtmlModelBindingHelperExtensions.cs" />
+    <Compile Include="Helpers\HttpParamActionAttribute.cs" />
+    <Compile Include="Helpers\LoginTempHelper.cs" />
+    <Compile Include="Helpers\MenuHelper.cs" />
+    <Compile Include="Models\ControllerActionName.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\DepartmentSetupViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\SetupViewModel\DepartmentUnitSetupViewModel.cs" />
+    <Compile Include="Planning.Entities\Action_Records.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Action_Roles_Records.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Additional_Source.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Anumanit_Aaye_Source.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\AspNetRole.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\AspNetUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\AspNetUserClaim.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\AspNetUserLogin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BankGuarantee.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Bank_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Beneficiaries_Group_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BgType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Bhuktani.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BhuktaniBankDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BhuktaniDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BhuktaniDocument.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BhuktaniTaxDeduction.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BidSecurity.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BidSecurityConsultant.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BodharthForReport.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BudgetAllocation.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BudgetUpasirshak.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\BudgetUpasirshakDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Budget_Entry.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Budget_Entry_Source_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Budget_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\CompanyDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Consultant.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Contract.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ContractBhuktani.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ContractConsultant.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ContractDoc.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ContractEmployee.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ContractThapDate.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Controller_Records.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\C__MigrationHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\DateConversion_TblNepaliCalender.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Demand_NoDemand.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Department_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Department_Unit_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\District.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\District_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Document.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\DocumentType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\DPRFile.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Employee.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Ethnic_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Executer_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\FiscalYearRecord.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\FundTransfer_Budget.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\FundTransfer_Kharcha.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Insurance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\JointVenture.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Karkati.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Karyakram_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Karyanawan.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Kharcha_Entry.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Kharcha_Entry_Source_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Kriyakalap_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\LegalComplaint.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Loan_Grant.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Meeting.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Milestone.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\MunicipalityType_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Municipality_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Nirwachan_Chetra_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\OfficeAddress.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\OfficeSetup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\OfficeUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Organiation_Type_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Organization_Detail_SetUp.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Organization_Header_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Organization_Member_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Organization_Upabhokta_Member_List.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Orgination_Bank_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Palika.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Payment_Record.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Payment_Record_Source_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Payment_Type_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\PIU_PUDBC.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\PIU_PUDBC_Kramgat.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\PIU_PUDBC_New_Karyakarm.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\PlaningEntry_karkat.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\PlanningEntryDate.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Acceptance_BausiNo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Beneficiaries_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Budget_Acceptance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Budget_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Contract_Financial_Source_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Kriyakalap_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Nirwachan_Chetra_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Shratha.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Source_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_Ward_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Entry_WastugatAnudanDetails.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_ExtendedDate.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Planning_Source_Approval.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Post.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Pratibadhta.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Priman.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectConstructionDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectEntry.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectEntry_SharthaMemberDeatail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectGeneralDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ProjectType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Additional_source.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Contract_BasicInfo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Contract_Financial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Technical.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Project_Technical_Karyakram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Shratha_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Source_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Source_Sub_Type.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Source_Type_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\State.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\State_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Sub_Budget_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Sub_Work_Area_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Target_Group_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\ThekkaType.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Unit_Ikai_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\UserExtraInfo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\VariationDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\WardUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Ward_Setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\WorkAreaWiseBudgetAllocation.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\Work_Area_setup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\YojanaSetup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.Entities\YojanaShrot.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\DepartmentSetupProvider.cs" />
+    <Compile Include="Areas\Admin\Providers\SetupProviders\DepartmentUnitSetupProvider.cs" />
+    <Compile Include="RoleBaseAuth\DynamicRoleAuthorizeAttribute.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="Utility\CommonUtility.cs" />
+    <Compile Include="Utility\NepaliEnglishNumber.cs" />
+    <Compile Include="Utility\NumericToText.cs" />
+    <Compile Include="Utility\Sms.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Admin\Views\ExecuterSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ExecuterSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ExecuterSetup\Executer_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\ExecuterSetup\Index.cshtml" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\adapters\jquery.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\build-config.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\ckeditor.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\config.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\contents.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\af.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ar.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\az.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\bg.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\bn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\bs.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\cs.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\cy.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\da.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\de-ch.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\de.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\el.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\en-au.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\en-ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\en-gb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\en.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\eo.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\es-mx.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\es.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\et.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\eu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\fa.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\fi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\fo.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\fr-ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\fr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\gl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\gu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\he.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\hi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\hr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\hu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\id.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\is.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\it.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ja.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ka.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\km.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ko.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ku.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\lt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\lv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\mk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\mn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ms.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\nb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\nl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\no.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\oc.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\pl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\pt-br.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\pt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ro.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ru.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\si.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sq.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sr-latn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\sv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\th.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\tr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\tt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\ug.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\uk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\vi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\zh-cn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\lang\zh.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\az.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\de-ch.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\en-au.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\es-mx.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\eu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\fo.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\oc.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\about\dialogs\about.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\clipboard\dialogs\paste.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\icons.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\icons_hidpi.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\image\dialogs\image.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\image\images\noimage.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\link\dialogs\link.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\link\images\anchor.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\magicline\images\icon.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\dialogs\dialog.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\skins\moono-lisa\scayt.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\az.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\de-ch.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\en-au.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\en-ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\es-mx.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\eu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ko.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\oc.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ro.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\tableselection\styles\tableselection.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\table\dialogs\table.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\widget\images\handle.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\skins\moono-lisa\wsc.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\css\samples.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\github-top.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\header-bg.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\header-separator.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\logo.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\logo.svg" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\img\navigation-tip.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\index.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\js\sample.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\js\sf.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\ajax.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\api.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\appendto.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\assets\inlineall\logo.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\assets\outputxhtml\outputxhtml.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\assets\sample.jpg" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\assets\uilanguages\languages.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\datafiltering.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\dialog\assets\my_dialog.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\dialog\dialog.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\divreplace.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\enterkey\enterkey.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.swf" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\htmlwriter\assets\outputforflash\swfobject.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\htmlwriter\outputforflash.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\htmlwriter\outputhtml.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\index.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\inlineall.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\inlinebycode.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\inlinetextarea.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\jquery.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\magicline\magicline.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\readonly.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\replacebyclass.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\replacebycode.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\sample.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\sample.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\tabindex.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\toolbar\toolbar.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\uicolor.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\uilanguages.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\wysiwygarea\fullpage.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\xhtmlstyle.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\css\fontello.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\fontello.svg" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\LICENSE.txt" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\index.html" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\js\abstracttoolbarmodifier.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\js\fulltoolbareditor.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\js\toolbarmodifier.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\js\toolbartextmodifier.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\javascript.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\neo.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.js" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\dialog.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\dialog_ie.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\dialog_ie8.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\dialog_iequirks.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\editor.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\editor_gecko.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\editor_ie.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\editor_ie8.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\editor_iequirks.css" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\icons.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\icons_hidpi.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\arrow.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\close.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\hidpi\close.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\hidpi\lock-open.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\hidpi\lock.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\hidpi\refresh.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\lock-open.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\lock.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\refresh.png" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\images\spinner.gif" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\styles.js" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\endless-skin.css" />
+    <Content Include="Content\endless.min.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\jsTree\docs.css" />
+    <Content Include="Content\jsTree\themes\default-dark\32px.png" />
+    <Content Include="Content\jsTree\themes\default-dark\40px.png" />
+    <Content Include="Content\jsTree\themes\default-dark\style.css" />
+    <Content Include="Content\jsTree\themes\default-dark\style.min.css" />
+    <Content Include="Content\jsTree\themes\default-dark\throbber.gif" />
+    <Content Include="Content\jsTree\themes\default\32px.png" />
+    <Content Include="Content\jsTree\themes\default\40px.png" />
+    <Content Include="Content\jsTree\themes\default\style.css" />
+    <Content Include="Content\jsTree\themes\default\style.min.css" />
+    <Content Include="Content\jsTree\themes\default\throbber.gif" />
+    <Content Include="Content\pace.css" />
+    <Content Include="Content\printcss.css" />
+    <Content Include="Content\simplePagination.css" />
+    <Content Include="Content\tabcss.css" />
+    <Content Include="Content\yGmrlyg.jpg" />
+    <Content Include="ContractDocuments\20190228_140437.gif" />
+    <Content Include="ContractDocuments\2022-05-05.png" />
+    <Content Include="ContractDocuments\download.jpg" />
+    <Content Include="ContractDocuments\IMG-20230409-WA0000.jpg" />
+    <Content Include="ContractDocuments\ketuke.jpg" />
+    <Content Include="ContractDocuments\Screenshot %281%29.png" />
+    <Content Include="ContractDocuments\Screenshot %282%29.png" />
+    <Content Include="ContractDocuments\screenshot-cattendance.meropalika.com-2023.04.24-09_11_57.png" />
+    <Content Include="ContractDocuments\screenshot-cattendance.meropalika.com-2023.04.24-09_14_53.png" />
+    <Content Include="ContractDocuments\screenshot-payroll.meropalika.com-2023.04.24-15_38_52.png" />
+    <Content Include="ContractDocuments\unnamed.jpg" />
+    <Content Include="ContractDocuments\White Gold Minimalist The Wedding Invitation.png" />
+    <Content Include="ContractDocuments\तलब बनाउने.png" />
+    <Content Include="ContractDocuments\तलब.png" />
+    <Content Include="css\animation.css" />
+    <Content Include="css\bootstrap-theme.css" />
+    <Content Include="css\bootstrap-theme.min.css" />
+    <Content Include="css\bootstrap.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\Fl\css\bootstrap-reset.css" />
+    <Content Include="css\Fl\css\bootstrap.min.css" />
+    <Content Include="css\Fl\css\gallery.css" />
+    <Content Include="css\Fl\css\image-crop.css" />
+    <Content Include="css\Fl\css\invoice-print.css" />
+    <Content Include="css\Fl\css\jquery.steps.css" />
+    <Content Include="css\Fl\css\owl.carousel.css" />
+    <Content Include="css\Fl\css\slidebars.css" />
+    <Content Include="css\Fl\css\soon.css" />
+    <Content Include="css\Fl\css\style-responsive.css" />
+    <Content Include="css\Fl\css\style.css" />
+    <Content Include="css\Fl\css\table-responsive.css" />
+    <Content Include="css\Fl\css\tasks.css" />
+    <Content Include="css\Fl\css\yamm.css" />
+    <Content Include="css\Fl\js\advanced-form-components.js" />
+    <Content Include="css\Fl\js\all-chartjs.js" />
+    <Content Include="css\Fl\js\bootstrap-switch.js" />
+    <Content Include="css\Fl\js\bootstrap-validator.min.js" />
+    <Content Include="css\Fl\js\bootstrap.bundle.min.js" />
+    <Content Include="css\Fl\js\common-scripts.js" />
+    <Content Include="css\Fl\js\count.js" />
+    <Content Include="css\Fl\js\draggable-portlet.js" />
+    <Content Include="css\Fl\js\dynamic_table_init.js" />
+    <Content Include="css\Fl\js\easy-pie-chart.js" />
+    <Content Include="css\Fl\js\external-dragging-calendar.js" />
+    <Content Include="css\Fl\js\flot-chart.js" />
+    <Content Include="css\Fl\js\form-component.js" />
+    <Content Include="css\Fl\js\form-image-crop.js" />
+    <Content Include="css\Fl\js\form-validation-script.js" />
+    <Content Include="css\Fl\js\ga.js" />
+    <Content Include="css\Fl\js\gmaps-scripts.js" />
+    <Content Include="css\Fl\js\gmaps.js" />
+    <Content Include="css\Fl\js\gritter.js" />
+    <Content Include="css\Fl\js\hover-dropdown.js" />
+    <Content Include="css\Fl\js\jquery-migrate.js" />
+    <Content Include="css\Fl\js\jquery-ui-1.9.2.custom.min.js" />
+    <Content Include="css\Fl\js\jquery-ui.min.js" />
+    <Content Include="css\Fl\js\jquery.customSelect.min.js" />
+    <Content Include="css\Fl\js\jquery.dcjqaccordion.2.7.js" />
+    <Content Include="css\Fl\js\jquery.js" />
+    <Content Include="css\Fl\js\jquery.nicescroll.js" />
+    <Content Include="css\Fl\js\jquery.pulsate.min.js" />
+    <Content Include="css\Fl\js\jquery.scrollTo.min.js" />
+    <Content Include="css\Fl\js\jquery.sparkline.js" />
+    <Content Include="css\Fl\js\jquery.steps.min.js" />
+    <Content Include="css\Fl\js\jquery.stepy.js" />
+    <Content Include="css\Fl\js\jquery.tagsinput.js" />
+    <Content Include="css\Fl\js\jquery.ui.touch-punch.min.js" />
+    <Content Include="css\Fl\js\jquery.validate.min.js" />
+    <Content Include="css\Fl\js\modernizr.custom.js" />
+    <Content Include="css\Fl\js\morris-script.js" />
+    <Content Include="css\Fl\js\nestable.js" />
+    <Content Include="css\Fl\js\owl.carousel.js" />
+    <Content Include="css\Fl\js\pickers\init-color-picker.js" />
+    <Content Include="css\Fl\js\pickers\init-date-picker.js" />
+    <Content Include="css\Fl\js\pickers\init-datetime-picker.js" />
+    <Content Include="css\Fl\js\pulstate.js" />
+    <Content Include="css\Fl\js\respond.min.js" />
+    <Content Include="css\Fl\js\slidebars.min.js" />
+    <Content Include="css\Fl\js\sliders.js" />
+    <Content Include="css\Fl\js\soon\custom.js" />
+    <Content Include="css\Fl\js\soon\plugins.js" />
+    <Content Include="css\Fl\js\sparkline-chart.js" />
+    <Content Include="css\Fl\js\tasks.js" />
+    <Content Include="css\Fl\js\toucheffects.js" />
+    <Content Include="css\Fl\js\tree.js" />
+    <Content Include="css\TreeCss\tree.css" />
+    <Content Include="css\TreeCss\style.css" />
+    <Content Include="css\custom.css" />
+    <Content Include="css\customForm.css" />
+    <Content Include="css\datepicker.css" />
+    <Content Include="css\jquery.datetimepicker.css" />
+    <Content Include="css\owl.carousel.min.css" />
+    <Content Include="css\responsive.css" />
+    <Content Include="css\select2.css" />
+    <Content Include="css\softechMenu.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\kokilab.png" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Helpers\InputMaskHelper.js" />
+    <Content Include="Helpers\select2.css" />
+    <Content Include="Helpers\uni.js" />
+    <Content Include="Helpers\UnicodeMgr.js" />
+    <Content Include="Helpers\unicode_mgr.js" />
+    <Content Include="img\carousal1.jpeg" />
+    <Content Include="img\carousal2.jpeg" />
+    <Content Include="img\carousal3.jpeg" />
+    <Content Include="img\carousal4.jpeg" />
+    <Content Include="img\carousal5.jpeg" />
+    <Content Include="img\carousal6.jpeg" />
+    <Content Include="img\carousal7.jpeg" />
+    <Content Include="img\carousal8.jpeg" />
+    <Content Include="img\FB_IMG_1591922305732.jpg" />
+    <Content Include="img\gov-logo.png" />
+    <Content Include="img\IMG_0395.jpg" />
+    <Content Include="img\IMG_0511.jpg" />
+    <Content Include="img\IMG_0876.jpg" />
+    <Content Include="img\letter-head-eng-ori.png" />
+    <Content Include="img\letter-head-eng.png" />
+    <Content Include="img\nepal.gif" />
+    <Content Include="jQuery.print-master\demo\css\normalize.min.css" />
+    <Content Include="jQuery.print-master\demo\index.html" />
+    <Content Include="jQuery.print-master\demo\js\vendor\html5-3.6-respond-1.1.0.min.js" />
+    <Content Include="jQuery.print-master\dist\jQuery.print.min.js" />
+    <Content Include="jQuery.print-master\jQuery.print.js" />
+    <Content Include="js\Chart.min.js" />
+    <Content Include="js\charts-custom.js" />
+    <Content Include="js\charts-home.js" />
+    <Content Include="js\jquery.js" />
+    <Content Include="js\TreeJs\tree.js" />
+    <Content Include="NepaliDatePicker\nepali.datepicker.v3.7.min.css" />
+    <Content Include="NepaliDatePicker\nepali.datepicker.v3.7.min.js" />
+    <Content Include="Planning.Entities\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Planning.Entities\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\jeditable.js" />
+    <Content Include="Scripts\jquery.simplePagination.js" />
+    <Content Include="MDB-Free_4.7.3\css\addons\datatables-select.css" />
+    <Content Include="MDB-Free_4.7.3\css\addons\datatables-select.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\addons\datatables.css" />
+    <Content Include="MDB-Free_4.7.3\css\addons\datatables.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\addons\directives.css" />
+    <Content Include="MDB-Free_4.7.3\css\addons\directives.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\bootstrap.css" />
+    <Content Include="MDB-Free_4.7.3\css\bootstrap.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\mdb.css" />
+    <Content Include="MDB-Free_4.7.3\css\mdb.lite.css" />
+    <Content Include="MDB-Free_4.7.3\css\mdb.lite.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\mdb.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\modules\animations-extended.css" />
+    <Content Include="MDB-Free_4.7.3\css\modules\animations-extended.min.css" />
+    <Content Include="MDB-Free_4.7.3\css\style.css" />
+    <Content Include="MDB-Free_4.7.3\css\style.min.css" />
+    <Content Include="MDB-Free_4.7.3\img\lightbox\default-skin.png" />
+    <Content Include="MDB-Free_4.7.3\img\lightbox\default-skin.svg" />
+    <Content Include="MDB-Free_4.7.3\img\lightbox\preloader.gif" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\01.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\02.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\03.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\04.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\05.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\06.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\07.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\08.png" />
+    <Content Include="MDB-Free_4.7.3\img\overlays\09.png" />
+    <Content Include="MDB-Free_4.7.3\img\svg\arrow_left.svg" />
+    <Content Include="MDB-Free_4.7.3\img\svg\arrow_right.svg" />
+    <Content Include="MDB-Free_4.7.3\index.html" />
+    <Content Include="MDB-Free_4.7.3\js\addons\datatables-select.js" />
+    <Content Include="MDB-Free_4.7.3\js\addons\datatables-select.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\addons\datatables.js" />
+    <Content Include="MDB-Free_4.7.3\js\addons\datatables.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\bootstrap.js" />
+    <Content Include="MDB-Free_4.7.3\js\bootstrap.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\jquery-3.3.1.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\mdb.js" />
+    <Content Include="MDB-Free_4.7.3\js\mdb.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\chart.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\default-file-input.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\enhanced-modals.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\forms-free.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\jquery.easing.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\scrolling-navbar.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\velocity.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\velocity.min.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\waves.js" />
+    <Content Include="MDB-Free_4.7.3\js\modules\wow.js" />
+    <Content Include="MDB-Free_4.7.3\js\popper.min.js" />
+    <Content Include="MDB-Free_4.7.3\README.txt" />
+    <Content Include="nepali.datepicker.v2.1\images\ndp_bg_wave.png" />
+    <Content Include="nepali.datepicker.v2.1\images\ndp_buttons.png" />
+    <Content Include="nepali.datepicker.v2.1\images\ndp_date_bg.png" />
+    <Content Include="nepali.datepicker.v2.1\index.html" />
+    <Content Include="nepali.datepicker.v2.1\js\jquery.js" />
+    <Content Include="nepali.datepicker.v2.1\nepali.datepicker.v2.1.min.css" />
+    <Content Include="nepali.datepicker.v2.1\nepali.datepicker.v2.1.min.js" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap-theme.css" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap-theme.min.css" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap.css" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap.min.css" />
+    <Content Include="nepali.datepicker.v2.2\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="nepali.datepicker.v2.2\images\ndp_bg_wave.png" />
+    <Content Include="nepali.datepicker.v2.2\images\ndp_buttons.png" />
+    <Content Include="nepali.datepicker.v2.2\images\ndp_date_bg.png" />
+    <Content Include="nepali.datepicker.v2.2\index.html" />
+    <Content Include="nepali.datepicker.v2.2\js\bootstrap.js" />
+    <Content Include="nepali.datepicker.v2.2\js\bootstrap.min.js" />
+    <Content Include="nepali.datepicker.v2.2\js\jquery-2.1.0.min.js" />
+    <Content Include="nepali.datepicker.v2.2\js\jquery.js" />
+    <Content Include="nepali.datepicker.v2.2\nepali.datepicker.v2.2.min.css" />
+    <Content Include="nepali.datepicker.v2.2\nepali.datepicker.v2.2.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentUnitSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentUnitSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentUnitSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_leftMenu.cshtml" />
+    <Content Include="css\bootstrap-theme.css.map" />
+    <Content Include="css\bootstrap-theme.min.css.map" />
+    <Content Include="css\bootstrap.css.map" />
+    <Content Include="css\bootstrap.min.css.map" />
+    <Content Include="Areas\Admin\Views\DepartmentSetup\Department_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentUnitSetup\DepartmentUnit_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\FiscalYearRecords\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\FiscalYearRecords\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\FiscalYearRecords\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\FiscalYearRecords\FiscalYearRecord_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\NirwachanChetraSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\NirwachanChetraSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\NirwachanChetraSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\NirwachanChetraSetup\NirwachanChetra_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationTypeSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationTypeSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationTypeSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationTypeSetup\OrganizationType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\DistrictSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\DistrictSetup\District_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\DistrictSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\DistrictSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalitySetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalitySetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalitySetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalitySetup\Municipality_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalityTypeSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalityTypeSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalityTypeSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\MunicipalityTypeSetup\MunicipalityType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\StateSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\StateSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\StateSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\StateSetup\State_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetup\Ward_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\KaryakramSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\KaryakramSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\KaryakramSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\KaryakramSetup\Karyakram_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\KriyakalapSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\KriyakalapSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\KriyakalapSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\KriyakalapSetup\Kriyakalap_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningSetup\Planning_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectSetup\Project_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\WorkAreaSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\WorkAreaSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\WorkAreaSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\WorkAreaSetup\WorkArea_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentTypeSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentTypeSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentTypeSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentTypeSetup\PaymentType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\TargetGroupSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TargetGroupSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TargetGroupSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TargetGroupSetup\TargetGroup_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\UnitIkaiSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UnitIkaiSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UnitIkaiSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UnitIkaiSetup\UnitIkaiSetup_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\BudgetIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\budget_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\CreateBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\CreateSetupType.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\CreateSubBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\EditBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\EditSourceType.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\EditSubBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\SetupTypeIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\sourceType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\source_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\SubBudgetIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\SubBudget_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\EthinicSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\EthinicSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\EthinicSetup\ethnic_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\EthinicSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BeneficiariesGroupSetup\BeneficiariesGroup_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BeneficiariesGroupSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BeneficiariesGroupSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\BeneficiariesGroupSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntry_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\GetWardListFromMunicipalityId.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractBasicInfo\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractBasicInfo\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractBasicInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractBasicInfo\ProjectContractBasicInfo_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractFinancial\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractFinancial\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractFinancial\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectContractFinancial\ProjectContractFinancial_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectTechnical\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectTechnical\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectTechnical\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectTechnical\ProjectTechnical_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\CreateOrganization_Detail.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\EditOrganizationDetail.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\Organization_Detail_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSetup\source_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceType\CreateSourceType.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceType\EditSourceType.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceType\SourceTypeIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceType\SourceType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SubBudgetSetup\CreateSubBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\SubBudgetSetup\EditSubBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\SubBudgetSetup\SubBudgetIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\SubBudgetSetup\SubBudget_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\Projects.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_ProjectContractBasicInfo.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_ProjectContractFinancial.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_ProjectContractTechnical.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntryAcceptanceIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntryAcceptance.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntryBudgetAcceptance_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\GetKriyakalapListFromKaryakramId.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_BeneficiariesGroupName.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_Source.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntryReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_LetterForPrint.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Anusuchi8.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Anusuchi1.cshtml" />
+    <Content Include="Areas\Admin\Views\SartaNisartaSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\RinAnudanSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSubTypeSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SartaNisartaSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\RinAnudanSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSubTypeSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\SartaNisartaSetup\SartaNisarta_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\RinAnudanSetup\RinAnudan_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSubTypeSetup\SourceSubType_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SartaNisartaSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\RinAnudanSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSubTypeSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\GetOrganizationDetailsById.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\BudgetEntry_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\_Source.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_BausiList.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\PaymentRecord_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\GetSourceListFromSubBudgetType.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\BudgetEntryReport.cshtml" />
+    <Content Include="Areas\Admin\Views\AnumanitAayeSource\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\AnumanitAayeSource\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\AnumanitAayeSource\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\AnumanitAayeSource\AnumanitAayeSource_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\SubWorkAreaSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\SubWorkAreaSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\SubWorkAreaSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\SubWorkAreaSetup\SubWorkArea_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\KharchaEntry_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\_KharchaSource.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\ResetUserPassword.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\TriyogaNagarpalika.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\TriyogaSamjhauta.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Karyadesh.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_UpabhoktaSamiti.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_UpabhoktaSamitiSadashya.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_NijiChhetra.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi8.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_SecondKista.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_ThirdKista.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_LastKista.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi1.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\_FirstKista.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\_LastKista.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\_SecondKista.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\_ThirdKista.cshtml" />
+    <Content Include="Areas\Admin\Views\PaymentRecord\GetContractFinancial.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi2.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationHeader\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationHeader\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\OrganizationHeader\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetSetup\_BudgetName.cshtml" />
+    <Content Include="Areas\Admin\Views\SubBudgetSetup\_SubBudgetName.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\CreateNewUser.cshtml" />
+    <Content Include="Areas\Admin\Views\SourceSubTypeSetup\AddSubSource.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\_KharchaSourceByBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\KhrachaDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlaningEntrySamjauthaIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlaningDetail.cshtml" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap-theme.css.map" />
+    <Content Include="nepali.datepicker.v2.2\css\bootstrap.css.map" />
+    <Content Include="nepali.datepicker.v2.2\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="nepali.datepicker.v2.2\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="nepali.datepicker.v2.2\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_AddOrganizationDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_newUpabhoktaSamithi.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_newOrganization_Detail_add.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_NewNijiChhetra.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetEntry\_previousAllocatedBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\_AlreadyAlocatedKhrahaEntryList.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_newProjectContractTechnical.cshtml" />
+    <Content Include="Areas\Admin\Views\KarkatiSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\KarkatiSetup\_KarkatiAdd.cshtml" />
+    <Content Include="Areas\Admin\Views\KarkatiSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\KarkatiSetup\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\KharchaEntry\PlaningIDwiseKhracha.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_projectKarkatInfo.cshtml" />
+    <Content Include="Areas\Admin\Views\Shratha_Setup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Shratha_Setup\_shrathaAdd.cshtml" />
+    <Content Include="Areas\Admin\Views\Shratha_Setup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Shratha_Setup\Edit.cshtml" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\CHANGES.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\LICENSE.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\CHANGELOG.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\LICENSE.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\scayt\README.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\LICENSE.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\plugins\wsc\README.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\README.md" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\assets\posteddata.php" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.fla" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\old\sample_posteddata.php" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\config.json" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\fontello.eot" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\fontello.ttf" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\font\fontello.woff" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE" />
+    <Content Include="ckeditor_4.11.1_standard\ckeditor\skins\moono-lisa\readme.md" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Bold.eot" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Bold.ttf" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Bold.woff" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Bold.woff2" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Light.eot" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Light.ttf" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Light.woff" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Light.woff2" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Medium.eot" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Medium.ttf" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Medium.woff" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Medium.woff2" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Regular.eot" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Regular.ttf" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Regular.woff" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Regular.woff2" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Thin.eot" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Thin.ttf" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Thin.woff" />
+    <Content Include="MDB-Free_4.7.3\font\roboto\Roboto-Thin.woff2" />
+    <Content Include="MDB-Free_4.7.3\scss\addons\_datatables-select.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\addons\_datatables.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\addons\_directives.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\bootstrap\_functions.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\bootstrap\_variables.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_colors.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_global.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_helpers.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_masks.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_mixins.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_typography.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_variables.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\core\_waves.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\modules\animations-extended\animations-extended.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\modules\animations-extended\_module.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_animations-basic.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_badges.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_buttons.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_cards.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_carousels.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_depreciated.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_dropdowns.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_footers.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_forms.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_input-group.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_list-group.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_loader.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_modals.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_msc.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_navbars.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_pagination.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_steppers.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_switch.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\free\_tables.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\mdb.lite.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\mdb.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\_custom-skin.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\_custom-styles.scss" />
+    <Content Include="MDB-Free_4.7.3\scss\_custom-variables.scss" />
+    <Content Include="MDB-Free_4.7.3\License.pdf" />
+    <Content Include="MDB-Free_4.7.3\Useful_Resources.pdf" />
+    <Content Include="Areas\Admin\Views\Shratha_Setup\_ShrathaDetail.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_project_ShrathaMemberAdd.cshtml" />
+    <Content Include="Areas\Admin\Views\AdditionalSource\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\AdditionalSource\_addAddionalSource.cshtml" />
+    <Content Include="Areas\Admin\Views\AdditionalSource\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\AdditionalSource\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_project_AdditionalSource.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_detailOrganizations.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_DetailUpabhoktaSamiti.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\_detailOrganizationDetail.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\ProjectsReport.cshtml" />
+    <!-- <<<<<<< HEAD -->
+    <Content Include="Areas\Admin\Views\Projects\_partialReportPlanningEntry.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_partialreport.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\Karyadesh.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi2New.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi2ForAllNew.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi1New.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\KarayadeshIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\SamjahauthaForm.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniCreate.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\AddMore.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniEdit.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\BhuktaniAllReport.cshtml" />
+    <!-- <<<<<<< HEAD -->
+    <!-- ======= -->
+    <Content Include="Areas\Admin\Views\WardSetupByNagarPalika\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetupByNagarPalika\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetupByNagarPalika\Ward_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\WardSetupByNagarPalika\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningSetup\CreateFromCSV.cshtml" />
+    <!-- >>>>>>> 214fc372233dc495fb94288489b9474cc8b1c434 -->
+    <Content Include="Areas\Admin\Views\BudgetEntry\detail.cshtml" />
+    <!-- ======= -->
+    <Content Include="Areas\Admin\Views\Bhuktani\AddBhuktaniBankDetail.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\AddBhuktaniDocument.cshtml" />
+    <!-- >>>>>>> 2690d64aa01cf418eb96d16fb016518948069c51 -->
+    <Content Include="Areas\Admin\Views\AnuSuchi\WardwiseReport.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\_WardwiseReport.cshtml" />
+    <Content Include="jQuery.print-master\bower.json" />
+    <Content Include="jQuery.print-master\CODE_OF_CONDUCT.md" />
+    <Content Include="jQuery.print-master\CONTRIBUTING.md" />
+    <Content Include="jQuery.print-master\ISSUE_TEMPLATE.md" />
+    <Content Include="jQuery.print-master\package.json" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\NagarwiseReport.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\_NagarWiseReportList.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\FischalYearWiseReport.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\_FischalYearWiseReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\_bardigranforward.cshtml" />
+    <Content Include="Areas\Admin\Views\FundTransfer\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\FundTransfer\FundTransfer_Budget.cshtml" />
+    <Content Include="Areas\Admin\Views\FundTransfer\FundTransfer_Kharcha.cshtml" />
+    <Content Include="Areas\Admin\Views\FundTransfer\FundTransfer_Budget_List.cshtml" />
+    <Content Include="Areas\Admin\Views\AnuSuchi\Anusuchi3ForAllNew.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningCompletionIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\TipaniIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_tipani.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_ForFarrakh.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\tipani2.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_Tipani3Maydthap.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_PlanningEndDateExtendForm.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_AddEndDates.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\Tipani4.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_LayoutForMaster.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\MasterSetupMenu.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_leftMenuForMaster.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\SamjhauthaGariPau_Tipani.cshtml" />
+    <!-- <<<<<<< HEAD -->
+    <Content Include="Areas\Admin\Views\Organization_Detail_SetUp\OrganizationDetailDescription.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\LetterFromUpovoktaSamitiBankDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Bank\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Bank\CreateOrganizationBankDetails.cshtml" />
+    <!-- ======= -->
+    <Content Include="Areas\Admin\Views\Shared\_layoutForLogins.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\ChangeUserRole.cshtml" />
+    <Content Include="Areas\Admin\Views\ControllerRecords\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ControllerRecords\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ActionRecords\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ActionRecords\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ActionRoleRecords\Create.cshtml" />
+    <!-- <<<<<<< HEAD -->
+    <Content Include="Areas\Admin\Views\ActionRoleRecords\ActionRecordsRoleWithStatus.cshtml" />
+    <!-- ======= -->
+    <Content Include="Areas\Admin\Views\Organization_Bank\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Organization_Bank\CreateOrganizationBankDetails.cshtml" />
+    <!-- ======= -->
+    <Content Include="Areas\Admin\Views\Shared\_layoutForLogins.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\ChangeUserRole.cshtml" />
+    <Content Include="Areas\Admin\Views\Company\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Company\_addCompany.cshtml" />
+    <Content Include="Areas\Admin\Views\Company\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Company\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\_PlannigInfo.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_layoutForUser.cshtml" />
+    <Content Include="Documents\योजना  प्रबन्द प्रणाली-Manual.pdf" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\_AddPlanningEntryData.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\PlanningEntryDate.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\MahakaliBhuktaniReport.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\MAhakaliTipani4.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\_budgetAllocation_Add.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\WorkAreaWiseBudget.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\BudgetAllocationReport.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgectAllocation\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\SisneLetterFromUpovoktaSamitiBankDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_WastugatAnudanDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Bhuktani\sisneaBhuktaniReport.cshtml" />
+    <Content Include="Areas\Admin\Views\CopyRight\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\CopyRight\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\CopyRight\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\CopyRight\Detail.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\LalJhaRiKaryadesh.cshtml" />
+    <Content Include="Areas\Admin\Views\PlanningEntry\TipaniLalghadi.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetUpasirshak\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetUpasirshak\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\OfficeSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\OfficeSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\_AddKramgat.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\_AddNayaKaryakaram.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\_AddDPRFile.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\DetailNew.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\ExcelUpload.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\DetailKramgat.cshtml" />
+    <Content Include="Areas\Admin\Views\PIUReport\Report.cshtml" />
+    <Content Include="Areas\Admin\Views\Pariman\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Pariman\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\ChaluExcelUpload.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Users.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\NewUserRegister.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\_Admins.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\_Users.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_leftMenu1.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetUpasirshakDetail\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetUpasirshakDetail\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\OfficeSetup\_AddOfficeAddress.cshtml" />
+    <Content Include="Areas\Admin\Views\BudgetUpasirshakDetail\Excel.cshtml" />
+    <Content Include="Areas\Admin\Views\Karyanawan\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Karyanawan\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\AllKaryakaram.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\ListOfKramgatKaryakaram.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\ListOfNayaKaryakaram.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\GetDataFromNotification.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\GetDetailOfPIU_PUDBCFromNotification.cshtml" />
+    <Content Include="Areas\Admin\Views\PIU_PUDBC\AllKaryakaram_BUID.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Projects\_BankGuarantee1.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_BankGuarantee1.cshtml" />
+    <Content Include="Areas\Admin\Views\Milestone\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Milestone\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_Milestone.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_AddLegalComplaint.cshtml" />
+    <Content Include="Areas\Admin\Views\Yojana\CreateYojana.cshtml" />
+    <Content Include="Areas\Admin\Views\Yojana\YojanaIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Meeting\MeetingIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Meeting\CreateMeeting.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\_AddJV.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\CreateConsultant.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectGeneralDetails\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectGeneralDetails\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Document\DocumentTypeIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Document\InsertDocumentType.cshtml" />
+    <Content Include="Areas\Admin\Views\Document\_AddMoreDocument.cshtml" />
+    <Content Include="Areas\Admin\Views\Document\UploadDocument.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\CreateConsultant - Copy.cshtml" />
+    <Content Include="Areas\Admin\Views\ProjectGeneralDetails\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Document\Gallery.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractBhuktani\CreateBhuktani.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractBhuktani\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractBhuktani\BhuktaniDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\_ChartView.cshtml" />
+    <Content Include="Areas\Admin\Views\Yojana\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Consultant\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Insurance\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Insurance\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Report\ContractReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractDetails.cshtml" />
+    <Content Include="Areas\Admin\Views\Report\ReportIndex.cshtml" />
+    <Content Include="Areas\Admin\Views\Insurance\IndexDharauti.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Map.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_TabOnePartialView.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_BankPartial.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_MileStonePartial.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractReport.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractReporttwo.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\NirmanSellBookLog.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\BankJamanatAbhilakhan.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\AayojanaGatAvilakhan.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\KharidSambandhi.cshtml" />
+    <EntityDeploy Include="Planning.Entities\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Planning.Entities\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Areas\Admin\Views\Contract\BisheshagyaSamuhaGathan.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\SamjhautaGarnaAune.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\KaryadeshDiyeko.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\YojanaSamjhautaGarne.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\VhiOhGarnaSambandhit.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\MyadThapGarne.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\MyadThapGariyeko.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\AntimBhuktani.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\DharautiRakamFirta.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\AgrimPeshKhiJamanatFukuwa.cshtml" />
+    <Content Include="Areas\Admin\Views\BankGuarantee\List.cshtml" />
+    <Content Include="Areas\Admin\Views\BankGuarantee\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BidSecurity\List.cshtml" />
+    <Content Include="Areas\Admin\Views\BidSecurity\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Employee\List.cshtml" />
+    <Content Include="Areas\Admin\Views\Employee\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Yojana\_PartialShrot.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractBhuktani\_PartialBhuktaniTax.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\ContractReport.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\NirmanSellBookLog.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\_Header.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\BankJamanatAbhilakhan.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\AayojanaGatAvilakhan.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\KharidSambandhi.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\ContractReporttwo.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\YojanaSamjhautaGarne.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\BisheshagyaSamuhaGathan.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\SamjhautaGarnaAune.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\KaryadeshDiyeko.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\_HeaderWithLogo.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\VhiOhGarnaSambandhit.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\DharautiRakamFirta.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\AgrimPeshKhiJamanatFukuwa.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\MyadThapGarne.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\MyadThapGariyeko.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\AntimBhuktani.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ThapDates.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\InsertThapDate.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\Variations.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\InsertVariation.cshtml" />
+    <Content Include="fonts\kokila.ttf" />
+    <Content Include="fonts\kokilab.ttf" />
+    <Content Include="fonts\kokilabi.ttf" />
+    <Content Include="fonts\kokilai.ttf" />
+    <Content Include="fonts\Kokila Regular.ttf" />
+    <Content Include="Areas\Admin\Views\BankSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\BankSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\BidSecurity\Detail.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_Header.cshtml" />
+    <Content Include="Areas\Admin\Views\BankGuarantee\Detail.cshtml" />
+    <Content Include="Areas\Admin\Views\BankGuarantee\_PartialThapDate.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\_Bodharth.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\_PartialBodharth.cshtml" />
+    <Content Include="Areas\Admin\Views\ThekkaType\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ThekkaType\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ContractReport\BidSecurityAbhilekh.cshtml" />
+    <Content Include="Areas\Admin\Views\Post\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Post\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\UpdateUser.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractDocs.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\InsertContractDocs.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\ContractBhukataniReportByType.cshtml" />
+    <Content Include="Areas\Admin\Views\Contract\_HeaderWithLogo.cshtml" />
+    <None Include="Scripts\nepal-municipalities.json" />
+    <!-- >>>>>>> origin/merge-9-10 -->
+    <!-- >>>>>>> 6ba84e3f62e87253d4f578c82be481e4481192e5 -->
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile2.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile3.pubxml" />
+    <None Include="Properties\PublishProfiles\Planning Aug 15 2018.pubxml" />
+    <None Include="Properties\PublishProfiles\Planning Nov 21 2018.pubxml" />
+    <None Include="Properties\PublishProfiles\Planning Sep 6 2018.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\endless.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery-3.1.0.min.js" />
+    <Content Include="Scripts\jquery-ui.min.js" />
+    <Content Include="Scripts\jquery.cookie.min.js" />
+    <Content Include="Scripts\jquery.maskedinput.js" />
+    <Content Include="Scripts\jquery.popupoverlay.min.js" />
+    <Content Include="Scripts\jquery.slimscroll.min.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\mapOfLeaflet.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\modernizr.min.js" />
+    <Content Include="Scripts\pace.min.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\select2.js" />
+    <!-- <<<<<<< HEAD -->
+    <Content Include="Scripts\_references.js" />
+    <Content Include="select2-4.0.6-rc.1\.gitignore" />
+    <Content Include="select2-4.0.6-rc.1\dist\css\select2.css" />
+    <Content Include="select2-4.0.6-rc.1\dist\css\select2.min.css" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\af.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ar.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\az.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\bg.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\bs.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ca.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\cs.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\da.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\de.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\dsb.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\el.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\en.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\es.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\et.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\eu.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\fa.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\fi.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\fr.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\gl.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\he.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\hi.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\hr.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\hsb.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\hu.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\hy.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\id.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\is.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\it.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ja.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\km.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ko.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\lt.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\lv.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\mk.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ms.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\nb.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\nl.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\pl.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ps.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\pt-BR.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\pt.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ro.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\ru.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\sk.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\sl.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\sr-Cyrl.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\sr.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\sv.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\th.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\tk.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\tr.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\uk.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\vi.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\zh-CN.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\i18n\zh-TW.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\select2.full.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\select2.full.min.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\select2.js" />
+    <Content Include="select2-4.0.6-rc.1\dist\js\select2.min.js" />
+    <Content Include="select2-4.0.6-rc.1\docs\announcements-4.0.html" />
+    <Content Include="select2-4.0.6-rc.1\docs\community.html" />
+    <Content Include="select2-4.0.6-rc.1\docs\examples.html" />
+    <Content Include="select2-4.0.6-rc.1\docs\index.html" />
+    <Content Include="select2-4.0.6-rc.1\docs\options-old.html" />
+    <Content Include="select2-4.0.6-rc.1\docs\options.html" />
+    <Content Include="select2-4.0.6-rc.1\Gruntfile.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\banner.end.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\banner.start.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\jquery.mousewheel.shim.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\jquery.select2.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\jquery.shim.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\containerCss.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\dropdownCss.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\initSelection.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\inputData.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\matcher.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\query.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\compat\utils.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\core.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\ajax.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\array.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\base.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\maximumInputLength.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\maximumSelectionLength.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\minimumInputLength.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\select.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\tags.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\data\tokenizer.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\defaults.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\diacritics.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\attachBody.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\attachContainer.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\closeOnSelect.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\hidePlaceholder.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\infiniteScroll.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\minimumResultsForSearch.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\search.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\selectOnClose.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\dropdown\stopPropagation.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\af.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ar.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\az.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\bg.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\bs.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ca.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\cs.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\da.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\de.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\dsb.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\el.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\en.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\es.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\et.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\eu.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\fa.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\fi.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\fr.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\gl.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\he.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\hi.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\hr.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\hsb.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\hu.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\hy.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\id.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\is.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\it.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ja.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\km.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ko.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\lt.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\lv.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\mk.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ms.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\nb.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\nl.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\pl.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ps.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\pt-BR.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\pt.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ro.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\ru.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\sk.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\sl.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\sr-Cyrl.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\sr.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\sv.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\th.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\tk.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\tr.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\uk.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\vi.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\zh-CN.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\i18n\zh-TW.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\keys.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\options.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\results.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\allowClear.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\base.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\clickMask.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\eventRelay.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\multiple.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\placeholder.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\search.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\single.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\selection\stopPropagation.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\translation.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\select2\utils.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\wrapper.end.js" />
+    <Content Include="select2-4.0.6-rc.1\src\js\wrapper.start.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\a11y\search-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\a11y\selection-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\array-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\base-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\inputData-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\maximumInputLength-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\maximumSelectionLength-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\minimumInputLength-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\select-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\tags-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\data\tokenizer-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\dropdown\dropdownCss-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\dropdown\positioning-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\dropdown\selectOnClose-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\dropdown\stopPropagation-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\helpers.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\integration.html" />
+    <Content Include="select2-4.0.6-rc.1\tests\integration\dom-changes.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\integration\jquery-calls.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\integration\select2-methods.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\options\ajax-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\options\data-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\options\deprecated-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\options\translation-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\options\width-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\results\focusing-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\allowClear-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\containerCss-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\multiple-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\placeholder-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\search-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\single-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\selection\stopPropagation-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\unit.html" />
+    <Content Include="select2-4.0.6-rc.1\tests\utils\decorator-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\utils\escapeMarkup-tests.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\vendor\jquery-1.7.2.js" />
+    <Content Include="select2-4.0.6-rc.1\tests\vendor\qunit-1.23.1.css" />
+    <Content Include="select2-4.0.6-rc.1\tests\vendor\qunit-1.23.1.js" />
+    <Content Include="select2-4.0.6-rc.1\vendor\jquery-2.1.0.js" />
+    <Content Include="SweetAlert\dist\sweetalert2.all.js" />
+    <Content Include="SweetAlert\dist\sweetalert2.all.min.js" />
+    <Content Include="SweetAlert\dist\sweetalert2.css" />
+    <Content Include="SweetAlert\dist\sweetalert2.js" />
+    <Content Include="SweetAlert\dist\sweetalert2.min.css" />
+    <Content Include="SweetAlert\dist\sweetalert2.min.js" />
+    <Content Include="SweetAlert\select2.css" />
+    <Content Include="SweetAlert\select2.js" />
+    <Content Include="SweetAlert\select2.min.css" />
+    <Content Include="SweetAlert\select2.min.js" />
+    <Content Include="SweetAlert\src\constants.js" />
+    <Content Include="SweetAlert\src\enhancers.js" />
+    <Content Include="SweetAlert\src\enhancers\withGlobalDefaults.js" />
+    <Content Include="SweetAlert\src\enhancers\withNoNewKeyword.js" />
+    <Content Include="SweetAlert\src\globalState.js" />
+    <Content Include="SweetAlert\src\instanceMethods.js" />
+    <Content Include="SweetAlert\src\instanceMethods\enable-disable-elements.js" />
+    <Content Include="SweetAlert\src\instanceMethods\getInput.js" />
+    <Content Include="SweetAlert\src\instanceMethods\hideLoading.js" />
+    <Content Include="SweetAlert\src\instanceMethods\progress-steps.js" />
+    <Content Include="SweetAlert\src\instanceMethods\show-reset-validation-error.js" />
+    <Content Include="SweetAlert\src\instanceMethods\_main.js" />
+    <Content Include="SweetAlert\src\privateProps.js" />
+    <Content Include="SweetAlert\src\staticMethods.js" />
+    <Content Include="SweetAlert\src\staticMethods\adaptInputValidator.js" />
+    <Content Include="SweetAlert\src\staticMethods\argsToParams.js" />
+    <Content Include="SweetAlert\src\staticMethods\close.js" />
+    <Content Include="SweetAlert\src\staticMethods\dom.js" />
+    <Content Include="SweetAlert\src\staticMethods\fire.js" />
+    <Content Include="SweetAlert\src\staticMethods\mixin.js" />
+    <Content Include="SweetAlert\src\staticMethods\queue.js" />
+    <Content Include="SweetAlert\src\staticMethods\showLoading.js" />
+    <Content Include="SweetAlert\src\staticMethods\timer.js" />
+    <Content Include="SweetAlert\src\SweetAlert.js" />
+    <Content Include="SweetAlert\src\sweetalert2.js" />
+    <Content Include="SweetAlert\src\utils\aria.js" />
+    <Content Include="SweetAlert\src\utils\classes.js" />
+    <Content Include="SweetAlert\src\utils\defaultInputValidators.js" />
+    <Content Include="SweetAlert\src\utils\DismissReason.js" />
+    <Content Include="SweetAlert\src\utils\dom\animationEndEvent.js" />
+    <Content Include="SweetAlert\src\utils\dom\domUtils.js" />
+    <Content Include="SweetAlert\src\utils\dom\getters.js" />
+    <Content Include="SweetAlert\src\utils\dom\index.js" />
+    <Content Include="SweetAlert\src\utils\dom\init.js" />
+    <Content Include="SweetAlert\src\utils\dom\measureScrollbar.js" />
+    <Content Include="SweetAlert\src\utils\dom\parseHtmlToContainer.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\index.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderActions.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderContent.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderIcon.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderImage.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderProgressSteps.js" />
+    <Content Include="SweetAlert\src\utils\dom\renderers\renderTitle.js" />
+    <Content Include="SweetAlert\src\utils\ieFix.js" />
+    <Content Include="SweetAlert\src\utils\iosFix.js" />
+    <Content Include="SweetAlert\src\utils\isNodeEnv.js" />
+    <Content Include="SweetAlert\src\utils\openPopup.js" />
+    <Content Include="SweetAlert\src\utils\params.js" />
+    <Content Include="SweetAlert\src\utils\scrollbarFix.js" />
+    <Content Include="SweetAlert\src\utils\setParameters.js" />
+    <Content Include="SweetAlert\src\utils\Symbol.js" />
+    <Content Include="SweetAlert\src\utils\Timer.js" />
+    <Content Include="SweetAlert\src\utils\utils.js" />
+    <Content Include="SweetAlert\src\utils\WeakMap.js" />
+    <!-- ======= -->
+    <None Include="Scripts\_references.js" />
+    <!-- >>>>>>> 214fc372233dc495fb94288489b9474cc8b1c434 -->
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\ConfirmEmail.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ForgotPassword.cshtml" />
+    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ResetPassword.cshtml" />
+    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\Account\SendCode.cshtml" />
+    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
+    <Content Include="Views\Manage\ChangePassword.cshtml" />
+    <Content Include="Views\Manage\Index.cshtml" />
+    <Content Include="Views\Manage\ManageLogins.cshtml" />
+    <Content Include="Views\Manage\SetPassword.cshtml" />
+    <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentSetup\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentSetup\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\DepartmentSetup\Edit.cshtml" />
+    <Content Include="select2-4.0.6-rc.1\.github\CONTRIBUTING.md" />
+    <Content Include="select2-4.0.6-rc.1\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="select2-4.0.6-rc.1\.github\PULL_REQUEST_TEMPLATE.md" />
+    <Content Include="select2-4.0.6-rc.1\docs\README.md" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\core.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\mixins\_gradients.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\classic\layout.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\classic\_defaults.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\classic\_multiple.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\classic\_single.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\default\layout.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\default\_multiple.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\theme\default\_single.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\_dropdown.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\_multiple.scss" />
+    <Content Include="select2-4.0.6-rc.1\src\scss\_single.scss" />
+    <Content Include="select2-4.0.6-rc.1\.editorconfig" />
+    <Content Include="select2-4.0.6-rc.1\.jshintignore" />
+    <Content Include="select2-4.0.6-rc.1\.jshintrc" />
+    <Content Include="select2-4.0.6-rc.1\.travis.yml" />
+    <Content Include="select2-4.0.6-rc.1\bower.json" />
+    <Content Include="select2-4.0.6-rc.1\CHANGELOG.md" />
+    <Content Include="select2-4.0.6-rc.1\component.json" />
+    <Content Include="select2-4.0.6-rc.1\composer.json" />
+    <Content Include="select2-4.0.6-rc.1\LICENSE.md" />
+    <Content Include="select2-4.0.6-rc.1\package.json" />
+    <Content Include="select2-4.0.6-rc.1\README.md" />
+    <Content Include="select2-4.0.6-rc.1\select2.jquery.json" />
+    <Content Include="SweetAlert\src\animations.scss" />
+    <Content Include="SweetAlert\src\mixins.scss" />
+    <Content Include="SweetAlert\src\sweetalert2.scss" />
+    <Content Include="SweetAlert\src\toasts.scss" />
+    <Content Include="SweetAlert\src\variables.scss" />
+    <Content Include="SweetAlert\CHANGELOG.md" />
+    <Content Include="SweetAlert\LICENSE" />
+    <Content Include="SweetAlert\package.json" />
+    <Content Include="SweetAlert\README.md" />
+    <Content Include="Views\Account\CreateRole.cshtml" />
+    <Content Include="Views\Account\RoleLists.cshtml" />
+    <Content Include="Views\Account\UserLists.cshtml" />
+    <Content Include="Views\ControllerAction\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Controllers\ProjectsSetup\" />
+    <Folder Include="Areas\Admin\Views\CommonAjax\" />
+    <Folder Include="Areas\Admin\Views\ProjectConstruction\" />
+    <Folder Include="Areas\Admin\Views\YojanaSetup\" />
+    <Folder Include="Documents\BhuktaniFiles\" />
+    <Folder Include="Documents\PlanningEntryFiles\" />
+    <Folder Include="Documents\Uploads\" />
+    <Folder Include="FolderForExcellReader\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="js\modular-chart.js" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>18212</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:18212/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.3.2.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.3.2.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

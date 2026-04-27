@@ -1,0 +1,478 @@
+﻿@model Planning.Areas.Admin.Models.BhuktaniViewModel.BhuktaniViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    decimal sumAdditionalSource = 0;
+}
+
+
+<style>
+    .cotract_letter {
+        border: 1px solid #ccc;
+        margin: 30px 0px;
+        padding: 30px;
+    }
+
+        .cotract_letter header-sec img {
+            max-width: 100%;
+            max-height: 100px;
+        }
+
+    .header-section h1 {
+        font-size: 65px;
+        letter-spacing: 5px;
+    }
+
+    .header-section h2 {
+        font-size: 40px;
+    }
+
+    .header-section h3, .subject h3 {
+        font-size: 30px;
+    }
+
+    .header-section h4 {
+        font-size: 25px;
+        margin-top: 15px;
+    }
+
+    .header-section h1, .header-section h2, .header-section h3,
+    .header-section h4, .subject h3, .letter_footer h3, .letter_content h4, .aanya-raaya h3 {
+        font-weight: 600;
+    }
+
+    .subject h3 {
+        margin-top: 60px;
+    }
+
+    .letter_footer {
+        margin-top: 60px;
+    }
+
+    .approved-by {
+        margin-top: 60px;
+    }
+
+    .letter_footer, .letter_footer strong, .letter_content, .titleNumber {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+        .letter_footer ul {
+            margin-top: 15px;
+        }
+
+            .letter_footer ul li {
+                list-style-type: none;
+            }
+
+                .letter_footer ul li span {
+                    padding-left: 20px;
+                    vertical-align: middle;
+                    display: inline-block;
+                    position: relative;
+                    margin-top: -14px;
+                }
+
+        .titleNumber ul li {
+            list-style-type: none;
+        }
+
+    .personName {
+        border-style: none;
+    }
+
+        .personName:hover {
+            border-style: none;
+        }
+
+        .personName:focus {
+            border-style: none;
+        }
+
+    .btn.btn-primary.pull-right {
+        margin-top: 15px;
+        margin-right: 15px;
+    }
+</style>
+
+@foreach (var item in Model.BhuktaniViewModelList)
+{
+
+    <div class="container">
+        <input type="button" class="btn btn-primary pull-right" value="भुक्तानी प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+        <div class="cotract_letter" id="printdiv">
+            <style>
+                th {
+                    color: #000;
+                }
+
+                .table tbody > tr {
+                    border: none !important;
+                }
+
+                .table tr td {
+                    border: none !important;
+                    border-color: #f9f9f9 !important;
+                    padding: 0px !important;
+                }
+
+                .table.table-bordered th, .table.table-bordered td {
+                    padding: 8px !important;
+                }
+
+                @@media print {
+                    .table tr td {
+                        border: none !important;
+                        border: 0 !important;
+                        border-color: #fff !important;
+                        padding: 0px !important;
+                    }
+
+                    .table tbody > tr {
+                        border: none !important;
+                        border: 0 !important;
+                    }
+
+                    .table, .table tbody > tr, td {
+                        border: none !important;
+                        border: 0 !important;
+                    }
+
+                    th {
+                        color: #000;
+                    }
+
+                    .table.table-bordered {
+                        border: 1px solid #000 !important;
+                    }
+
+                        .table.table-bordered th, .table.table-bordered td {
+                            padding: 2px 8px !important;
+                            border: 1px solid #000 !important;
+                        }
+                }
+            </style>
+
+            <table class="table" border="0" style="border:0px !important;" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td width="25%" style="border:none !important; border:0px !important;">
+                            <img src="~/img/gov-logo.png" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline;" />
+                        </td>
+                        <td width="45%" style="text-align:center; border:none !important; border:0px !important;">
+                            @{
+                                string muncipalityname = "";
+                            }
+                            @if (Model.OrganizationSetupList.Count > 0)
+                            {
+                                foreach (var org in Model.OrganizationSetupList)
+                                {
+                                    <h2 style="font-weight:bold; font-size:24px;">@org.Organization_Name</h2>
+                                    <h2 style="font-weight:bold; font-size:24px; margin-top:0px;">@org.Organization_Type</h2>
+                                    <h4 style="font-weight:bold; font-size:14px; margin-top:0px;">@org.District_Name</h4>
+                                    <h4 style="font-weight:bold; font-size:14px;">@org.State_Country</h4>
+
+                                    muncipalityname = org.Organization_Name;
+                                }
+                            }
+
+                        </td>
+
+                       
+                        <td @*width="30%"*@ style="border:none !important; border:0px !important;">&nbsp;     <img src="/img/FB_IMG_1591922305732.jpg" style="max-height:120px; max-width:100%; display:inline-block; position:relative; vertical-align:baseline; float:right;" /> </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" style="text-align:right; font-size:24px; border:none !important;"><span style="display:block;font-size:14px;">मिति:&nbsp;@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniDate)</span></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="text-align:center; font-size:24px; border:none !important;"><b style="display:block;font-size:14px;"><u>टिप्पणी र आदेश </u> </b></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td style="text-align:center; font-size:24px; border:none !important;"><b style="display:block;font-size:14px;">विषय:योजनाको भुक्तानी सम्बन्धमा ।</b></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0px !important; margin-bottom:0px;" cellpadding="0" cellspacing="0">
+
+                <tbody>
+                    <tr>
+                        <td><h4 style="margin-bottom:0px;font-size:14px;">श्रीमान्&nbsp;&nbsp;</h4></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:14px; padding-top:5px; text-align:justify !important;">
+                                <strong>@muncipalityname<span>को</span></strong>आथिक बर्ष <strong>
+                                    @Planning.Utility.CommonUtility.GetFiscalYearById(item.FiscalYearId)
+                                </strong> को स्वीकृत बार्षिक विकास कार्यक्रम अन्तर्गत रुकुम (पुर्व)
+                                जिल्ला @muncipalityname वार्ड न. ३ मा संचालित देहायको आयोजना / कार्यक्रमको कार्य प्रगति तथा कार्यान्वयनको अवस्था देहाय बमोजिम रहेको छ |
+
+
+
+
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @*<p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:14px; padding-top:5px; text-align:justify !important;">
+                            सो योजनाको मिति <strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.stardate)</strong> मा सम्झौता भइ मिति  <strong>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.enddat)</strong>  मा कार्य सम्पन्न गरिसकेकोले भुक्तानी
+                            पाउँ भनि को वडा कार्यालयको सिफारिस, नगरस्तरीय अनुगमन प्रतिवेदन, प्राविधिक प्रतिवेदन र निवेदन समेत पेश गरेको छ |
+                        </p>*@
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @*<p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:14px; padding-top:5px; text-align:justify !important;">
+                            @{
+                                decimal bhukamount = 00;
+                                decimal.TryParse(item.ActualBhuktaniAmount, out bhukamount);
+                                var stringbhuk = bhukamount.ToString("#.##");
+                            }
+                            माथि उल्लेखित बजेटबाट <strong>@Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.PlanningEntry_Id)  </strong>योजनालाई रु. <strong>   @Planning.Utility.NepaliEnglishNumber.English_Nepali(stringbhuk) </strong>र करकट्टी समेत काटेर बाँकि रकम भुक्तानी गर्न मुनासिव देखिएकोले यो निर्णयार्थ टिप्पणी पेश गर्दछु |
+                        </p>*@
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class=" table table-bordered table-condensed table-hover table-striped">
+
+                <tbody>
+
+                    <tr>
+                        <td class="text-center">
+                            योजनको नाम:
+                        </td>
+                        <td colspan="3" class="text-center">
+
+                            <strong>@Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.PlanningEntry_Id)  </strong>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            योजना कार्यान्वयन स्थल:
+                        </td>
+                        <td colspan="3" class="text-center">
+                            @muncipalityname  @if (Model.planningType == "N")
+                            {
+                                foreach (var items in ViewBag.wardlist)
+                                {
+                                    <span>
+
+                                        @muncipalityname   @Planning.Utility.CommonUtility.GetWardNameById(items.Ward_Id)
+                                    </span>
+                                }
+                                <span>
+
+                                </span>
+                            }
+                            else
+                            {
+                                <span>
+                                    <strong>
+
+                                        @Planning.Utility.CommonUtility.GetWardNameById(ViewBag.wardlist)
+                                    </strong>
+
+                                </span>
+                            }
+
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            उपभोक्ता समितिको नाम र ठेगाना:
+                        </td>
+                        <td colspan="3" class="text-center">
+
+                            @Model.UpabhoktaSamitiName
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            आयोजना सम्झौता मिति:
+                        </td>
+                        <td class="text-center">
+                            @*@Model.Amount*@
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.signatureDate)
+
+                        </td>
+                        <td class="text-center">
+                            आयोजना सुरु मिति:
+
+                        </td>
+                        <td class="text-center">
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.stardate)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            सदस्य संख्या:
+                        </td>
+                        <td class="text-center">
+                            @*@Model.upabhoktaRakam*@
+                            @if (@Model.member != null)
+                            {
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.member.ToString())
+                            }
+
+                            @*@Html.DisplayFor(x => x.upabhoktaRakam)*@
+                        </td>
+                        <td class="text-center">
+                            @*@Model.upabhoktaRakam*@
+                            आयोजना सम्पन्न मिति:
+                            @*@Html.DisplayFor(x => x.upabhoktaRakam)*@
+                        </td>
+                        <td class="text-center">
+                            @*@Model.upabhoktaRakam*@
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.enddat)
+                            @*@Html.DisplayFor(x => x.upabhoktaRakam)*@
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            योजनाको कुल लागत:
+                        </td>
+                        <td class="text-center">
+                            @string.Format("{0:#,0.00}", @Planning.Utility.NepaliEnglishNumber.English_Nepali(@Model.KharchaRakam))
+                            @*@model.shramdanrakam*@
+                        </td>
+                        <td class="text-center">
+                            जनसहभागिता:
+                            @*@model.shramdanrakam*@
+                        </td>
+                        <td class="text-center">
+                            ......................................
+                            @*@model.shramdanrakam*@
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            <strong>
+                                योजनाको स्थलगत अनुगमनबाट प्राप्त नतिजा
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            निकासा हुनुपर्ने रकम:
+                        </td>
+                        <td class="text-center">
+                            ......................................
+                        </td>
+                        <td class="text-center">
+                            सार्वजनिक लेखा परिक्षण भएको मिति:
+                        </td>
+                        <td class="text-center">
+                            ......................................
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-center">
+                            सार्वजनिक सुनुवाई भएको मिति:
+                        </td>
+                        <td class="text-center">
+                            ......................................
+                        </td>
+                        <td class="text-center">
+                            अनुगमन समितिको बैठक/सिफारिस मिति:
+                        </td>
+                        <td class="text-center">
+                            ......................................
+                        </td>
+                    </tr>
+
+                    @*<tr>
+                    <td>
+                        अयोजनको नाम/ कामको बिबरन
+                    </td>
+                    <td colspan="2">asdasd</td>
+                </tr>*@
+                </tbody>
+            </table>
+            <table>
+                <tr>
+                    <td class="text-center">
+                        <p style="letter-spacing:1px; line-height:30px; font-weight:500; font-size:14px; padding-top:5px; text-align:justify !important;">
+                            उपर्युक्त आयोजना / कार्यक्रमको स्वीकृत लागत अनुमान तथा प्राबिधिक डीजाइन बमोजिम काम सम्पन्न भइ प्राबिधिक प्रतिबेदन, सार्वजनिक सुनुवाई तथा सामाजिक लेखा परिक्षणको माइन्युट,
+                            उक्त योजनाका लागि गठित: चौबाटी सामुदायिक भवन निर्माण उपभोक्ता समिति र ३ न. वडा कार्यालयको भुक्तानी सिफारिसका साथै आयोजना / कार्यक्रम कार्यान्वयनका क्रममा भएको
+                            खर्चको बिल भरपाई लगायतका कागजातहरु यसैसाथ् संग्लग्न रहेकोले :<strong>
+                                @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.PlanningEntry_Id)
+                            </strong>
+                            / कार्यक्रम
+                            सम्पन्न गरेवापत <strong>
+                                @Model.UpabhoktaSamitiName
+                            </strong>
+                            सिस्ने गा.पा. ३ लाई रु...........................(अक्षेरुपी ......................................... मात्र) भुक्तानीका लागि निर्णयार्थ पेश गर्दछु |
+                        </p>
+                    </td>
+                    <td colspan="2" class="text-center">
+                    </td>
+
+                </tr>
+            </table>
+
+            <br /><br /><br />
+            <table class="table" border="0" style="border:0 !important; width:100%;">
+                <tbody>
+                    <tr>
+                        <td style="font-size:16px; text-align:left;">पेश गर्ने </td>
+                        <td> &nbsp; </td>
+                        <td> &nbsp; </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:16px; text-align:left;">नाम    : .............................</td>
+                        <td> &nbsp; </td>
+                        <td> &nbsp; </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:16px; text-align:left;">पद     : ..................................</td>
+                        <td> &nbsp; </td>
+                        <td> &nbsp; </td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:16px; text-align:left;">हस्ताक्षर : .................................. </td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="table" border="0" style="border:0 !important; width:100%; text-align:center; font-size:14px;">
+                <tbody>
+                    <tr>
+                        <td><b> वेबसाइट: www.sisnemun.gov.np                 </b> </td>
+                        <td><b style="display:block; padding-top:5px;">ईमेल: sisnermun@gmail.com    </b></td>
+                        <td><b style="display:block; padding-top:5px;">फोन न. ०८८-४१३०६४</b></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+}
+
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML =
+          "<html><head><title></title></head><body>" +
+          divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>
+

@@ -1,0 +1,157 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ProjectGeneralDetailsViewModel
+<style>
+    h4 {
+        color: blue;
+        font-weight: bold;
+    }
+
+    table {
+        font-size: 15px;
+        text-align: center;
+        width:100%
+
+    }
+    h3 {
+        color: indianred;
+        font-weight: bold;
+    }
+    
+
+</style>
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <h3> @Model.ProjectName</h3>
+                <h4>Project General Details</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <table border="1">
+                            <thead>
+                                <tr>
+                                    <th>Project Name:@Model.ProjectName</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+
+                                    <td>@Html.DisplayNameFor(model => model.StateId) : @Model.StateName </td>
+                                    <td>@Html.DisplayNameFor(model => model.LoadRestriction) :@Model.LoadRestriction </td>
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.DistrictId):@Model.DistrictName </td>
+                                    <td>@Html.DisplayNameFor(model => model.HeightRestriction):@Model.HeightRestriction </td>
+
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.PalikaId):@Model.PalikaName </td>
+                                    @*<td>@Html.DisplayNameFor(model => model.PalikaId):@Model.PalikaId </td>*@
+
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Length): @Model.Length</td>
+                                    <td>@Html.DisplayNameFor(model => model.Width): @Model.Width</td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.Carriageway):@Model.Carriageway</td>
+                                    <td>@Html.DisplayNameFor(model => model.Location):@Model.Location</td>
+                                </tr>
+                                <tr style="text-align:center; font-weight:bold;">
+                                    <td> दायाँ सिमाना </td>
+                                    <td><b>बायाँ सिमाना</b></td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.LeftDistrictId):@Model.LeftDistrictName</td>
+                                    <td>@Html.DisplayNameFor(model => model.RightDistrictName):@Model.RightDistrictName</td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.LeftPalikaId):@Model.LeftPalikaName</td>
+                                    <td>@Html.DisplayNameFor(model => model.RightPalikaId):@Model.RightPalikaName</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <h4>Construction Details</h4>
+                        <table border="1" width="50%">
+                            <tbody>
+                                <tr>
+
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.NoOfSpan) : @Model.ProjectConstructionDetailsViewModel.NoOfSpan </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Bearings) :@Model.ProjectConstructionDetailsViewModel.Bearings </td>
+
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.AbutmentType):@Model.ProjectConstructionDetailsViewModel.AbutmentType </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.AbutmentFoundation):@Model.ProjectConstructionDetailsViewModel.AbutmentFoundation </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.PierType):@Model.ProjectConstructionDetailsViewModel.PierType </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.PierFoundation):@Model.ProjectConstructionDetailsViewModel.PierFoundation </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.SuperStructure):@Model.ProjectConstructionDetailsViewModel.SuperStructure </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Railings):@Model.ProjectConstructionDetailsViewModel.Railings </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.Movement):@Model.ProjectConstructionDetailsViewModel.Movement </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RiverTraining):@Model.ProjectConstructionDetailsViewModel.RiverTraining </td>
+                                </tr>
+                                <tr>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RunningSurface):@Model.ProjectConstructionDetailsViewModel.RunningSurface </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectConstructionDetailsViewModel.RoadSigns):@Model.ProjectConstructionDetailsViewModel.RoadSigns </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h4>Project History</h4>
+                        <table border="1" width="50%">
+                            <tbody>
+                                <tr>
+
+                                    <td>@Html.DisplayNameFor(model => model.ProjectHistoryViewModel.DesignedBy) : @Model.ProjectHistoryViewModel.DesignedBy </td>
+                                    <td>@Html.DisplayNameFor(model => model.ProjectHistoryViewModel.YearOfCompletion) :@Model.ProjectHistoryViewModel.YearOfCompletion </td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        @if (Model.Document.Count > 0)
+                        {
+                            foreach (var data in Model.Document)
+                            {
+                                <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+                                    <img src="@data.ImagePath" style="object-fit:cover; height:300px;width:500px" />
+                                </div>
+
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

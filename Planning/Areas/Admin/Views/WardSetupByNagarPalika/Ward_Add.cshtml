@@ -1,0 +1,56 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.WardSetupByNagarpalikaViewModel
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+
+<div class="row">
+
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Municipality_Id)
+            @if (ViewBag.Title == "Edit")
+            {
+                @Html.DropDownListFor(model => model.Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @name="Showpiece" , @class = "form-control", @required = "required" , @disabled = "disabled" })
+                @Html.HiddenFor(x=>x.Municipality_Id)
+            }
+            else
+            {
+                @Html.DropDownListFor(model => model.Municipality_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            }
+            @Html.ValidationMessageFor(model => model.Municipality_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-3">
+        <div class="form-group">
+            @Html.LabelFor(model => model.WardCount)
+            @Html.EditorFor(model => model.WardCount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.WardCount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Ward_Name_English)
+                @Html.EditorFor(model => model.Ward_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Ward_Name_English, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Status)
+                @Html.CheckBoxFor(model => model.Status, new { @class = "" })
+                @Html.ValidationMessageFor(model => model.Status)
+            </div>
+        </div>*@
+
+
+    <div class="clearfix"></div>
+
+</div>
+
+
+<script>
+    //var kk = jQuery.noConflict();
+    //kk(document).ready(function () {
+    //    kk("#Municipality_Id").select2();
+    //});
+</script>

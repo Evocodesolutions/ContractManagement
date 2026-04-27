@@ -1,0 +1,872 @@
+﻿@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+@{
+    ViewBag.Title = "SamjahauthaForm";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+<link href="~/SweetAlert/dist/sweetalert2.min.css" rel="stylesheet" />
+
+<script src="~/SweetAlert/dist/sweetalert2.min.js"></script>
+<section style="background:#efefe9;">
+    <div class="container">
+        <div class="row">
+            <div class="board">
+
+                <div class="board-inner">
+                    <ul class="nav nav-tabs" id="myTab">
+                        <div class="liner"></div>
+                        <li class="active">
+                            <a href="#ProjectContractBasicInfo" data-toggle="tab" title="Basic Info">
+                                <span class="round-tabs one">
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali("1")
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#ProjectContractFinancial" data-toggle="tab" title="Step 2">
+                                <span class="round-tabs two">
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali("2")
+
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ProjectContractTechnical" data-toggle="tab" title="Step 3">
+                                <span class="round-tabs three">
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali("3")
+
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#Shartha" data-toggle="tab" title="Step 4">
+                                <span class="round-tabs six">
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali("4")
+
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#doner" data-toggle="tab" title="Step 5">
+                                <span class="round-tabs five">
+                                    @Planning.Utility.NepaliEnglishNumber.English_Nepali("5")
+
+                                </span>
+                            </a>
+                        </li>
+
+
+                    </ul>
+                </div>
+
+                <div class="tab-content">
+                    @*basic info*@
+                    <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                        <h3 class="step_ttl">
+                            &nbsp;आर्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId))
+                            &nbsp;&nbsp;@Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(ViewBag.PlanningEntryId)
+                            &nbsp;&nbsp;  योजना मूल जानकारी
+                        </h3>
+                        @*@using (Html.BeginForm("Create", "ProjectContractBasicInfo", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+        {*@
+                        @using (Ajax.BeginForm("ajaxCreate", "ProjectContractBasicInfo", new { area = "Admin" }, new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess7", OnFailure = "OnFailure" }, new { @class = "well", @id = "basicinfoForm_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            <div class="form-group hidden">
+                                @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                @Html.EditorFor(model => model.FiscalYearRecordId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+                            </div>
+                            @Html.Partial("_ProjectContractBasicInfo")
+                           
+                        }
+                        <p class="text-right">
+                            <a href="#ProjectContractFinancial" data-toggle="tab" class="btn btn-warning btn-outline-rounded green"> अर्को चरणमा जानुहोस् <span style="margin-left:10px;" class="glyphicon glyphicon-send"></span></a>
+
+                            @*<input type="button" id="basicinfo" value="Change tab">*@
+                        </p>
+                    </div>
+                    @*for Project Contract Financial Info*@
+                    <div class="tab-pane fade" id="ProjectContractFinancial">
+                        <h3 class="step_ttl">&nbsp; आर्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId))&nbsp;&nbsp;  योजना वित्तीय </h3>
+
+
+                        @Html.Action("KhrachaDetailsforplaningentryid", "KharchaEntry", new { id = ViewBag.PlanningEntryId })
+                        <!-- #region additional source -->
+                        @*For project WastugatAnudanDetails*@
+                        <div class="tab-pane" id="WastugatAnudanDetails">
+                            @using (Ajax.BeginForm("ajaxCreateWastugatAnudanDetails", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess2wastu", OnFailure = "OnFailure", }, new { @class = "well", @id = "technical_form_wastu" }))
+                            {
+                                <fieldset>
+                                    @Html.ValidationSummary()
+                                    <div>
+                                        <div class="form-group hidden">
+                                            @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                        </div>
+                                        <div class="col-md-4">
+                                            <strong>
+                                                वस्तुगत अनुदानको विवरण
+                                            </strong>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <strong>
+                                                सामग्रीको नाम
+                                            </strong>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <strong>
+                                                एकाई
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-lg-12 col-md-12 inputGroupContainer">
+                                        @if (Model.WastugatAnudanDetailsList.Count > 0)
+                                        {
+                                            /**/<div class="row">
+                                                @foreach (var item in Model.WastugatAnudanDetailsList)
+                                                {
+                                                    @Html.Partial("_WastugatAnudanDetails", item)
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            for (int z = 1; z < 4; z++)
+                                            {
+                                                <div class="row">
+                                                    @Html.Partial("_WastugatAnudanDetails", new Planning.Areas.Admin.Models.ProjectsSetupViewModel.Planning_Entry_WastugatAnudanDetailsViewModel())
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="clearfix"></div>
+
+                                    <!-- Button -->
+                                    <div class="form-group">
+                                        <label class="col-lg-3  col-md-4 control-label"></label>
+                                        <div class="col-lg-7 col-md-7">
+                                            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                            <button type="button" class="btn btn-info TechnicalTab">मुख्य मेनु</button>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+
+                        @*@using (Html.BeginForm("CreateAdditionalSourceFor", "Projects", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {*@
+                        @using (Ajax.BeginForm("ajaxCreateAdditionalSourceFor", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess4", OnFailure = "OnFailure", }, new { @class = "well", @id = "additionalForm_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            <div class="form-group hidden">
+                                @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                @Html.EditorFor(model => model.FiscalYearRecordId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+                            </div>
+                            <fieldset>
+                                <button type="button" id="btn-Add" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; अतिरिक्त स्रोतको नाम</button>
+
+
+                                <div>
+
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.DisplayNameFor(x => x.additional_SourceId)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <strong>
+                                            @Html.DisplayNameFor(x => x.AdditionalAmount)
+                                        </strong>
+                                    </div>
+
+                                    <div class="clearfix"></div>
+                                    <div class="clearfix">
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div id="SourceFormgroup">
+                                    <div class="form-group">
+                                        <div class="col-lg-12 col-md-12 inputGroupContainer">
+                                            <div class="row">
+                                                @if (Model.ProjectEntry_Additional_SourceViewModelList.Count > 0)
+                                                {
+                                                    foreach (var item in Model.ProjectEntry_Additional_SourceViewModelList)
+                                                    {
+                                                        @Html.Partial("_project_AdditionalSource", item)
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    @Html.Partial("_project_AdditionalSource")
+                                                }
+                                                <div id="additionalSource">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <!-- Button -->
+                                <div class="form-group">
+                                    <label class="col-lg-3  col-md-4 control-label"></label>
+                                    <div class="col-lg-7 col-md-7">
+                                        <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                        <button type="button" class="btn btn-info finnancetab">मुख्य मेनु</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-Add').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMore", "Projects")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#additionalSource').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+                            </script>
+                        }
+                        <!-- #endregion -->
+                        <!-- #region ForKarkati  -->
+                        @*@using (Html.BeginForm("CreateProjectKarkati", "Projects", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {*@
+                        @using (Ajax.BeginForm("ajaxCreateProjectKarkati", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess5", OnFailure = "OnFailure", }, new { @class = "well", @id = "karkatii_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            <fieldset>
+                                <div>
+                                    <div class="form-group hidden">
+                                        @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(x => x.karkatiname)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <strong>
+                                            @Html.LabelFor(x => x.taxStatus)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <strong>
+                                            @Html.LabelFor(x => x.Karkatipercntage)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(x => x.taxamount)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(x => x.taxableamount)
+                                        </strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="clearfix">
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div id="SourceFormgroup">
+                                    <div class="form-group">
+                                        <div class="col-lg-12 col-md-12 inputGroupContainer">
+                                            <div class="row">
+                                                @foreach (var item in Model.karkatiViewModelList)
+                                                {
+                                                    @Html.Partial("_projectKarkatInfo", item)
+                                                }
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <label>
+                                                        कुल कर कट्टी रकम
+                                                    </label>
+                                                    <input type="text" class="form-control" id="totaltax" />
+                                                </div>
+                                                <div class="col-md-3 ">
+                                                    <label>
+                                                        कर कट्टी पछि रकम
+                                                    </label>
+                                                    <input type="text" class="form-control" id="amountaftertax" />
+                                                </div>
+                                            </div>
+                                            @*@Html.Partial("_LastKista")*@
+                                            <script>
+                                                var cbs = $(".inputGroupContainer input:checkbox"); //find all checkboxes
+                                                var nbCbs = cbs.length; //the number of checkboxes
+                                                var taxableamount = parseFloat($(".inputGroupContainer").find(".TaxRemainingAount").val());
+                                                var total = 0;
+                                                cbs.each(function () {
+                                                    if ($(this).is(":checked"))
+                                                        total += parseFloat($(this).val());
+                                                });
+                                                var remainingamount = taxableamount - total;
+                                                $(".inputGroupContainer").find("#totaltax").val(total);
+                                                $(".inputGroupContainer").find("#amountaftertax").val(remainingamount);
+                                                //alert(total);
+                                                $(".inputGroupContainer input[type=checkbox]").click(function () {
+                                                    var sum = 0;
+                                                    var taxableamount = parseFloat($(".inputGroupContainer").find(".TaxRemainingAount").val());
+                                                    $(".inputGroupContainer input[type=checkbox]:checked").each(function (index) {
+                                                        sum += Number($(this).val().replace(/[^\d.]/g, ''));
+                                                    });
+                                                    //alert(sum);
+                                                    $(".inputGroupContainer").find("#totaltax").val(sum);
+                                                    var remainingamount = taxableamount - sum;
+                                                    $(".inputGroupContainer").find("#amountaftertax").val(remainingamount);
+                                                    //$("#test").html(sum);
+                                                });
+                                            </script>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+
+                                <!-- Button -->
+                                <div class="form-group">
+                                    <label class="col-lg-3  col-md-4 control-label"></label>
+                                    <div class="col-lg-7 col-md-7">
+                                        <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                        <button type="button" class="btn btn-info finnancetab">मुख्य मेनु</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                        }
+                        <!-- #endregion -->
+                        <!-- #region For Project Finansical  -->
+                        @*@using (Html.BeginForm("Create", "Projects", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))
+                            {*@
+                        @using (Ajax.BeginForm("ajaxKistaCreate", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess6", OnFailure = "OnFailure", }, new { @class = "well", @id = "Kista_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            @*@Html.Partial("_ProjectContractFinancial")*@
+
+                            <fieldset>
+                                <div class="form-group hidden">
+                                    @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                    @Html.EditorFor(model => model.FiscalYearRecordId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+                                </div>
+                                <div class="col-md-1"><strong>किस्ता क्रम </strong></div>
+                                <div class="col-md-2"><strong>किस्ता रकम</strong></div>
+                                <div class="col-md-2"><strong>मिति</strong></div>
+                                <div class="col-md-2"><strong>पेश्की / भुक्तानी</strong></div>
+                                <div class="col-md-2"><strong>शर्त</strong></div>
+                                <div class="col-md-3"><strong>केेफियत</strong></div>
+                                <div class="clearfix"></div>
+
+                                <div id="SourceFormgroup">
+                                    <div class="form-group">
+                                        <div class="col-lg-12 col-md-12 inputGroupContainer">
+                                            <div class="row">
+                                                @if (Model.ProjectContractFinancialViewModelList1.Count() > 0 || Model.ProjectContractFinancialViewModelList2.Count() > 0 || Model.ProjectContractFinancialViewModelList3.Count() > 0 || Model.ProjectContractFinancialViewModelList4.Count() > 0)
+                                                {
+                                                    if (Model.ProjectContractFinancialViewModelList1.Count() > 0)
+                                                    {
+                                                        foreach (var item in Model.ProjectContractFinancialViewModelList1)
+                                                        {
+                                                            @Html.Partial("_ProjectContractFinancial", item)
+                                                        }
+                                                    }
+                                                    if (Model.ProjectContractFinancialViewModelList2.Count() > 0)
+                                                    {
+                                                        foreach (var item in Model.ProjectContractFinancialViewModelList2)
+                                                        {
+                                                            @Html.Partial("_SecondKista", item)
+                                                        }
+                                                    }
+                                                    if (Model.ProjectContractFinancialViewModelList3.Count() > 0)
+                                                    {
+                                                        foreach (var item in Model.ProjectContractFinancialViewModelList3)
+                                                        {
+                                                            @Html.Partial("_ThirdKista", item)
+                                                        }
+                                                    }
+
+                                                }
+                                                else
+                                                {
+                                                    @Html.Partial("_ProjectContractFinancial")
+                                                    @Html.Partial("_SecondKista")
+                                                    @Html.Partial("_ThirdKista")
+                                                    @*@Html.Partial("_LastKista")*@
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+
+                                <!-- Button -->
+                                <div class="form-group">
+                                    <label class="col-lg-3  col-md-4 control-label"></label>
+                                    <div class="col-lg-7 col-md-7">
+                                        <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                        <button type="button" class="btn btn-info finnancetab">मुख्य मेनु</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                        <!-- #endregion -->
+                        <p class="text-right">
+                            <a href="#ProjectContractTechnical" data-toggle="tab" class="btn btn-warning btn-outline-rounded green"> अर्को चरणमा जानुहोस् <span style="margin-left:10px;" class="glyphicon glyphicon-send"></span></a>
+                        </p>
+                    </div>
+                    @*For project technical*@
+                    <div class="tab-pane fade" id="ProjectContractTechnical">
+                        <h3 class="step_ttl">&nbsp;अार्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId))&nbsp;&nbsp;@Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(ViewBag.PlanningEntryId) &nbsp;&nbsp; योजना प्राविधिक </h3>
+                        @*@using (Html.BeginForm("Create", "ProjectTechnical", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))*@
+
+
+                        @*                               @using (Html.BeginForm("CreateProjectTechnical", "Projects", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))*@
+                        @using (Ajax.BeginForm("ajaxCreateProjectTechnical", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess2", OnFailure = "OnFailure", }, new { @class = "well", @id = "technical_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            <fieldset>
+                                <div>
+                                    <div class="form-group hidden">
+                                        @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                    </div>
+                                    <div class="col-md-2">
+                                        <strong>
+                                            किस्ता क्रम
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(model => model.Weightage)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(model => model.Quantity)
+                                        </strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <strong>
+                                            @Html.LabelFor(model => model.EndDate)
+                                        </strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="clearfix">
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <div id="SourceFormgroup">
+                                    <div class="form-group">
+                                        <div class="col-lg-12 col-md-12 inputGroupContainer">
+                                            @if (Model.NewProjectTechnicalKaryakramList.Count > 0)
+                                            {
+                                                /**/<div class="row">
+                                                    @foreach (var item in Model.NewProjectTechnicalKaryakramList)
+                                                    {
+                                                        @Html.Partial("_newProjectContractTechnical", item)
+                                                    }
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                for (int z = 1; z < 4; z++)
+                                                {
+                                                    <div class="row">
+                                                        @{
+                                                            Model.Type = z;
+                                                        }
+
+                                                        @Html.Partial("_newProjectContractTechnical", Model)
+                                                    </div>
+                                                }
+                                            }
+                                            @*@Html.Partial("_LastKista")*@
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="clearfix"></div>
+
+                                <!-- Button -->
+                                <div class="form-group">
+                                    <label class="col-lg-3  col-md-4 control-label"></label>
+                                    <div class="col-lg-7 col-md-7">
+                                        <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                                        <button type="button" class="btn btn-info TechnicalTab">मुख्य मेनु</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                        <p class="text-right">
+                            <a href="#Shartha" data-toggle="tab" class="btn btn-warning btn-outline-rounded green"> अर्को चरणमा जानुहोस् <span style="margin-left:10px;" class="glyphicon glyphicon-send"></span></a>
+                        </p>
+                    </div>
+                    @*for shratha*@
+                    <div class="tab-pane fade" id="Shartha">
+                        <div class="text-center">
+                            <i class="img-intro icon-checkmark-circle"></i>
+                        </div>
+                        <div class="row">
+
+                            <div class="alert alert-success" id="hiddenDisplayStatus" style="display:none">
+                                <strong id="DisplayStatus"></strong>
+                            </div>
+
+                            <div class="col-md-7"><h3 class="step_ttl">&nbsp;अार्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId))&nbsp;&nbsp; @Planning.Utility.CommonUtility.GetPlanningEntryNameNepalibyID(ViewBag.PlanningEntryId) &nbsp;&nbsp; शर्त</h3></div>
+                            @*<div class="col-md-5"><h4 style="color:blue">अनुबंध गर्नुहोस् &nbsp; @Html.CheckBoxFor(model => model.IsContractAwarded, new { @onchange = "javascript:SetIsContractAwarded('" + ViewBag.PlanningEntryId + "')", @class = "IsContractAwarded_" + ViewBag.PlanningEntryId + "" })</h4></div>*@
+                            <div class="clearfix"></div>
+                        </div>
+                        @*@using (Html.BeginForm("ajaxCreateShrathaMember", "Projects", FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {*@
+                        @using (Ajax.BeginForm("ajaxCreateShrathaMember", "Projects", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess3", OnFailure = "OnFailure", }, new { @class = "well", @id = "samjhautha_form" }))
+                        {
+                            @Html.ValidationSummary()
+                            <div class="form-group hidden">
+                                @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+                                @Html.EditorFor(model => model.FiscalYearRecordId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+                            </div>
+                            @Html.Partial("_project_ShrathaMemberAdd")
+                        }
+                        <p class="text-right">
+                            <a href="#doner" data-toggle="tab" class="btn btn-warning btn-outline-rounded green"> अर्को चरणमा जानुहोस् <span style="margin-left:10px;" class="glyphicon glyphicon-send"></span></a>
+                        </p>
+                    </div>
+                    @* section for letter *@
+                    <div class="tab-pane fade" id="doner">
+                        <div class="text-center">
+                            <i class="img-intro icon-checkmark-circle"></i>
+                        </div>
+                        <div class="row">
+                            <div class="alert alert-success" id="hiddenDisplayStatus" style="display:none">
+                                <strong id="DisplayStatus"></strong>
+                            </div>
+                            <div class="col-md-7"><h3 class="step_ttl">&nbsp;अार्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(ViewBag.FiscalYearRecordId))&nbsp;&nbsp; प्रिन्टको लागि पत्र</h3></div>
+                            <div class="col-md-3"><input type="button" class="btn btn-success btn-block reloadreport" value="रिपोर्ट पुन:लोड गर्नुहोस्" /></div>
+                            <div class="clearfix"></div>
+                        </div>
+
+
+
+
+                        <div class="row">
+                            <div id="Report"></div>
+                            @*@Html.Partial("_LetterForPrint")*@
+                        </div>
+                        <div class="col-md-5 pull-right"><h4 style="color:blue "> &nbsp;<input type="button" class="btn-primary btn-lg  veriification " id="verified_@ViewBag.PlanningEntryId" value="अनुबंध गर्नुहोस्"></h4></div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+    function OnSuccess2wastu(data) {
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        reloadReport();
+
+    }
+    function OnSuccess2(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        $('#myTab a[href="#Shartha"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#technical_form :input").attr('disabled', 'disabled');
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+        reloadReport();
+
+    }
+    function OnFailure(data) {
+        alert("error");
+    }
+
+
+    function OnSuccess3(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        $('#myTab a[href="#doner"]').tab('show');
+        debugger;
+       // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#samjhautha_form :input").attr('disabled', 'disabled');
+        reloadReport();
+
+    }
+    function OnFailure(data) {
+        alert("error");
+    }
+
+    function OnSuccess4(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+      //  $('#myTab a[href="#doner"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#additionalForm_form :input").attr('disabled', 'disabled');
+        reloadReport();
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+
+    }
+    function OnSuccess5(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        //  $('#myTab a[href="#doner"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#karkatii_form :input").attr('disabled', 'disabled');
+        reloadReport();
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+
+    }
+    function OnSuccess6(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        $('#myTab a[href="#ProjectContractTechnical"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#Kista_form :input").attr('disabled', 'disabled');
+        reloadReport();
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+
+    }
+    function OnSuccess7(data) {
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        //alert("फारम सफलतापूर्वक सुरक्षित गरियो");
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: 'फारम सफलतापूर्वक सुरक्षित गरियो'
+        })
+        $('#myTab a[href="#ProjectContractFinancial"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+        $("#basicinfoForm_form :input").attr('disabled', 'disabled');
+        reloadReport();
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+
+    }
+</script>
+<script>
+    $(".veriification").click(function (e) {
+        debugger;
+        var result = confirm('अनुबंध गर्नुहोस्');
+        if (result) {
+            // fire ajax
+
+            var btnid = $(this).attr('id')
+            var id = btnid.split('_');
+            $.ajax({
+                type: "POST",
+                url: "/Projects/VerifiedPlanningEntry/",
+                data: {
+                    id: id[1], // < note use of 'this' here
+                    // access_token: $("#access_token").val()
+                },
+                success: function (result) {
+                    //alert(id[1])
+                    //$.ajax({
+                    //    type: "POST",
+                    //    url: "/Projects/partialReport/",
+                    //    data: {
+                    //        id: id[1], // < note use of 'this' here
+                    //        // access_token: $("#access_token").val()
+                    //    },
+                    //    success: function (results) {
+                    //        $("#Report").append(results);
+                    //    },
+                    //    error: function (result) {
+                    //        alert('error1');
+                    //    }
+                    //});
+
+                    //alert('अनुबंध सफलतापूर्वक भयो ');
+                    const Toast = Swal.mixin({
+                        //toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 2000
+                    });
+
+                    Toast.fire({
+                        type: 'success',
+                        title: 'अनुबंध सफलतापूर्वक भयो !!!'
+                    })
+                },
+                error: function (result) {
+                    alert('error2');
+                }
+            });
+        }
+
+    });
+    var planningid = $('#Planning_Entry_Id').val();
+    //  alert(planningid);
+    debugger;
+    if (planningid != "") {
+        debugger;
+        $.ajax({
+            type: "POST",
+            url: "/Projects/partialReport/",
+            data: {
+                id: planningid, // < note use of 'this' here
+                // access_token: $("#access_token").val()
+            },
+            success: function (results) {
+                $("#Report").append(results);
+            },
+            error: function (result) {
+                alert('error1');
+            }
+        });
+    }
+
+    $(".reloadreport").click(function (e) {
+        var planningid = $('#Planning_Entry_Id').val();
+        //  alert(planningid);
+        debugger;
+        if (planningid != "") {
+            debugger;
+            $.ajax({
+                type: "POST",
+                url: "/Projects/partialReport/",
+                data: {
+                    id: planningid, // < note use of 'this' here
+                    // access_token: $("#access_token").val()
+                },
+                success: function (results) {
+                    $("#Report").empty();
+                    $("#Report").append(results);
+                },
+                error: function (result) {
+                    alert('error1');
+                }
+            });
+        }
+
+    });
+
+</script>
+
+<script>
+    $(".finnancetab").click(function (e) {
+
+        $('#myTab a[href="#ProjectContractBasicInfo"]').tab('show');
+
+    });
+    $(".TechnicalTab").click(function (e) {
+
+        $('#myTab a[href="#ProjectContractFinancial"]').tab('show');
+
+    });
+    $(".ShrathaTab").click(function (e) {
+        debugger;
+        $('#myTab a[href="#technical_form"]').tab('show');
+
+    });
+    function reloadReport() {
+        var planningid = $('#Planning_Entry_Id').val();
+        //  alert(planningid);
+        debugger;
+        if (planningid != "") {
+            debugger;
+            $.ajax({
+                type: "POST",
+                url: "/Projects/partialReport/",
+                data: {
+                    id: planningid, // < note use of 'this' here
+                    // access_token: $("#access_token").val()
+                },
+                success: function (results) {
+                    $("#Report").empty();
+                    $("#Report").append(results);
+                },
+                error: function (result) {
+                    alert('error1');
+                }
+            });
+        }
+    };
+</script>
+
+
+

@@ -1,0 +1,444 @@
+﻿@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@{
+    ViewBag.Title = "TipaniIndex";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+
+
+
+
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">प्रविष्टि योजना</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div>
+        @using (Html.BeginForm("", "", FormMethod.Get))
+        {
+            <fieldset>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <label>अार्थिक वर्ष</label>
+                                @Html.DropDownList("fiscalyearid", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>कार्यक्षेत्र</label>
+                                @Html.DropDownList("WorkArea_Id", Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control", onchange = "GetPlanningNameByWorkAreaId()" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>योजना</label>
+                                @Html.DropDownList("planningId", Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>स्तरीय</label>
+                                @Html.DropDownList("PlaningEntrytypeID", Planning.Utility.CommonUtility.GetPlanningtype(), "-- छान्नुहोस --", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>योजना स्वीकृति</label>
+                                @*@Html.DropDownList("isapproved", Planning.Utility.CommonUtility.GetStatus(), "-- छान्नुहोस --", new { @class = "form-control" })*@
+                                @Html.DropDownList("isapproved", new List<SelectListItem>
+                                {
+                                new SelectListItem{ Text="छानुहोस", Value = null },
+                                new SelectListItem{ Text="करयादेश दिइएको ", Value = "True" },
+                                new SelectListItem{ Text="करयादेश दिनबकी  ", Value = "False" },
+                                }, new { @class = "form-control" })
+
+                            </div>
+                            <div class="col-md-2">
+                                <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn btn-info " />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        }
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2> योजनाहरुको टिप्पणीको विवरण  </h2>
+                </div>
+                <hr />
+
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>@Html.DisplayNameFor(model => model.FiscalYearRecordId)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.Project_Id)</th>*@
+                            <th>@Html.DisplayNameFor(model => model.PlanningName)</th>
+                            <th>@Html.DisplayNameFor(model => model.KaryekamName)</th>
+
+                            <th>@Html.DisplayNameFor(model => model.Planning_Entry_Type)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.State_Id)</th>*@
+                            @*<th></th>
+                            <th></th>*@
+                            <th>@Html.DisplayNameFor(model => model.Planning_Estimated_Amount)</th>
+                            @*<th><label></label></th>*@
+                            <th>
+                                रिपोर्ट
+                            </th>
+                            <th>
+                                टिप्पणी
+                            </th>
+                            <th>
+                                मिति
+                            </th>
+                            <td>
+                                योजनाको समाप्ति मिति विस्तार गर्नुहोस्
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PlanningEntryViewModelList)
+                        {
+                        <tr>
+                            @*<td>@i</td>*@
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                            @*<td>@Html.DisplayFor(modelItem => item.FiscalYearRecord)</td>*@
+                            <td>
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.FiscalYearRecord)
+                            </td>
+                            @*<td>@Html.DisplayFor(modelItem => item.Project)</td>*@
+                            <td>
+
+                                <a style="color:#3c8dbc" href="@Url.Action("Karyadesh","Projects" , new { Planning_Entry_Id = item.Planning_Entry_Id,FiscalYearRecordId=item.FiscalYearRecordId })">@Html.DisplayFor(modelItem => item.PlanningName)</a>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.KaryekamName)
+                            </td>
+                            <td>
+                                @if (item.PlanningEntryType == "O")
+                                {
+                                    <span style="color:darkorange">वडास्तरीय</span>
+                                }
+                                else if (item.PlanningEntryType == "N")
+                                {
+                                    <span style="color:darkblue">
+                                        नगरस्तररिय
+                                    </span>
+                                }
+                            </td>
+                            @*<td>@Html.DisplayFor(modelItem => item.State)</td>*@
+                            @*<td></td>
+        <td></td>*@
+                            @*<td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Planning_Estimated_Amount.ToString())</td>*@
+                            <td>@Html.DisplayFor(modelItem => item.Planning_Estimated_Amount) (@Html.DisplayFor(modelItem => item.TotalSpendinKhracha))</td>
+                            @*<td></td>*@
+                            <td>
+                                @*   <a class="btn btn-default btn-sm" title="" href="@Url.Action("ProjectsReport", "Projects", new { id = item.Planning_Entry_Id,id1=item.FiscalYearRecordId })"><i class="fa fa-edit"></i> योजना रिपोर्ट </a>*@
+
+
+                                <div class="input-group-btn">
+                                    <span data-toggle="modal" data-target="#setModalWorkArea">
+                                        <button type="button" class="btn btn-info Reports" id="@("report_"+ @item.Planning_Entry_Id +"_" +@item.FiscalYearRecordId)" data-placement="top" title="रिपोर्ट " data-toggle="tooltip"><i class="glyphicon glyphicon-list-alt">  रिपोर्ट</i></button>
+                                    </span>
+                                </div>
+
+                            </td>
+                            <td>
+                                <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("TipaniLalghadi","planningEntry" , new { id = item.Planning_Entry_Id })">टिप्पणी </a>
+                                <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("forfarrakh","planningEntry" , new { id = item.Planning_Entry_Id })">फरफारक </a>
+                                <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("tipani3Maydthap","planningEntry" , new { id = item.Planning_Entry_Id })">म्याद थप  </a>
+                                <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("Tipani2","planningEntry" , new { id = item.Planning_Entry_Id ,TypeId=0 })">सम्झौता गरि पाउ टिप्पणी </a>
+                                <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("MahakaliTipani","planningEntry" , new { id = item.Planning_Entry_Id ,TypeId=0 })">सम्झौता गर्ने सम्बनधमा टिप्पणी </a>
+
+                              @*  <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("LetterFromUpovoktaSamitiBankDetails","planningEntry" , new { id = item.Planning_Entry_Id })">खाता सन्चालन टिप्पणी </a>*@
+        <a class="btn btn-default" style="color:#3c8dbc" href="@Url.Action("sisneLetterFromUpovoktaSamitiBankDetails","planningEntry" , new { id = item.Planning_Entry_Id })">खाता सन्चालन टिप्पणी </a>
+                                
+
+                            </td>
+                            
+                            <td>
+                                @Html.ActionLink("प्रिन्ट मिति ", "PlanningEntryDate", new { id = item.Planning_Entry_Id, pid = item.PlanningId }, new { @class = "btn btn-primary" })
+            
+                            </td>
+                            
+                            <td>
+
+                                <span data-toggle="modal" data-target="#setModal">
+                                    <button type="button" class="btn btn-success" id="btn_@item.Planning_Entry_Id" data-placement="top" title="म्याद थप्नुहोस्" data-backdrop="static" data-keyboard="false" data-toggle="tooltip" onclick="getDateForm(this.id)"><i class="glyphicon glyphicon-plus"></i></button>
+                                </span>
+
+                            </td>
+                        </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal " id="setModal" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">योजनाको समाप्ति म्याद थप मिति थप्नुहोस्</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getkaryakram"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                            <button type="reset" class="btn btn-info">Clear</button>
+                                        </div>
+                                        <div class="col-md-6 text-left">
+                                            <button type="button" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            @*modal for detail*@
+
+        </div>
+    </div>
+</div>
+
+<div class="modal " id="setModalWorkArea" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">योजना रिपोर्ट</h4>
+                <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="?">
+                <div class="modal-body">
+                    <div id="getworkarea"></div>
+                </div>
+                <div class="modal-footer text-center">
+                    <div class="row">
+                        @*<div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                            </div>
+                            <div class="clearfix"></div>*@
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(".PlanningDetail").click(function (e) {
+        e.preventDefault();
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("PlaningEntryDetail", "PlanningEntry")',
+            data: {
+                id: id[1] , // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetPlanningNameByWorkAreaId() {
+        debugger;
+        var value = $('#WorkArea_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetPlanningNameByWorkAreaId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#planningId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+
+<script>
+    $(".Reports").click(function (e) {
+        e.preventDefault();
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("partialReport", "Projects")',
+            data: {
+                id: id[1],
+                id1:id[2],
+                // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+<script src="~/Scripts/jquery.simplePagination.js"></script>
+<script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                selectOnClick:false,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+              //  hrefTextPrefix: '/Admin/PlanningEntry/KarayadeshIndex?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3,
+                onPageClick:function(pageNumber, event){
+                    debugger;
+                    $('#Pager_CurrentPage').val(pageNumber);
+                    //event.preventDefault();
+                    var FormToGet=$('#GetSearchForm');
+                    var FiscalYearRecordId=$('#fiscalyearid').val(),source=$('#source').val(),WorkArea=$('#WorkArea_Id').val(),Planning=$('#planningId').val(),PlaningEntrytypeID=$('#PlaningEntrytypeID').val(),isapproved=$('#isapproved').val();
+                    window.location = '/Admin/PlanningEntry/KarayadeshIndex?fiscalyearid='+FiscalYearRecordId+'&WorkArea_Id='+WorkArea+'&planningId='+Planning+'&PlaningEntrytypeID='+PlaningEntrytypeID+'&isapproved='+isapproved+'&Page='+pageNumber;
+                    debugger;
+                }
+            });
+        });
+</script>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getDateForm(id) {
+        debugger;
+        var planningid = id.split('_')[1];
+        if (isNaN(planningid)) {
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("PlanningEndDateExtendForm", "PlanningEntry")',
+            type: 'GET',
+            data: {
+                id:planningid
+
+            },
+            success: function (result) {
+                $('#getkaryakram').empty();
+                $('#getkaryakram').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+
+<script>
+
+    function OnSuccess(data) {
+        debugger;
+        
+        //  var url = '@Url.Action("Index", "Organization_Detail_SetUp")';
+        const Toast = Swal.mixin({
+            //toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 2000
+        });
+
+        Toast.fire({
+            type: 'success',
+            title: ' सुरक्षित गरियो'
+        })
+        //$('#myTab a[href="#Shartha"]').tab('show');
+        debugger;
+        // $("#contact_form").find('input[type = "submit"]').attr('disabled', 'disabled');
+       // $("#technical_form :input").attr('disabled', 'disabled');
+        //window.location.href = url;
+        //$(this).find('input[type = "submit"]').remove();
+        //reloadReport();
+
+    }
+</script>
+
+<script>
+     var $ = jQuery.noConflict();
+        $('#setModal').on('click', '#AddNewWorkArea', function () {
+   //     $('#setModal').modal('hide');
+       //values = {
+       //    'Organization_Name_Nepali': $('#Organization_Name_Nepali').val(),
+        //};
+        debugger;
+       // alert("sadasdad")
+    $.ajax({
+        type: "POST",
+        data: $('#FormName').serializeArray(),
+    url: '@Url.Action("PlanningEndDateExtendForm", "PlanningEntry")',
+    //data: $('#myForm').serialize(),
+    //datatype: "html",
+        success: function (data) {
+            alert("नयाँ योजनाको अन्त्य मिति थपियो");
+        location.reload();
+    }
+});
+   });
+</script>

@@ -1,0 +1,229 @@
+﻿
+@model Planning.Areas.Admin.Models.PaymentRecordViewModel.PaymentRecordViewModel
+
+<div class="row">
+
+    <div class="choose_sec">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-5"><h4>योजना तथा कार्यक्रम : </h4></div>
+            <div class="col-lg-9 col-md-8 col-sm-7">
+                <div class="i-checks">
+                    @Html.RadioButtonFor(model => model.PlanningEntryType, "O", new { @id = "oda", @class = "form-control-custom radio-custom"})
+                    <label for="oda">वडा स्तररिय</label>
+                    @Html.RadioButtonFor(model => model.PlanningEntryType, "N", new { @id = "nagar", @class = "form-control-custom radio-custom"})
+                    <label for="nagar">नगर स्तररिय</label>
+                    <span class="PlanningEntryTypeValidation" style="color:red;"></span>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Fiscal_Year_Record_Id)
+            @Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Fiscal_Year_Record_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Entry_Id)
+            @Html.DropDownListFor(model => model.Planning_Entry_Id, Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Planning_Entry_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Project_Id)
+            @Html.DropDownListFor(model => model.Project_Id, Planning.Utility.CommonUtility.GetProjectListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Project_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Planning_Entry_Id)
+            @Html.DropDownListFor(model => model.Planning_Entry_Id, Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Planning_Entry_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Organization_Detail_Id)
+            @Html.DropDownListFor(model => model.Organization_Detail_Id, Planning.Utility.CommonUtility.GetOrganizationDetail(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" , @OnChange = "GetOrganizationDetailsById()" })
+            @Html.ValidationMessageFor(model => model.Organization_Detail_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+        <div class="col-md-12">
+            <div id="OrganizationDetails"></div>
+        </div>
+        
+        @*<div class="col-lg-4 col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Payment_Type_Id)
+                    @Html.DropDownListFor(model => model.Payment_Type_Id, Planning.Utility.CommonUtility.GetPaymentType(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Payment_Type_Id, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Budget_Sub_Id)
+                @*@Html.DropDownListFor(model => model.Budget_Sub_Id, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSourceListFromSubBudgetType()" })*@
+                @Html.DropDownListFor(model => model.Budget_Sub_Id, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetContractFinancial()" })
+                @Html.ValidationMessageFor(model => model.Budget_Sub_Id, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="clearfix"></div>
+
+        <div id="ContractPaymentType"></div>
+
+
+        @*<div id="PaymentSourceType"></div>
+
+            @if (Model.PaymentRecordSourceDetail != null)
+            {
+                for (int i = 0; i < Model.PaymentRecordSourceDetail.Count; i++)
+                {
+                    <div class="form-group">
+                        @Html.HiddenFor(x => x.PaymentRecordSourceDetail[i].Payment_Record_Id)
+                        @{var sourcetype = Planning.Utility.CommonUtility.GetSourceTypeById(Model.PaymentRecordSourceDetail[i].Source_Type_Id ?? 0);}
+                        @{var loangrant = Planning.Utility.CommonUtility.GetLoanGrantNameById(Model.PaymentRecordSourceDetail[i].Loan_Grant_Id ?? 0);}
+                        @{var demand = Planning.Utility.CommonUtility.GetDemandOrNoDemand(Model.PaymentRecordSourceDetail[i].Demand_NoDemand_Id ?? 0);}
+                        @Html.HiddenFor(x => Model.PaymentRecordSourceDetail[i].Source_Id)
+                        @Html.HiddenFor(x => Model.PaymentRecordSourceDetail[i].Source_Sub_Type_Id)
+                        @Html.HiddenFor(x => Model.PaymentRecordSourceDetail[i].Source_Type_Id)
+                        @Html.HiddenFor(x => Model.PaymentRecordSourceDetail[i].Loan_Grant_Id)
+                        @Html.HiddenFor(x => Model.PaymentRecordSourceDetail[i].Demand_NoDemand_Id)
+
+                        <div class="col-md-3">@Html.LabelFor(model => model.Source_Type_Id)@Html.EditorFor(x => sourcetype, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.Loan_Grant_Id)@Html.EditorFor(x => loangrant, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.Demand_NoDemand_Id)@Html.EditorFor(x => demand, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                        <div class="col-md-3">@Html.LabelFor(model => model.Payment_Amount)@Html.EditorFor(x => x.PaymentSourceList[i].Payment_Amount, new { htmlAttributes = new { @class = "form-control" } })</div>
+                    </div>
+                                }
+                            }*@
+
+        <div class="clearfix"></div>
+        <p>&nbsp;</p>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                @*<button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>*@
+                <button type="submit" class="btn btn-success" onclick="return EntryTypeValidation()">सुरक्षित गर्नुहोस </button>
+                @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+            </div>
+        </div>
+
+
+        @*<div class="form-group">
+                <label class="col-lg-3  col-md-4 control-label"></label>
+                <div class="col-lg-7 col-md-7">
+                    <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                    <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("Index", "PaymentRecord")'">मुख्य मेनु</button>
+                </div>
+            </div>*@
+
+    </div>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetContractFinancial() {
+        debugger;
+
+        var PlanningEntryType = "";
+        var selected = $("input[type='radio'][name='PlanningEntryType']:checked");
+        PlanningEntryType = selected.val();
+
+        //if ($('#oda').attr("checked") != 'checked') {
+        //    PlanningEntryType = "O";
+        //} else if ($('#nagar').attr("checked") != 'checked') {
+        //    PlanningEntryType = "N";
+        //}
+        var PlanningEntryType = PlanningEntryType;
+
+
+        var fiscalYearId= $('#Fiscal_Year_Record_Id').val();
+        var subBudgetId= $('#Budget_Sub_Id').val();
+        //var PlanningEntryType= $('#PlanningEntryType').val();
+        var orgId = $('#Organization_Detail_Id').val();
+
+        var planningId = $('#Planning_Entry_Id').val();
+
+        $.ajax({
+            url: '@Url.Action("GetContractFinancial", "PaymentRecord")',
+            type: 'GET',
+            data: {
+                fiscalYearId: fiscalYearId,
+                subBudgetId: subBudgetId,
+                PlanningEntryType: PlanningEntryType,
+                orgId: orgId,
+                planningId:planningId,
+            },
+            success: function (result) {
+                $('#ContractPaymentType').empty();
+                $('#ContractPaymentType').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetSourceListFromSubBudgetType() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetSourceListFromSubBudgetType", "PaymentRecord")',
+            type: 'GET',
+            data: {
+                fiscalYearId: $('#Fiscal_Year_Record_Id').val(),
+                subBudgetId: $('#Budget_Sub_Id').val(),
+            },
+            success: function (result) {
+                $('#PaymentSourceType').empty();
+                $('#PaymentSourceType').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetOrganizationDetailsById() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetOrganizationDetailsById", "Projects")',
+            type: 'GET',
+            data: {
+                id: $('#Organization_Detail_Id').val(),
+            },
+            success: function (result) {
+                $('#OrganizationDetails').empty();
+                $('#OrganizationDetails').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+<script>
+    function EntryTypeValidation() {
+        debugger;
+        
+        $(".PlanningEntryTypeValidation").html("");
+        if (!$("input[type='radio'][name='PlanningEntryType']:checked").val()) {
+            $(".PlanningEntryTypeValidation").html("कुनै एक विकल्प छान्नुहोस्");
+            $("#oda").focus();
+            return false;
+        }
+    }
+</script>
+
+

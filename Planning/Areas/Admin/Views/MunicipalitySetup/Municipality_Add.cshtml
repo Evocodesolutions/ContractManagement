@@ -1,0 +1,105 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.MunicipalitySetupViewModel
+
+@*<link href="~/css/select2.css" rel="stylesheet" />
+    <script src="~/Scripts/select2.js"></script>*@
+
+<div class="row">
+
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.State_ID)
+            @Html.DropDownListFor(model => model.State_ID, Planning.Utility.CommonUtility.GetStateListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetDistrictTypeListNepali(this)" })
+            @Html.ValidationMessageFor(model => model.State_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.District_ID)
+            @Html.DropDownListFor(model => model.District_ID, Planning.Utility.CommonUtility.GetDistrictTypeListNepali(Model.State_ID??0), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.District_ID, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Municipality_Type)
+            @Html.DropDownListFor(model => model.Municipality_Type, Planning.Utility.CommonUtility.GetMunicipalityTypeListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+            @Html.ValidationMessageFor(model => model.Municipality_Type, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Municipality_Name_Nepali)
+            @Html.EditorFor(model => model.Municipality_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Municipality_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+ 
+    @if (Model.Municipality_ID>0  )
+    {
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.isActive)
+                @Html.CheckBoxFor(model => model.isActive, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.isActive, "", new { @class = "text-danger" })
+            </div>
+        </div>
+    }
+
+    @*<div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Municipality_Name_English)
+            @Html.EditorFor(model => model.Municipality_Name_English, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Municipality_Name_English, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status)
+            @Html.CheckBoxFor(model => model.Status, new { @class = "" })
+            @Html.ValidationMessageFor(model => model.Status)
+        </div>
+    </div>*@
+   
+    <div class="clearfix"></div>
+
+    </div>
+    <script type="text/javascript">
+        var $ = jQuery.noConflict();
+        function GetDistrictTypeListNepali(a) {
+            debugger;
+            var row = $(a).closest('.row');
+            var value = $(row).find('#State_ID option:selected').val();
+            if (value == null || value == 0) {
+                debugger;
+                var item = "<option>-- छान्नुहोस --</option>";
+                $(row).find("#District_ID").html(item);
+                return false;
+            }
+            $.ajax({
+                url: "@Url.Action("GetDistrictTypeListNepali", "CommonAjax",new { @area="Admin"})",
+                type: 'get',
+                datatype: "json",
+                data: { id: value },
+                success: function (data) {
+                    //var items = "";
+                    var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                    $.each(data, function (i, item) {
+                        items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                    });
+                    $(row).find("#District_ID").html(items);
+                },
+                failure: function () {
+                    alert('An error occurred.');
+                }
+            })
+        }
+    </script>
+
+    <script>
+        //var kk = jQuery.noConflict();
+        //kk(document).ready(function () {
+        //    kk("#State_ID").select2();
+        //    kk("#District_ID").select2();
+        //    kk("#Municipality_Type").select2();
+        //});
+    </script>

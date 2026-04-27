@@ -1,0 +1,521 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBC_KramgatViewModel
+
+@using Planning.Helpers
+<style>
+    .bahubarshira-display {
+        display: flex;
+        align-items: flex-end;
+    }
+</style>
+@using (Html.BeginCollectionItem("karmgatlist"))
+{
+    <fieldset>
+        <div class="row naya1" id="kramagat1" style="border: 1px solid black; border-radius: 5px; padding-top: 10px; background: beige; ">
+            <div class="col-11 col-xl-11 col-md-11 col-lg-11"></div>
+            <div class="btn-delete col-md-1 col-xl-1 xol-lg-1">
+                <a href='javascript:;' class="btn btn-danger btn-sm removesamitimember">
+                    <span class='fa fa-minus fa-1x'></span>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>कार्यक्रम</label>
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.TextBoxFor(model => model.KaryaKaram, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.KaryaKaram, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>खर्च शीर्षक</label>
+                    @Html.TextBoxFor(model => model.KarchaSirshark, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.KarchaSirshark, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>इकाई</label>
+                    @Html.DropDownListFor(model => model.ParimanId, Planning.Utility.CommonUtility.GetParimanList(), "--Select--", new { @class = "form-control", @id = "pariman" })
+                    @*@Html.ValidationMessageFor(model => model.StateId, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>परिमाण</label>
+                    @Html.TextBoxFor(model => model.ParimanDetail, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.Budget, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>प्रदेश</label>
+                    @Html.DropDownListFor(model => model.StateId, Planning.Utility.CommonUtility.GetProvinceList(), "--Select--", new { Onchange = "GetDistrict(this)", @class = "form-control state1", @id = "state" })
+                    @*@Html.ValidationMessageFor(model => model.StateId, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>जिल्ला</label>
+                    @Html.DropDownListFor(model => model.DistrictId, Planning.Utility.CommonUtility.GetDistrict(), "--Select--", new { Onchange = "GetPalika(this)", @class = "form-control district1", @id = "district" })
+                    @*@Html.ValidationMessageFor(model => model.DistrictId, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>पालिका</label>
+                    @Html.DropDownListFor(model => model.PalikaId, Planning.Utility.CommonUtility.GetVDC(Model.DistrictId), "--Select--", new { @class = "form-control palika1", @id = "palika" })
+                    @*@Html.ValidationMessageFor(model => model.PalikaId, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>निवेदक फाइल अप्लोड</label>
+
+                    @*@if (Model.NibedakFilePath == null)
+                {
+                    <input type="file" name="nibedakFile" id="nibedakFile" class="form-control nibedakFile" placeholder="Choose File" />
+                }
+                else if (Model.NibedakFilePath != null)
+                {
+                    var fileName = Path.GetFileName(Model.NibedakFilePath);
+                    <input type="file" name="nibedakFile" id="nibedakFile" class="form-control nibedakFile" placeholder="Choose File" value="@fileName" />
+                }*@
+                    @Html.TextBoxFor(m => m.NibedakFilePath1, new { type = "file", @class = "form-control", @placeholder = "Choose File" })
+                    @if (Model.NibedakFilePath != null)
+                    {
+
+                        <div class="col-md-3">
+                            @Html.HiddenFor(m => m.NibedakFilePath)
+                            <img src="@Model.NibedakFilePath" style="height:30px;width:30px;" />
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>श्रोत</label>
+                    @Html.DropDownListFor(model => model.SourceId, Planning.Utility.CommonUtility.GetSourceList(), new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.SourceId, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>लागत अनुमान रकम(रु हजारमा) </label>
+                    @Html.TextBoxFor(model => model.Budget, new {@class = "form-control"})
+                    @*@Html.ValidationMessageFor(model => model.Budget, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>सम्झौता रकम(कन्टिन्जेन्सी रकम सहित)(रु हजारमा) </label>
+                    @Html.TextBoxFor(model => model.SamjhautaRakam, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.SamjhautaRakam, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>हाल सम्मको खर्च (रु हजारमा)</label>
+                    @Html.TextBoxFor(model => model.KarchaAmount, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.Budget, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+
+            @*<div class="col-lg-3 col-md-6">
+            <label>DPR फाइल उपलोड</label>
+
+            <button type="button" id="btn-DPR" class="btn btn-primary btn-DPR pull-right" onclick="getNew1(this)"><i class="fa fa-plus"></i>&nbsp;थप्नुहोस्</button>
+
+
+            @if (Model.DPRFileList.Count > 0)
+            {
+                foreach (var item in Model.DPRFileList)
+                {
+                    @Html.Partial("_AddDPRFile", item);
+                }
+            }
+            else
+            {
+                for (var i = 1; i < 4; i++)
+                {
+                    @Html.Partial("_AddDPRFile", new Planning.Areas.Admin.Models.DPRFileViewModel());
+                }
+
+            }
+            <div class="DPR" id="DPR"></div>
+        </div>*@
+        <div class="col-xl-12 col-lg-12 col-md-12 pt-5 d-flex" style="display:flex;align-items: flex-end;">
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>सिर्जित दायित्व रकम (रु हजारमा) </label>
+                    @Html.TextBoxFor(model => model.SirgitDayityo, new { @class = "form-control" })
+                    @*@Html.ValidationMessageFor(model => model.DayittwaSrijanRakam, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>प्रस्तावित बजेट(रु हजारमा)</label>
+                    @Html.TextBoxFor(model => model.NextFYEstBudget, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.NextFYEstBudget, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>सम्झौता मिति </label>
+                    @Html.TextBoxFor(model => model.SamjhautaMiti, new { @class = "form-control", @placeholder = "____/__/__", @id = "samjhautaMiti" })
+                    @*@Html.ValidationMessageFor(model => model.SamjhautaMiti, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="form-group">
+                    <label>सम्पन्न हुनु पर्ने मिति </label>
+                    @Html.TextBoxFor(model => model.SampannaMiti, new { @class = "form-control", @placeholder = "____/__/__", @id = "sampannaMiti" })
+                    @*@Html.ValidationMessageFor(model => model.SampannaMiti, "", new { @class = "text-danger" })*@
+                </div>
+            </div>
+        </div>
+            <div class="col-xl-10 col-lg-12 col-md-12 col-12">
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        <label> बहुवर्षीय अयोजना हो/होइन </label>
+                        @Html.CheckBoxFor(model => model.BahuBarsiya, new { @class = "form-control BahuBarsiya " })
+                        @*@Html.ValidationMessageFor(model => model.BahuBarsiya, "", new { @class = "text-danger" })*@
+                    </div>
+                </div>
+                <div class="col-xl-12 col-lg-12 col-md-12 pt-5  BahuBarsiya1" hidden>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label> बहुवर्षिय आयोजनाको हकमा </label>
+                            <label>सम्झौता रकम </label>
+                            @Html.TextBoxFor(model => model.BahuBarisya_Samjhauta_Rakam, new { @class = "form-control" })
+                            @*@Html.ValidationMessageFor(model => model.BahuBarisya_Samjhauta_Rakam, "", new { @class = "text-danger" })*@
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 " style="padding-top: 24px;">
+                        <div class="form-group">
+                            <label>सम्झौता मिति </label>
+                            @Html.TextBoxFor(model => model.Bahubarsiya_Samjhauta_Miti, new { @class = "form-control", @placeholder = "____/__/__", @id = "bahubarsiyaSamjhautaMiti" })
+                            @*@Html.ValidationMessageFor(model => model.Bahubarsiya_Samjhauta_Miti, "", new { @class = "text-danger" })*@
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6" style="padding-top: 24px;">
+                        <div class="form-group">
+                            <label>बहुवर्षिय फाइल अप्लोड</label>
+                            @Html.TextBoxFor(m => m.BahuBarsiya_FilePath1, new { type = "file", @class = "form-control", @placeholder = "Choose File" })
+                            @*@if (Model.BahuBarsiya_FilePath == null)
+                        {
+                            <input type="file" name="bahuBarsiyaFile" id="uploadFile2" class="form-control" placeholder="Choose File" />
+                        }
+                        else if (Model.BahuBarsiya_FilePath != null)
+                        {
+                            var fileName = Path.GetFileName(Model.BahuBarsiya_FilePath);
+                            <input type="file" name="bahuBarsiyaFile" id="uploadFile2" class="form-control" placeholder="Choose File" value="@fileName" />
+                        }*@
+                            @if (Model.BahuBarsiya_FilePath != null)
+                            {
+
+                                <div class="col-md-3">
+                                    @Html.HiddenFor(m => m.BahuBarsiya_FilePath)
+                                    <img src="@Model.BahuBarsiya_FilePath" style="height:30px;width:30px;" />
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="form-group">
+                        <label>श्रोत सुनिश्चित प्राप्त हो/होइन </label>
+                        @Html.CheckBoxFor(model => model.Shrot_Sunischit, new { @class = "form-control Shrot_Sunischit" })
+                        @*@Html.ValidationMessageFor(model => model.Shrot_Sunischit, "", new { @class = "text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="col-xl-12 col-lg-12 col-md-12 pt-5  Shrot_Sunischit1" hidden>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label>श्रोत सुनिश्चित रकम (रु हजारमा) </label>
+                            @Html.TextBoxFor(model => model.Shrot_Sunischit_Rakam, new { @class = "form-control" })
+                            @*@Html.ValidationMessageFor(model => model.Shrot_Sunischit_Rakam, "", new { @class = "text-danger" })*@
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-group">
+                            <label>श्रोत सुनिश्चित फाइल अप्लोड</label>
+                            @*@if (Model.Shrot_Sunischit_FilePath == null)
+                        {
+                            <input type="file" name="shrotSunischitFilePath" id="shrotSunischitFilePath" class="form-control" placeholder="Choose File" />
+                        }
+                        else if (Model.Shrot_Sunischit_FilePath != null)
+                        {
+                            var fileName = Path.GetFileName(Model.Shrot_Sunischit_FilePath);
+                            <input type="file" name="shrotSunischitFilePath" id="shrotSunischitFilePath" class="form-control" placeholder="Choose File" value="@fileName" />
+                        }*@
+                            @Html.TextBoxFor(m => m.Shrot_Sunischit_FilePath1, new { type = "file", @class = "form-control", @placeholder = "Choose File" })
+                            @if (Model.Shrot_Sunischit_FilePath != null)
+                            {
+
+                                <div class="col-md-3">
+                                    @Html.HiddenFor(m => m.Shrot_Sunischit_FilePath)
+                                    <img src="@Model.Shrot_Sunischit_FilePath" style="height:30px;width:30px;" />
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-xl-12 col-lg-12 col-md-12 col-12">
+                <div class="col-lg-2 col-md-6">
+                    <div class="form-group">
+                        <label>प्रथम त्रैमासिक(%)</label>
+                        @Html.TextBoxFor(model => model.PrathamTrimasik, new { @class = "form-control PrathamTrimasik", Onchange = "pratham(this)" })
+                        @Html.TextBoxFor(model => model.PrathamTrimasikAmt, new { @class = "form-control PrathamTrimasikAmt", @readonly = "readonly" })
+
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="form-group">
+                        <label>दोस्रो त्रैमासिक(%)</label>
+                        @Html.TextBoxFor(model => model.DosroTrimasik, new { @class = "form-control DosroTrimasik", Onchange = "dosro(this)" })
+                        @Html.TextBoxFor(model => model.DosroTrimasikAmt, new { @class = "form-control DosroTrimasikAmt", @readonly = "readonly" })
+                    </div>
+
+
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="form-group">
+                        <label>तेस्रो त्रैमासिक(%)</label>
+                        @Html.TextBoxFor(model => model.TesroTrimasik, new { @class = "form-control TesroTrimasik", Onchange = "tesro(this)" })
+                        @Html.TextBoxFor(model => model.TesroTrimasikAmt, new { @class = "form-control TesroTrimasikAmt", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="form-group">
+                        <label>चौथो त्रैमासिक(%)</label>
+                        @Html.TextBoxFor(model => model.ChauthoTrimasik, new { @class = "form-control ChauthoTrimasik", Onchange = "chautho(this)" })
+                        @Html.TextBoxFor(model => model.ChauthoTrimasikAmt, new { @class = "form-control ChauthoTrimasikAmt", @readonly = "readonly" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <label>DPR फाइल उपलोड</label>
+
+                @*<button type="button" id="btn-DPR" class="btn btn-primary btn-DPR pull-right" onclick="getNew1(this)"><i class="fa fa-plus"></i>&nbsp;थप्नुहोस्</button>*@
+
+
+                @if (Model.DPRFileList.Count > 0)
+                {
+                    var count = Model.DPRFileList.Count;
+                    foreach (var item in Model.DPRFileList)
+                    {
+                        @Html.Partial("_AddDPRFile", item);
+                    }
+                    for (var i = 1; i <= 5 - count; i++)
+                    {
+                        @Html.Partial("_AddDPRFile", new Planning.Areas.Admin.Models.DPRFileViewModel());
+                    }
+                }
+                else
+                {
+                    for (var i = 1; i <= 5; i++)
+                    {
+                        @Html.Partial("_AddDPRFile", new Planning.Areas.Admin.Models.DPRFileViewModel());
+                    }
+
+                }
+                <div class="DPR" id="DPR"></div>
+            </div>
+
+        </div>
+    </fieldset>
+
+}
+
+<script>
+    $(document).ready(function () {
+        var value = "@Html.Raw(Model.NibedakFilePath)";
+        if (value != null) {
+            $(".nibedakFile").val(value);
+        }
+
+        var BahuBarsiya = "@Html.Raw(Model.BahuBarsiya)";
+        var Shrot_Sunischit = "@Html.Raw(Model.Shrot_Sunischit)";
+        if (BahuBarsiya) {
+            $(".BahuBarsiya1").show();
+        }
+        if (Shrot_Sunischit) {
+            $(".Shrot_Sunischit1").show();
+        }
+    });
+
+    function getNew1(e) {
+          $.ajax({
+          url: '@Url.Action("AddDPRFile", "PIU_PUDBC")',
+          type: 'GET',
+          data: {
+          },
+          success: function (result) {
+              $(e).closest('.naya1').find('.DPR').append(result);
+          },
+          error: function () {
+          }
+          });
+    }
+
+</script>
+<script>
+    $(".removesamitimember").click(function () {
+        $(this).parents(".naya1").remove();
+    });
+</script>
+<script>
+    $(".BahuBarsiya").change(function () {
+        debugger;
+        if (this.checked) {
+            $(".BahuBarsiya1").show();
+        }
+        else {
+            $(".BahuBarsiya1").hide();
+        }
+    });
+
+    $(".Shrot_Sunischit").change(function () {
+        if (this.checked) {
+            $(".Shrot_Sunischit1").show();
+        }
+        else {
+            $(".Shrot_Sunischit1").hide();
+        }
+    });
+</script>
+<script>
+    function pratham(e) {
+        debugger;
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.PrathamTrimasik').val();
+        var budget = $(row).find('.Budget').val();
+        if (value == null || value == "") {
+            value = 0;
+        }
+        if (budget == null || budget == "") {
+            budget = 0;
+        }
+        var calculate = parseFloat(value) * parseFloat(budget) / 100;
+        $(row).find('.PrathamTrimasikAmt').val(calculate);
+     
+    }
+    function dosro(e) {
+        debugger;
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.DosroTrimasik').val();
+        var budget = $(row).find('.Budget').val();
+        if (value == null || value == "") {
+            value = 0;
+        }
+        if (budget == null || budget == "") {
+            budget = 0;
+        }
+        var calculate = parseFloat(value) * parseFloat(budget) / 100;
+        $(row).find('.DosroTrimasikAmt').val(calculate);
+
+    }
+    function tesro(e) {
+        debugger;
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.TesroTrimasik').val();
+        var budget = $(row).find('.Budget').val();
+        if (value == null || value == "") {
+            value = 0;
+        }
+        if (budget == null || budget == "") {
+            budget = 0;
+        }
+        var calculate = parseFloat(value) * parseFloat(budget) / 100;
+        $(row).find('.TesroTrimasikAmt').val(calculate);
+
+    }
+    function chautho(e) {
+        debugger;
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.ChauthoTrimasik').val();
+        var budget = $(row).find('.Budget').val();
+        if (value == null || value == "") {
+            value = 0;
+        }
+        if (budget == null || budget == "") {
+            budget = 0;
+        }
+        var calculate = parseFloat(value) * parseFloat(budget) / 100;
+        $(row).find('.ChauthoTrimasikAmt').val(calculate);
+
+    }
+   
+   
+</script>
+<script>
+    function GetDistrict(e) {
+        debugger;
+        // var value = $("#state option:selected").val();
+         var row = $(e).closest('.naya1');
+         var value = $(row).find('.state1').val();
+
+         $.ajax({
+             url: "@Url.Action("GetDistrictByProvinceId", "CommonAjax")",
+             data: { id: value },
+             dataType: "json",
+             type: "POST",
+             error: function () {
+                 alert("An error occurred.");
+             },
+             success: function (data) {
+                 var items = "";
+
+                 $.each(data, function (i, item) {
+                     items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                 });
+
+                 // $("#district").html(items);
+
+                 $(row).find('.district1').html(items);
+             }
+         });
+    }
+
+    function GetPalika(e) {
+       // var value = $("#district option:selected").val();
+        var row = $(e).closest('.naya1');
+        var value = $(row).find('.district1').val();
+        $.ajax({
+            url: "@Url.Action("GetVDCbyDistrict", "CommonAjax")",
+            data: { id: value },
+            dataType: "json",
+            type: "POST",
+            error: function () {
+                alert("An error occurred.");
+            },
+            success: function (data) {
+                var items = "";
+
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+
+                //  $("#palika").html(items);
+                $(row).find('.palika1').html(items);
+            }
+        });
+    }
+
+</script>

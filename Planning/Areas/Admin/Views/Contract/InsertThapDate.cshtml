@@ -1,0 +1,128 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractThapDateViewModel
+@{
+    ViewBag.Title = "थप मिति";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">थप मिति</li>
+    </ul>
+</div>
+
+<div class="padding-md">
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <h3 class="step_ttl">@Planning.Utility.CommonUtility.GetYojanaName(Model.ContractId) थप मिति</h3>
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                        {
+                            @Html.ValidationSummary()
+
+                            <fieldset>
+                                <div class="row">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.HiddenFor(model => model.Id)
+                                            @Html.HiddenFor(model => model.ContractId)
+                                            @Html.LabelFor(model => Model.ThapDate)
+                                            @Html.TextBoxFor(model => model.ThapDate, new { @class = "form-control nepaliDate", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.ThapDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.ThapDateEng)
+                                            @Html.EditorFor(model => model.ThapDateEng, new { htmlAttributes = new { @class = "form-control", @readonly = "@readonly" } })
+                                            @Html.ValidationMessageFor(model => model.ThapDateEng, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.NirnayDate)
+                                            @Html.TextBoxFor(model => model.NirnayDate, new { @class = "form-control nepaliDate", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.NirnayDate, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => Model.NirnayDateEng)
+                                            @Html.EditorFor(model => model.NirnayDateEng, new { htmlAttributes = new { @class = "form-control", @readonly = "@readonly" } })
+                                            @Html.ValidationMessageFor(model => model.NirnayDateEng, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.DisplayNameFor(model => model.NirnayAdikari)
+                                            @Html.TextBoxFor(model => model.NirnayAdikari, new { @class = "form-control", @required = "required" })
+                                            @Html.ValidationMessageFor(model => model.NirnayAdikari, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="form-group">
+                                            @Html.DisplayNameFor(model => model.Remarks)
+                                            @Html.TextBoxFor(model => model.Remarks, new { @class = "form-control"})
+                                            @Html.ValidationMessageFor(model => model.Remarks, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="clearfix"></div>
+                                    <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                        <button type="submit" class="btn btn-success btnNext">सुरक्षित गर्नुहोस</button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<link href="~/NepaliDatePicker/nepali.datepicker.v3.7.min.css" rel="stylesheet" />
+<script src="~/NepaliDatePicker/nepali.datepicker.v3.7.min.js"></script>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+    var $ = jQuery.noConflict();
+        function GetNepaliCurrentDate() {
+            var selectedDate = NepaliFunctions.GetCurrentBsDate();
+            var month = (selectedDate.month.toString().length === 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length === 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        }
+        function GetADDate() {
+            var selectedDate = NepaliFunctions.GetCurrentAdDate();
+            var month = (selectedDate.month.toString().length == 2) ? selectedDate.month : '0' + selectedDate.month;
+            var day = (selectedDate.day.toString().length == 2) ? selectedDate.day : '0' + selectedDate.day;
+            var date = selectedDate.year + '-' + month + '-' + day;
+            return date;
+        }
+        function NepaliDatePickerCalWithAdDateConverter(NpDate, AdDate) {
+            var cDate = GetNepaliCurrentDate();
+            NpDate.nepaliDatePicker({
+                ndpYear: true,
+                ndpMonth: true,
+                readOnlyInput: true,
+                onChange: function (a) {
+                    AdDate.value = a.ad;
+                }
+            });
+            NpDate.value = NpDate.value || cDate;
+            AdDate.value = AdDate.value || (AdDate.value === '1/1/0001 12:00:00 AM' || AdDate.value === '') ? GetADDate() : AdDate.value;
+        }
+        $(function () {
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('ThapDate'), document.getElementById('ThapDateEng'));
+            NepaliDatePickerCalWithAdDateConverter(document.getElementById('NirnayDate'), document.getElementById('NirnayDateEng'));
+        })
+    </script>
+}
+

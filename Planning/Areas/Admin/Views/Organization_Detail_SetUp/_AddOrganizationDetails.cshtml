@@ -1,0 +1,191 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+@{
+    ViewBag.Title = "CreateOrganization_Detail";
+   
+}
+
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">संगठनको विवरण  राख्नुहोस</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+
+    
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+
+                        <div class="tab-pane fade in active" id="fiscalYearRecord">
+                            <h3 class="step_ttl">संगठनको विवरण राख्नुहोस </h3>
+
+
+                            @* @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well form-horizontal", @id = "contact_form" }))*@
+                            @using (Ajax.BeginForm("ajaxCreateOrganization_Detail", "Organization_Detail_SetUp", new AjaxOptions { HttpMethod = "POST", OnSuccess = "OnSuccess", OnFailure = "OnFailure" }, new { id = "FormName" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                @*<div class="select-organization">
+                                        <h5><strong>संगठन प्रकार छान्नुहोस् </strong></h5>
+                                        <div class="radionormal">
+                                            उपभोक्ता समिति:&nbsp;@Html.RadioButton("OrgType", "उपभोक्ता समिति", new { @id = "upabhokta", onclick = "showUpabhoktaSamiti()" }) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            संस्था:&nbsp;@Html.RadioButton("OrgType", "संस्था", new { @id = "sanstha", onclick = "showSanstha()" })&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            निजि क्षेत्र:&nbsp;@Html.RadioButton("OrgType", "निजि क्षेत्र", new { @id = "nijiSanstha", onclick = "showNijiSanstha()" })
+                                        </div>
+                                    </div>*@
+
+                                <div class="choose_sec">
+                                    <div class="row">
+                                        <div class="col-lg-3 col-md-4 col-sm-5"><h4>संगठन प्रकार छान्नुहोस्  : </h4></div>
+                                        <div class="col-lg-9 col-md-8 col-sm-7">
+                                            <div class="i-checks">
+                                                @foreach (var item in Model.OrganizationTypes)
+                                                {
+                                                    if (item.Organization_Type_Id == 1)
+                                                    {
+                                                        @Html.RadioButtonFor(model => model.Organization_Type_Id, item.Organization_Type_Id, new { @class = "form-control-custom radio-custom", @Checked = "checked", @id = item.Organization_Type_Id, @onclick = "getOrganizationTypeForm()" })
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.RadioButtonFor(model => model.Organization_Type_Id, item.Organization_Type_Id, new { @class = "form-control-custom radio-custom", @id = item.Organization_Type_Id, @onclick = "getOrganizationTypeForm()" })
+
+                                                    }
+
+                                                    @*@Html.RadioButtonFor(model => model.Organization_Type_Id, item.Organization_Type_Id, new { @class = "form-control-custom radio-custom",@id=item.Organization_Type_Id, @onclick = "getOrganizationTypeForm()" })*@
+
+                                                    <label for="@item.Organization_Type_Id">@item.Organiation_Type_Name_Nepali</label>
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                </div>
+
+                                <br /><br />
+                                <div id="organizationdiv">
+                                    <div class="getUpabhoktaSamiti">@Html.Partial("_newUpabhoktaSamithi")</div>
+                                    @*<div class="getSanstha">@Html.Partial("Organization_Detail_Add")</div>
+                                        <div class="getNijiChhetra">@Html.Partial("_NijiChhetra")</div>*@
+
+                                </div>
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+      
+
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetOrganizationByTypeId() {
+        debugger;
+        var value = $('#Organization_Type_Id option:selected').val();
+
+        $("#orgTypeId").val(value);
+    }
+</script>
+
+
+<script>
+    //$("#fiscalYearRecord").hide();
+    //$("#upabhokta").on("change", (event) => {
+    //    $("#fiscalYearRecord").show();
+    //});
+
+
+
+ //   $(".getUpabhoktaSamiti").hide();
+    $(".getSanstha").hide();
+    $(".getNijiChhetra").hide();
+
+
+    function getOrganizationTypeForm() {
+        debugger;
+        var OrganizationType = "";
+        var selected = $("input[type='radio'][name='Organization_Type_Id']:checked");
+        OrganizationType = selected.val();
+        var OrganizationType = OrganizationType;
+
+            $.ajax({
+            url: '@Url.Action("ProjectViewloadformByTypeIdp", "Organization_Detail_SetUp")',
+            type: 'GET',
+            data: {
+                id: OrganizationType
+            },
+            success: function (result) {
+                $('#organizationdiv').empty();
+                $('#organizationdiv').html(result);
+            },
+            error: function () {
+            }
+            });
+
+        //if (OrganizationType == 1) {
+        //        $(".getUpabhoktaSamiti").show();
+        //        $(".getSanstha").hide();
+        //        $(".getNijiChhetra").hide();
+        //}
+        //else if (OrganizationType == 2) {
+        //        $(".getSanstha").show();
+        //        $(".getUpabhoktaSamiti").hide();
+        //        $(".getNijiChhetra").hide();
+        //}
+        //else if (OrganizationType == 3) {
+        //        $(".getNijiChhetra").show();
+        //        $(".getUpabhoktaSamiti").hide();
+        //        $(".getSanstha").hide();
+        //}
+    };
+
+
+    //function showUpabhoktaSamiti() {
+    //    $(".getUpabhoktaSamiti").show();
+    //    $(".getSanstha").hide();
+    //    $(".getNijiChhetra").hide();
+    //}
+    //function showSanstha() {
+    //    $(".getSanstha").show();
+    //    $(".getUpabhoktaSamiti").hide();
+    //    $(".getNijiChhetra").hide();
+    //}
+    //function showNijiSanstha() {
+    //    $(".getNijiChhetra").show();
+    //    $(".getUpabhoktaSamiti").hide();
+    //    $(".getSanstha").hide();
+    //}
+
+</script>
+
+<script type="text/javascript">
+
+    function OnSuccess(data) {
+        alert("");
+     }
+    function OnFailure(data) {
+        alert("");
+     }
+</script>
+
+
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>*@

@@ -1,0 +1,167 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.AnumanitAayeSourceViewModel
+
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutForMaster.cshtml";
+
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">अनुमानित आय सूची</li>
+    </ul>
+</div>
+<div class="padding-md">
+    @if (ViewBag.success != null)
+    {
+        <div class="alert alert-success">
+            <strong>Well done!</strong> @ViewBag.success
+        </div>
+    }
+    @if (TempData["SuccessMsg"] != null)
+    {
+        <script>alert("@TempData["SuccessMsg"]");</script>
+    }
+
+    @if (TempData["Msg"] != null)
+    {
+        <script>alert("@TempData["Msg"]");</script>
+    }
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2>अनुमानित आय सूची</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ अनुमानित आय राख्नुहोस्", "Create", null, new { @class = "btn btn-success btn_add btn-xs" })
+                    <div style="float: right;">
+                        <input type="button" class="btn btn-success btn_add btn-xs" onclick="tableToExcel('div_print', ' रिपोर्ट')" value="Excel मा लैजानुहोस" />
+                    </div>
+                </div>
+
+                <div class="row" style="padding-left:30%;">
+                    <h3>आर्थिक वर्ष @Html.DropDownList("FiscalYearRecordId", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --") को अनुमानित आय</h3>
+                    
+                    @*<h3>आर्थिक वर्ष @Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle())को अनुमानित आय</h3>*@
+                </div>
+
+                <table class="table table-bordered table-condensed table-hover table-striped" id="div_print">
+                    <thead>
+                        <tr class="success">
+                            <th>सि.न.</th>
+                            <th>व्यहोरा शिर्षक</th>
+                            @*<th>स्रोत</th>*@
+                            <th>रकम</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AnumanitAayeSourceViewModelList)
+                        {
+                            <tr>
+                                <td>@i</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.DemandLoan)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Source)</td>*@
+                                <td> @item.Source &nbsp; @item.SourceSubType &nbsp; @item.SourceType</td>
+                                <td class="totalamount">@Html.DisplayFor(modelItem => item.Amount)</td>
+
+                                <input type="text" id="hidenSourceAmount-@i" class="hidden paymentsource" name="pay" value="@item.Amount" />
+
+                                @*<td>
+                                        <a class="btn btn-success btn-sm" title="Edit" href="@Url.Action("Edit", "AnumanitAayeSource", new { id = item.Anumanit_Aaye_Source_Id })"><i class="fa fa-edit"></i> सच्याउनुहोस्</a>
+                                        <a class="btn btn-danger btn-sm" title="delete" href="@Url.Action("Delete", "AnumanitAayeSource", new { id = item.Anumanit_Aaye_Source_Id})" onclick="return confirm('Are you sure you wish to delete?');"><i class="fa fa-times"></i> हटाउनुहोस्</a>
+                                    </td>*@
+                            </tr>
+                            i++;
+                        }
+                        <tr class="success">
+                            <th></th>
+                            <th>जम्मा</th>
+                            @*<th><input type="text" class="finalAmount" disabled="disabled" name="amt"/></th>*@
+                            <th><label class="finalAmount" name="amt"></label></th>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+    , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"             xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]                                  ><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table>{table}</table></body></html>'
+    , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+    , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            if (!table.nodeType) table = document.getElementById(table)
+            var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+            window.location.href = uri + base64(format(template, ctx))
+        }
+    })()
+
+</script>
+<script src="~/Scripts/jquery.simplePagination.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var currentPageByDipen=@Model.Pager.CurrentPage,
+            TotalItems=@Model.Pager.TotalItems,
+            ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                selectOnClick:false,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3,
+                onPageClick:function(pageNumber, event){
+                    debugger;
+                    $('#Pager_CurrentPage').val(pageNumber);
+                    event.preventDefault();
+                    var FormToGet=$('#GetSearchForm');
+                    var FiscalYearRecordId=$('#FiscalYearRecordId').val();
+                    window.location = '/Admin/AnumanitAayeSource/Index?FiscalYearRecordId=' + FiscalYearRecordId + '&Page=' + pageNumber;
+                    debugger;
+                }
+            });
+        var sum = 0;
+        var sumTotal = 0;
+        $('.paymentsource').each(function () {
+            sum += parseFloat(this.value);
+        });
+        sumTotal = parseFloat(sum);
+        //$('.finalAmount').val(sumTotal);
+        $(".finalAmount").html(sumTotal);
+        $('#FiscalYearRecordId').change(function () {
+            debugger;
+            var pageNumber=$('#dark-pagination').pagination('getcurrentPageByDipen');
+            var FiscalYearRecordId=$('#FiscalYearRecordId').val();
+            debugger;
+            window.location = '/Admin/AnumanitAayeSource/Index?FiscalYearRecordId=' + FiscalYearRecordId + '&Page=' + pageNumber;
+        });
+    })
+</script>

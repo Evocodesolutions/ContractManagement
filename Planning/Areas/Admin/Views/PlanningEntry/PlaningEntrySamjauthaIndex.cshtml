@@ -1,0 +1,483 @@
+﻿
+@model Planning.Areas.Admin.Models.PlaningEntryViewModel.PlanningEntryViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int i = ((Model.Pager.CurrentPage - 1) * Model.Pager.PageSize) + 1;
+}
+
+<link href="~/select2-4.0.6-rc.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="~/select2-4.0.6-rc.1/dist/js/select2.full.min.js"></script>
+
+<div id="dialog-confirm" style="display: none">
+    <p>
+        <span class="ui-icon ui-icon-alert" style="float: left; margin: 0 7px 20px 0;"></span>
+        Are you sure to delete?
+    </p>
+</div>
+<div id="dialog-edit" style="display: none">
+</div>
+<div id="dialog-detail" style="display: none">
+</div>
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">प्रविष्टि योजना</li>
+    </ul>
+</div><!-- breadcrumb -->
+<div class="padding-md">
+    <div>
+        @using (Html.BeginForm("", "", FormMethod.Get, new { @id = "GetSearchForm" }))
+        {
+            <fieldset>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <label>आर्थिक वर्ष</label>
+                                @Html.DropDownList("fiscalyearid", Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", onchange = "GetWorkAreaIdByFischalyearId()" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>कार्यक्षेत्र</label>
+                                @Html.DropDownList("WorkArea_Id", Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control", onchange = "GetPlanningNameByWorkAreaId()" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>योजना</label>
+                                @Html.DropDownList("planningId", Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>स्तरीय</label>
+                                @Html.DropDownList("PlaningEntrytypeID", Planning.Utility.CommonUtility.GetPlanningtype(), "-- छान्नुहोस --", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-2">
+                                <label>योजना स्वीकृति</label>
+                                @Html.DropDownList("isapproved", new List<SelectListItem>
+                                {
+                                new SelectListItem{ Text="छानुहोस", Value = null },
+                                new SelectListItem{ Text=" सम्झौता भएको  ", Value = "True" },
+                                new SelectListItem{ Text="सम्झौता हुन बाकी", Value = "False" },
+                                }, new { @class = "form-control" })
+                                @*@Html.DropDownList("isapproved", Planning.Utility.CommonUtility.GetStatus(), "-- छान्नुहोस --", new { @class = "form-control" })*@
+                            </div>
+                            <div class="col-md-2" >
+                                <input type="submit" name="submit" id="submit" value="खाेज्नुहाेस" class="btn btn-info " />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        }
+    </div>
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <div class="header-list" style="text-align: center">
+                    <h2> योजना सम्झौताहरु</h2>
+                </div>
+                <hr />
+                <div class="panel-heading">
+                    @Html.ActionLink("नयाँ खर्च राख्नुहोस", "Create", new { area = "Admin", controller = "KharchaEntry" }, new { @class = "btn btn-success btn_add btn-xs" })
+                    @*@Html.ActionLink("नयाँ खर्च राख्नुहोस", "Create", "KharchaEntry", new { @class = "btn btn-success btn_add btn-xs" })*@
+                </div>
+                <table class="table table-bordered table-condensed table-hover table-striped">
+                    <thead>
+                        <tr class="success">
+                            <th>क्र.स.</th>
+                            <th>@Html.DisplayNameFor(model => model.FiscalYearRecordId)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.Project_Id)</th>*@
+                            <th>@Html.DisplayNameFor(model => model.PlanningName)</th>
+                            <th>
+                                @Html.DisplayNameFor(model=>model.Karyakram_Id)
+                            </th>
+                            <th>@Html.DisplayNameFor(model => model.Planning_Entry_Type)</th>
+                            @*<th>@Html.DisplayNameFor(model => model.State_Id)</th>*@
+                            <th>@Html.DisplayNameFor(model => model.District_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.Municipality_Id)</th>
+                            <th>@Html.DisplayNameFor(model => model.Planning_Estimated_Amount)</th>
+                            @*<th><label>योजना स्वीकृति</label></th>*@
+                            <th>
+                                @*प्रक्रिया*@ योजना सम्झौता अवोस्था
+                            </th>
+                            <th>
+                                सम्पादन
+                            </th>
+                            <th>
+                                विवरण
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PlanningEntryViewModelList)
+                        {
+                            <tr>
+                                @*<td>@i</td>*@
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(i.ToString())</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.FiscalYearRecord)</td>*@
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.FiscalYearRecord)</td>
+                                @*<td>@Html.DisplayFor(modelItem => item.Project)</td>*@
+                                <td>@Html.DisplayFor(modelItem => item.PlanningName)</td>
+                                <td>
+                                    @Html.DisplayFor(modelItem=>item.KaryekamName)
+                                </td>
+                                <td>
+                                    @if (item.PlanningEntryType == "O")
+                                    {
+                                        <span style="color:darkorange">वडास्तरीय</span>
+                                    }
+                                    else if (item.PlanningEntryType == "N")
+                                    {
+                                <span style="color:darkblue">
+                                    नगरस्तररिय
+                                </span>
+                                    }
+                                </td>
+                                @*<td>@Html.DisplayFor(modelItem => item.State)</td>*@
+                                <td>@Html.DisplayFor(modelItem => item.District)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Municipality)</td>
+                                @*<td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Planning_Estimated_Amount.ToString())</td>*@
+                                <td>@Html.DisplayFor(modelItem => item.Planning_Estimated_Amount) (@Html.DisplayFor(modelItem => item.TotalSpendinKhracha))</td>
+                                @*<td>
+                                    @if (item.Planing_Entry_Acceptance == true)
+                                    {
+                                        <label style="color:green">प्रमाणित भएको</label>
+                                    }
+                                    else
+                                    {
+                                        <label style="color:red">प्रमाणित नभएको</label>*@
+                                        @*@Html.ActionLink("प्रमाणित गर्नुहोस", "PlanningEntryAcceptance", "PlanningEntry", new { @id = item.Planning_Entry_Id, id1 = item.FiscalYearRecordId }, new { @style = "color:red;" })*@
+                                    @*}
+                                </td>*@
+                                <td>
+                                  
+
+                                    @if (item.iscontractAwarded == true)
+                                    { 
+                                         <span data-toggle="modal" data-target="#setModalWorkArea">
+                                        <button type="button" class="btn btn-info Reports" id="@("report_"+ @item.Planning_Entry_Id +"_" +@item.FiscalYearRecordId)" data-placement="top" title="रिपोर्ट" data-toggle="tooltip"><i class="glyphicon glyphicon-list-alt">  सम्झौताको रिपोर्ट</i></button>
+                                    </span>
+                                        @*<a class="btn btn-success btn-lg" title="योजना सम्झौता सच्याउनुहोस्" href="@Url.Action("SamjahauthaForm", "Projects", new { id = item.Planning_Entry_Id,id1=item.FiscalYearRecordId })"><i class="glyphicon glyphicon-log-out"> सम्झौता विवरण</i></a>*@
+                                        @*<a class="btn btn-primary btn-sm" title="" href="@Url.Action("Projects", "Projects", new { id = item.Planning_Entry_Id,id1=item.FiscalYearRecordId })"><i class="fa fa-edit"></i> योजना सम्झौता  गर्नुहोस</a>*@
+                                        }
+                                        else
+                                        {
+                                        <a class="btn btn-warning btn-lg" title="योजना सम्झौता गर्नुहोस्" href="@Url.Action("SamjahauthaForm", "Projects", new { id = item.Planning_Entry_Id,id1=item.FiscalYearRecordId })"><i class="glyphicon glyphicon-log-out"> सम्झौता गर्नुहोस</i></a>
+
+                                        @*<a class="btn btn-warning btn-lg" title="योजना सम्झौता  गर्नका लागि पहिले प्रमाणित गर्नुहोस" href="#"><i class="glyphicon glyphicon-log-out"> सम्झौता</i> </a>*@
+                                        }
+
+</td>
+                                <td>
+                                    @if (item.iscontractAwarded == true)
+                                    {
+
+                                        @*<a class="btn btn-success btn-sm" title="प्रमाणित भेेसकेको डाटा सच्याउन मिल्देेन्" href="@Url.Action("Edit", "PlanningEntry", new { id = item.Planning_Entry_Id, })" @(item.Planing_Entry_Acceptance == true ? "disabled='disabled'" : "")><i class="fa fa-edit"></i> सच्याउनुहोस्</a>*@
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-success " title="सच्याउनुहोस्" href="@Url.Action("Edit", "PlanningEntry", new { id = item.Planning_Entry_Id })"><i class="fa fa-edit"></i> </a>
+                                    }
+                                </td>
+                           
+                                <td>
+                                    <div class="input-group-btn">
+                                        <span data-toggle="modal" data-target="#setModalWorkArea">
+                                            <button type="button" class="btn btn-info PlanningDetail" id="kharcha_@item.Planning_Entry_Id" data-placement="top" title="" data-toggle="tooltip"><i class="glyphicon glyphicon-list-alt"></i></button>
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    </tbody>
+                </table>
+                <div class="row center-block">
+                    <div class="col-lg-6 col-lg-offset-3 col-md-offset-3 col-sm-offset-3 col-xs-offset-3 col-md-6 col-sm-6 col-xs-6">
+                        <div class="pagination-holder black clearfix">
+                            <ul id="dark-pagination" class="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*modal for detail*@
+            <div class="modal fade" id="setModalWorkArea" role="dialog">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title text-center">योजना तथा कार्यक्रमको विवरण</h4>
+                            <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        </div>
+                        <form method="post" enctype="multipart/form-data" action="?">
+                            <div class="modal-body">
+                                <div id="getworkarea"></div>
+                            </div>
+                            <div class="modal-footer text-center">
+                                <div class="row">
+                                    @*<div class="col-md-6">
+                                    <button type="reset" class="btn btn-info">Clear</button>
+                                </div>
+                                <div class="col-md-6 text-left">
+                                    <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                                </div>
+                                <div class="clearfix"></div>*@
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(".PlanningDetail").click(function (e) {
+        e.preventDefault();
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("PlaningEntryDetail", "PlanningEntry")',
+            data: {
+                id: id[1] , // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+
+
+@*<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetPlanningNameByWorkAreaId() {
+        debugger;
+        var value = $('#WorkArea_Id option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetPlanningNameByWorkAreaId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#planningId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>*@
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    // var workareavaluee=$("#WorkArea_Id").val();
+    var wkid=  $('#WorkArea_Id').val();
+    GetWorkAreaIdByFischalyearId();
+    if (wkid!="") {
+       // alert("dasdasdasd");
+        //debugger;
+        var value = $('#fiscalyearid option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#WorkArea_Id").html(item);
+
+        }
+        $.ajax({
+            url: "@Url.Action("GetWorkAreaByFischalYearforKhracha", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+        datatype: "json",
+        data: { id: value },
+        success: function (data) {
+            //var items = "";
+            var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+            $.each(data, function (i, item) {
+                items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+            });
+            $("#WorkArea_Id").html(items);
+            $("#WorkArea_Id").val(wkid);
+        },
+        failure: function () {
+            alert('An error occurred.');
+        }
+    })
+    }
+    function GetWorkAreaIdByFischalyearId() {
+        debugger;
+        var value = $('#fiscalyearid option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#WorkArea_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetWorkAreaByFischalYearforKhracha", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#WorkArea_Id").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    var yojanaid=$('#planningId').val();
+    debugger;
+    GetPlanningNameByWorkAreaId();
+    if (yojanaid!="") {
+
+        var value = $('#WorkArea_Id option:selected').val();
+        if (value == null || value == 0 ||value=="-- छान्नुहोस --") {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+          ///  return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetPlanningNameByWorkAreaId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+        datatype: "json",
+        data: { id: value },
+        success: function (data) {
+            //var items = "";
+            var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+            $.each(data, function (i, item) {
+                items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+            });
+            $("#planningId").html(items);
+            $("#planningId").val(yojanaid);
+        },
+        failure: function () {
+            alert('An error occurred.');
+        }
+    })
+    }
+    function GetPlanningNameByWorkAreaId() {
+        debugger;
+        var value = $('#WorkArea_Id option:selected').val();
+        if (value == null || value == 0 || value=="-- छान्नुहोस --") {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetPlanningNameByWorkAreaId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#planningId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+
+<script src="~/Scripts/jquery.simplePagination.js"></script>
+<script type="text/javascript">
+        $(function () {
+            var currentPageByDipen=@Model.Pager.CurrentPage,
+                TotalItems=@Model.Pager.TotalItems,
+                ItemsOnPage=@Model.Pager.PageSize;
+            $('#dark-pagination').pagination({
+                items: TotalItems,
+                selectOnClick:false,
+                itemsOnPage: ItemsOnPage,
+                cssStyle: 'light-theme',
+                //hrefTextPrefix: '/Admin/PlanningEntry/PlanningEntryReport?FiscalYearRecordId='+FiscalYearRecordId+'&source='+source+'&WorkArea='+WorkArea+'&Planning='+Planning+'&NirwachanChetra='+NirwachanChetra+'&BeneficiariesGroup='+BeneficiariesGroup+'&Page=',
+                currentPageByDipen: currentPageByDipen,
+                displayedPages:3,
+                onPageClick:function(pageNumber, event){
+                    debugger;
+                    $('#Pager_CurrentPage').val(pageNumber);
+                    event.preventDefault();
+                    var FormToGet=$('#GetSearchForm');
+                    var fiscalYearRecordId=$('#fiscalyearid').val(),WorkArea_Id=$('#WorkArea_Id').val(),planningId=$('#planningId').val(),PlaningEntrytypeID=$('#PlaningEntrytypeID').val(),isapproved=$('#isapproved').val();
+                    window.location = '/Admin/PlanningEntry/PlaningEntrySamjauthaIndex?fiscalyearid='+fiscalYearRecordId+'&WorkArea_Id='+WorkArea_Id+'&planningId='+planningId+'&PlaningEntrytypeID='+PlaningEntrytypeID+'&isapproved='+isapproved+'&Page='+pageNumber;
+                    debugger;
+                }
+            });
+        });
+</script>
+
+<script>
+    $('#fiscalyearid').select2(
+         { width: '100%' });
+    $('#WorkArea_Id').select2(
+         { width: '100%' });
+    $('#planningId').select2(
+         { width: '100%' }
+        );
+    $('#PlaningEntrytypeID').select2(
+         { width: '100%' });
+    $('#isapproved').select2(
+         { width: '100%' });
+</script>
+
+
+<script>
+    $(".Reports").click(function (e) {
+        e.preventDefault();
+        debugger;
+        var btnid = $(this).attr('id');
+        var id = btnid.split("_");
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("partialReport", "Projects")',
+            data: {
+                id: id[1],
+                id1:id[2],
+                // < note use of 'this' here
+                //access_token: $("#access_token").val()
+            },
+            success: function (result) {
+              //  alert('ok');
+                $('.modal-body').empty();
+                $('.modal-body').append(result);
+            },
+            error: function (result) {
+                alert('error');
+            }
+        });
+    });
+</script>
+
+
+

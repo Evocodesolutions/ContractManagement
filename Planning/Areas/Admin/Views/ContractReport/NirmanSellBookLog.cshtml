@@ -1,0 +1,317 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    table, td {
+        border: 1px solid black;
+        text-align: left;
+        padding: 5px !important;
+    }
+
+    th {
+        border: 1px solid black;
+        text-align: center;
+        padding: 5px !important;
+    }
+    @@media print{@@page {size: landscape}}
+</style>
+
+<div style="padding: 0px 5px 0px 5px">
+    @Html.Partial("_Header")
+    <div style="text-align: center; color: black">
+        <p style="font-size: 14px">कार्यालय कोड नं.:</p>
+        <p style="font-size: 14px;">निर्माण तथा खरीद कार्यको अभिलेख खाता</p>
+    </div>
+    <div>
+        <h4>खाता नं. :-</h4>
+        <div class="row" style="overflow:auto">
+            <div class="col-md-5 col-5" style="padding-right:1px;">
+                <table style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>बोलपत्र दाताको विवरण</th>
+                            <th>योजना/निर्माण कार्यको विवरण</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td> बोलपत्र दाताको नामः @String.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList())</td>
+                            <td>योजना/निर्मान कार्यको नामः @Model.ProjectName</td>
+                        </tr>
+                        <tr>
+                            <td>बोलपत्र दाताको ठेगानाः @Model.ConsultantList.Select(x=> x.Address).FirstOrDefault() </td>
+                            <td>कार्यान्वयन हुने स्थानः @Model.ProjectAddress </td>
+                        </tr>
+                        <tr>
+                            <td>पान नं @Model.Consultants.Office_Pan_Number : @Planning.Utility.NepaliEnglishNumber.English_Nepali(String.Join(", ", Model.ConsultantList.Select(x => x.Office_Pan_Number).ToList())) </td>
+                            <td>सम्झौता नं. @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber)</td>
+                        </tr>
+                        <tr>
+                            <td>संस्था दर्ता नं @Model.Consultants.Registration_Number : @Planning.Utility.NepaliEnglishNumber.English_Nepali(String.Join(", ", Model.ConsultantList.Select(x => x.Registration_Number).ToList())) </td>
+                            <td>सम्झौता भएको मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate) </td>
+                        </tr>
+                        <tr>
+                            <td>ईजाजत नं. @Model.Consultants.EjajatNumber : @Planning.Utility.NepaliEnglishNumber.English_Nepali(String.Join(", ", Model.ConsultantList.Select(x => x.EjajatNumber).ToList())) </td>
+                            <td>सम्झौता रकम @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt)</td>
+                        </tr>
+                        <tr>
+                            <td>ईजाजतको बर्ग @Model.Consultants.EjajatType : @String.Join(", ", Model.ConsultantList.Select(x => x.EjajatNumber).ToList()) </td>
+                            <td>कार्य सम्पन्न गर्नुपर्ने मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)</td>
+                        </tr>
+                        <tr>
+                            <td>सम्पर्क फोन नं : @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ConsultantList.Select(x => x.ContactNumber).FirstOrDefault()) </td>
+                            <td>कार्य आदेश मिति : @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BolpatraDate)</td>
+                        </tr>
+                        <tr>
+                            <td>ईमेल	: @Model.Consultants.Email : @String.Join(", ", Model.ConsultantList.Select(x => x.Email).ToList())</td>
+                            <td>म्याद थप मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThapDates.ThapDate) </td>
+                        </tr>
+                        <tr>
+                            <td>कारोबार हुने बैङ्क खाता नं @Model.Bank_guarantee_List.Select(x=>x.Bank_guarantee_Name).FirstOrDefault() </td>
+                            <td>भेरिएसन मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.VariationList.OrderByDescending(x=> x.VoDate).Select(x=> x.VoDate).FirstOrDefault()) </td>
+                        </tr>
+                        <tr>
+                            <td>बैङ्कको नाम र ठेगाना @Model.Bank_guarantee_List.Select(x => x.Bank_guarantee_Name).FirstOrDefault() </td>
+                            <td>कार्य स्विकार मिति, कार्य सम्पन्न मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)	</td>
+                        </tr>
+                        <tr>
+                            <td>मुख्य सम्पर्क व्यक्ति @String.Join(", ", Model.ConsultantList.Select(x => x.MainPerson).ToList())</td>
+                            <td>लागत अनुमान स्वीकृत गर्ने अधिकारिको नाम र पद : @Model.SwikritGarne.Name, @Model.SwikritGarne.Post </td>
+                        </tr>
+                        <tr>
+                            <td>संयुक्त उपक्रम (Joint Venture) भएको हकमा नाम:-  @String.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList())	</td>
+                            <td>ठेक्का स्वीकृति गर्ने अधिकारिको नाम र पद :  @Model.SwikritGarne.Name, @Model.SwikritGarne.Post	</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+            <div class="col-md-7 col-7" style="padding-left:0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="7">जमानतको विवरण</th>
+                            <th colspan="5">अन्य विवरण</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>प्रकार:- </td>
+                            <td>नं.:-  </td>
+                            <td>रकम:- </td>
+                            <td>जारी मिति:-  </td>
+                            <td>समाप्त हुने मिति:-  </td>
+                            <td>बैंक नाम,शाखा:- </td>
+                            <td>कैफियत:- </td>
+
+                            <td colspan="2">पुर्व निर्धारित क्षतिपुर्तिको विवरण</td>
+                            <td colspan="2">पुरस्कारको विवरण</td>
+                            <td>कैफियत</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+
+                            <td>.... प्रतिशत</td>
+                            <td>रकम	......</td>
+                            <td>.... प्रतिशत</td>
+                            <td>रकम	......</td>
+                            <td></td>
+                        </tr>
+                        @foreach (var item in Model.Bank_guarantee_List)
+                        {
+                            <tr>
+                                <td>@item.BGTypeName</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BGNumber)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Amount)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.JariMiti)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.ToDate)</td>
+                                <td>@item.BankName</td>
+                                <td>@item.Remarks</td>
+
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        }
+
+                    </tbody>
+                    <thead>
+                        <tr>
+                            <td colspan="7" style="text-align: center">बिमा सम्बन्धी विवरण</td>
+                            <td colspan="5" style="text-align: center">भेरिएसन सम्बन्धि विवरण</td>
+                        </tr>
+                        <tr>
+                            <td>प्रकार:-  </td>
+                            <td>पोलिसि नं.</td>
+                            <td>रकम</td>
+                            <td>जारी मिति</td>
+                            <td>समाप्त हुने मिति</td>
+                            <td>विमा कम्पनीको नाम र ठेगाना</td>
+                            <td>कैफियत</td>
+                            <td>भेरिएसन नं.</td>
+                            <td>मिति</td>
+                            <td>भेरिएसन %</td>
+                            <td>भेरिएसन रकम</td>
+                            <td>कैफियत</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int length = Model.VariationList.Count > Model.insuranceList.Count ? Model.VariationList.Count : Model.insuranceList.Count;
+                        }
+                        @for (int i = 0; i < length; i++)
+                        {
+                            var insurance = Model.insuranceList.Skip(i).FirstOrDefault() ?? new Planning.Areas.Admin.Models.ContractManagementViewModel.InsuranceViewModel();
+                            var variation = Model.VariationList.Skip(i).FirstOrDefault() ?? new Planning.Areas.Admin.Models.ContractManagementViewModel.VariationDetailViewModel();
+                            <tr>
+                                <td>@insurance.InsuranceType</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(insurance.PolicyNo)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(insurance.InsuranceAmount)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(insurance.IssueDate)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(insurance.ValidTo)</td>
+                                <td>@insurance.CompanyName</td>
+                                <td>@insurance.Remarks</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali((i + 1).ToString())</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(variation.VoDate)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(variation.VariationNumber)</td>
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(variation.Amount)</td>
+                                <td>@variation.Remarks</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div>
+            <h4>भुक्तानीको विवरण-:</h4>
+            <table style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th rowspan="2">मिति</th>
+                        <th rowspan="2">बिल नं / IPC</th>
+                        <th rowspan="2">कर बिजक नं.</th>
+                        <th rowspan="2">गोस्वारा/ भौचर नं</th>
+                        <th rowspan="2">बिल रकम</th>
+                        <th colspan="@(Model.Karkatis.Count + 1)">भुक्तानीमा कट्टी</th>
+                        <th rowspan="2">खुद भुक्तानी</th>
+                        <th colspan="3">पेस्कीको विवरण</th>
+                        <th colspan="3">धरौटी	</th>
+                        @*<th rowspan="2">कन्टिन्जेन्सी खर्च रकम</th>*@
+                        @*<th rowspan="2">मूल्यवृद्दि (PA) को रकम</th>*@
+                        <th rowspan="2">कैफियत</th>
+                    </tr>
+                    <tr>
+                        @foreach (var item in Model.Karkatis)
+                        {
+                            <th>@item.tax_name</th>
+                        }
+                        @*<th colspan="1">कर कट्टी</th>
+        <th colspan="1">धरौटी कट्टी</th>
+        <th colspan="1">बोलपत्र दाता कोष कट्रटी</th>
+        <th colspan="1">पेस्की / फर्छ्यौट</th>
+        <th colspan="1">अन्य कट्टी</th>
+        <th colspan="1">.....</th>*@
+                        <th colspan="1">जम्मा कट्रटी</th>
+
+                        <th colspan="1">दिइएको</th>
+                        <th colspan="1">फर्छिएको</th>
+                        <th colspan="1">बाँकी</th>
+
+                        <th colspan="1">जम्मा</th>
+                        <th colspan="1">फिर्ता</th>
+                        <th colspan="1">बाँकी</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>१</td>
+                        <td>२</td>
+                        <td>३</td>
+                        <td>४</td>
+                        <td>५</td>
+                        <td>६</td>
+                        <td>7</td>
+                        <td>८</td>
+                        <td>९</td>
+                        @*<td>१०</td>
+            <td>११</td>*@
+                        <td>१२ =६ देखि ११</td>
+                        <td>१३=५-१२</td>
+                        <td>१४</td>
+                        <td>१५</td>
+                        <td>१६=१४-१५</td>
+                        <td>१७</td>
+                        <td>१८</td>
+                        <td>१९</td>
+                        <td>२०</td>
+                    </tr>
+                    @{
+                        decimal fourteenTh = 0;
+                        foreach (var item in Model.Bank_guarantee_List)
+                        {
+                            if (item.BGType == 3)
+                            {
+                                fourteenTh += Convert.ToDecimal(item.Amount);
+                            }
+                        }
+                    }
+                    @foreach (var item in Model.ContractBhuktaniList)
+                    {
+                        <tr>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniDate)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BillNo)</td>
+                            <td></td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.GoshwaraVoucherNo)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.PrabidhikDetailsAmount.ToString())</td>
+                            @foreach (var item1 in Model.Karkatis)
+                            {
+                                <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniTaxList.Where(x => x.KarkatiId == item1.Karkati_tax_Id).Select(x => x.Amount).FirstOrDefault().ToString())</td>
+                            }
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.BhuktaniTaxList.Sum(x => x.Amount).ToString())</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali((item.ContractAmt - item.BhuktaniTaxList.Sum(x => x.Amount)).ToString())</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(fourteenTh.ToString())</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.PaskiAmount)</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali((fourteenTh - Convert.ToDecimal(item.PaskiAmount)).ToString())</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.DharutiAmount)</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 25px 20px; color: black">
+            <div>
+                <p>तयार गर्ने:............</p>
+                <p>नाम :  <b>@Model.Tayargarne.Name</b></p>
+                <p>पद : <b>@Model.Tayargarne.Post</b></p>
+                <p>मिति : <b class="ViewPrintDate"></b> </p>
+            </div>
+            <div>
+                <p>जाँच गर्ने........</p>
+                <p>नाम :  <b>@Model.JanchGarne.Name</b></p>
+                <p>पद : <b>@Model.JanchGarne.Post</b></p>
+                <p>मिति : <b class="ViewPrintDate"></b> </p>
+            </div>
+            <div>
+                <p>प्रमाणित गर्नेः......</p>
+                <p>नाम :  <b>@Model.SwikritGarne.Name</b></p>
+                <p>पद : <b>@Model.SwikritGarne.Post</b></p>
+                <p>मिति : <b class="ViewPrintDate"></b> </p>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,110 @@
+﻿
+@model Planning.Areas.Admin.Models.TriyougaNagarpalikaViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .cotract_letter{border:1px solid #ccc; margin:30px 0px; padding:30px;}
+    .cotract_letter header-sec img{max-width:100%;  max-height:100px;}
+    .header-section h1{font-size:72px; letter-spacing:5px;}
+    .header-section h2{font-size:48px;}
+    .header-section h3, .subject h3{font-size:36px;}
+    .header-section h4{font-size:30px; margin-top:15px;}
+    .header-section h1, .header-section h2, .header-section h3, 
+    .header-section h4, .subject h3, .letter_footer h3, .letter_content h4{font-weight:600;}
+    .subject h3 {
+        margin-top: 60px;
+    }
+
+    .letter_footer{margin-top:60px;}
+    .letter_footer, .letter_footer strong, .letter_content{font-size:18px; font-weight:500;}
+    .letter_footer ul{margin-top:15px;}
+    .letter_footer ul li{list-style-type:none;}
+    .letter_footer ul li span{padding-left:20px; vertical-align:middle; display:inline-block; position:relative; margin-top:-14px;}
+
+</style>
+
+
+<style>
+    .personName {
+        border-style: none;
+    }
+
+        .personName:hover {
+            border-style: none;
+        }
+
+        .personName:focus {
+            border-style: none;
+        }
+</style>
+
+
+
+<div class="container">
+        <div class="cotract_letter">
+            <div class="row header-section">
+                    <div class="col-md-2">
+                        <img src="~/img/gov-logo.png" />
+                    </div>
+                    <div class="col-md-10 text-center">
+                        <h1>त्रियुगा नगरपालिका</h1>
+                        <h2>नगर कार्यपालिकाको कार्यालय</h2>
+                        <h3>गाईघाट, उदयपुर</h3>
+                        <h4>१ न. प्रदेश, नेपाल</h4>
+                    </div>
+                </div>
+            
+            <div class="text-center subject"><h3> विषय: सम्झाेेता । </h3></div>
+            <br/>
+
+          
+
+            <div class="letter_content">
+                <h4>श्रीमान्</h4>
+                    <p>...................... निर्माण/मर्मत कार्याको लागि रु ........................ बजेट विनियोजन 
+                भई कार्यक्रम स्वीकृत भएको देखिन्छ । यस निर्माण/मर्मत कार्याको लागि नियमानुसार उपभोक्ता समिति गठन भई आएको
+                र प्राविधिकबाट जम्मा रु............................... को स्टीमेट पेश भएकोमा नगरपालिका अनुदान शिर्षावाट
+                रु......................कन्टीजेन्सी रु......................... कटाई बाँकी रु.................... र
+                उ.स. श्रमदान रु.........................व्यहोर्ने गरी पेश भए बमोजिम योजना सञ्चालन गर्नुपर्ने देखिन्छ । अत
+                उ.स.ले रु......................पाउने गरी वडा कार्यालयको सिफारिस समेतको आधारमा त्रि.न.पा.को कार्यालाय र
+                उ.स.विच दीपक्षीय सम्झाैता गरी कार्यादेश दिने र कार्यप्रतिको आधारमा प्राविधि मूल्याङ्कन अनुसार रकम भुक्तानि 
+                हुन निर्णयार्थ पेश गरेको छु ।
+                </p>
+            </div>
+            
+            <div class="letter_footer">
+                <h3>संलग्न कागजातहरु</h3>
+
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <ul>
+                            <li>१. &nbsp; वडा सिफारिस</li>
+                            <li>२. &nbsp; उ.स.निर्णय</li>
+                            <li>३. &nbsp; लागत स्टीमेट</li>
+                            <li>४. &nbsp; योजना सुरु हुनु पुर्वको फोटो</li>
+                            <li>५. &nbsp; प्राविधिक कागजातहरु</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-8 col-md-6">
+                        <ul>
+                            <li><strong><input type="radio" name="radiobtn1" /> <span> भएको </span> </strong> &nbsp; <strong><input type="radio" name="radiobtn1" /> <span> नभएको </span></strong></li>
+                            <li><strong><input type="radio" name="radiobtn2" />  <span> भएको </span> </strong> &nbsp; <strong><input type="radio" name="radiobtn2" /> <span> नभएको </span></strong></li>
+                            <li><strong><input type="radio" name="radiobtn3" />  <span> भएको </span> </strong> &nbsp; <strong><input type="radio" name="radiobtn3" /> <span> नभएको </span></strong></li>
+                            <li><strong><input type="radio" name="radiobtn4" />  <span> भएको </span> </strong> &nbsp; <strong><input type="radio" name="radiobtn4" /> <span> नभएको </span></strong></li>
+                        </ul>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+
+
+                  
+            <div class="clearfix"></div>      
+        </div>
+</div>
+
+

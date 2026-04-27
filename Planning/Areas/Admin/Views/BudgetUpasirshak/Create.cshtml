@@ -1,0 +1,99 @@
+﻿@model Planning.Areas.Admin.Models.NewSetupViewModel.BudgetUpasirshakViewModel
+@{
+    ViewBag.Title = "PIU/PUDBC";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+
+<div id="breadcrumb">
+    <ul class="breadcrumb">
+        <li><i class="fa fa-home"></i><a href="@Url.Action("Index","Home")"> Home</a></li>
+        <li class="active">PIU/PUDBC</li>
+    </ul>
+</div><!-- breadcrumb -->
+
+<div class="padding-md">
+    @if (TempData["alreadyexist"] != null)
+    {
+        <div class="alert alert-info">
+            <h5 style="text-align:center"><strong style="color:red;">@TempData["alreadyexist"]</strong></h5>
+        </div>
+    }
+
+    <section style="background:#efefe9;">
+        <div class="container">
+            <div class="row">
+                <div class="board">
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="ProjectContractBasicInfo">
+                            <h3 class="step_ttl">बजेट राख्नुहोस् </h3>
+                            @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", @class = "well", @id = "contact_form" }))
+                            {
+                                @Html.ValidationSummary()
+
+                                <fieldset>
+                                    <div class="row">
+
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>आर्थिक वर्ष</label>
+                                                @Html.HiddenFor(x => x.BudgetUpaSirshakId)
+                                                @Html.TextBoxFor(model => model.FiscalYearId, Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), new { @class = "form-control", @placeholder = @Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), @disabled = "disabled", @required = "reqiured" })
+                                                @Html.ValidationMessageFor(model => model.FiscalYearId, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>बजेट उपशीर्षक नाम</label>
+                                                @Html.TextBoxFor(model => model.UpaSirshakName, new { @class = "form-control", @required = "reqiured" })
+                                                @Html.ValidationMessageFor(model => model.UpaSirshakName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>बजेट उपशीर्षक कोड</label>
+                                                @Html.TextBoxFor(model => model.UpaSirshakCode, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.UpaSirshakCode, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        @*<div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>चालु रकम</label>
+                                                @Html.TextBoxFor(model => model.ChaluAmount, new { @class = "form-control" })                                             
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>पुँजीगत रकम</label>
+                                                @Html.TextBoxFor(model => model.PunjigatAmount, new { @class = "form-control" })                                             
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-6">
+                                            <div class="form-group">
+                                                <label>जम्मा रकम</label>
+                                                @Html.TextBoxFor(model => model.TotalAmount, new { @class = "form-control" })
+                                                @Html.ValidationMessageFor(model => model.TotalAmount, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>*@
+                                        <div class="clearfix"></div>
+                                        <div class="col-md-12 col-lg-12 col-xl-12 text-right">
+                                            <button type="submit" class="btn btn-success">Save</button>
+                                        </div>
+                                    </div>
+                                </fieldset>                             
+                            }
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

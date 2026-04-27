@@ -1,0 +1,34 @@
+
+Base URL: 	http://gharbhetiapi.demo.softechstore.com/
+APIUserName: 	apiuser@softechdoundation.com
+APIToken: 	C67934FC-A4DB-47A2-8C84-A6EDD6F91F63
+
+
+
+
+UserLogin
+Type: HttpPost
+URL: /account/login
+
+For now you can use-
+username:bipindhakal05@gmail.com
+password:User@1234
+
+
+
+UserLogout
+Type: HttpPost
+URL: api/Account/Logout
+
+
+UserRegistration
+Type: HttpPost	
+URL: api/Account/register?username={username}&password={password}&fullName={fullName}&address={address}&mobileNo={mobileNo}&districtId={districtId}
+URI Parameters
+Name		Type		Allow Null
+username	string		No
+Password	String		No
+fullName	String		No
+Address		String		No
+mobileNo	String		No
+DistrictId	int		No

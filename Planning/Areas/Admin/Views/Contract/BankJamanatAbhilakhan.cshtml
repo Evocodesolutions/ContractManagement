@@ -1,0 +1,122 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+@{
+    ViewBag.Title = "BankJamanatAbhilakhan";
+}
+
+
+<style>
+    table, th, td {
+        border: 1px solid black;
+        text-align: left;
+        padding: 5px !important;
+    }
+</style>
+<div style="padding: 0px 5px 0px 5px">
+    <div style="text-align: center; color: red; font-weight: 800">
+        <p style="font-size: 10px">याङवरक गाउँपालिका</p>
+        <p style="font-size: 20px">गाउँ कार्यपालिकाको कार्यालय</p>
+        <p style="font-size: 16px">थर्पु, पाँचथर	</p>
+        <p style="font-size: 16px">कोशी प्रदेश, नेपाल</p>
+    </div>
+    <div style="text-align: center; color: black">
+        <p style="font-size: 14px">कार्यालय कोड नं.:</p>
+        <p style="font-size: 14px; padding-right: 50px">बैंक जमानत अभिलेखन खाता</p>
+    </div>
+
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>क्र.स.</th>
+                    <th>मिति</th>
+                    <th>ठेक्का नं./संकेत नं.</th>
+                    <th>व्यक्ति वा संस्थाको नाम</th>
+                    <th>बैंक जमानतको प्रकार</th>
+                    <th>जमानत राख्नु पर्ने रकम</th>
+                    <th>जमानत चाहिने अवधि</th>
+                    <th>बैंक जमानत नम्बर</th>
+                    <th>जमानत रकम (मुद्रा)</th>
+                    <th>जमानत जारी गर्ने बैङ्कको नाम, ठेगाना</th>
+                    <th>जमानत जारी मिति</th>
+                    <th>जमानत समाप्त हुने मिति</th>
+                    <th>म्याद थप गरेको मिति</th>
+                    <th>म्याद थप पछि जमानतको म्याद समाप्त हुने मिति</th>
+                    <th>बैंक जमानतको फुकुवा मिति</th>
+                    <th>जमानतको फुकुवा रकम</th>
+                    <th>बाँकी जमानत रकम</th>
+                    <th>जाँच गर्नेको नाम र पद</th>
+                    <th>कैफियत</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>2</td>
+                    <td>3</td>
+                    <td>4</td>
+                    <td>5</td>
+                    <td>6</td>
+                    <td>7</td>
+                    <td>8</td>
+                    <td>9</td>
+                    <td>10</td>
+                    <td>11</td>
+                    <td>12</td>
+                    <td>13</td>
+                    <td>14</td>
+                    <td>15</td>
+                    <td>16</td>
+                    <td>17</td>
+                    <td>18</td>
+                    <td>19</td>
+                </tr>
+                @foreach (var item in Model.Bank_guarantee_List)
+                {
+                    <tr>
+                        <td>१.</td>
+                        <td>@Model.ContractDate</td>
+                        <td>@Model.ThekkaNumber</td>
+                        <td>@String.Join(", ", Model.ConsultantList.Select(x=> x.NameNep).ToList())</td>
+                        <td>@item.BGTypeName</td>
+                        <td>@item.Amount</td>
+                        <td>@item.FromDate देखि @item.ToDate सम्म</td>
+                        <td>@item.BGNumber</td>
+                        <td>@item.Currency</td>
+                        <td>@item.BankName</td>
+                        <td>@item.IssueDate</td>
+                        <td>@item.ToDate</td>
+                        <td>@item.MyadThapStartDate</td>
+                        <td>@item.MyadThapEndDate</td>
+                        <td>@item.FukwaDate</td>
+                        <td>@item.FukwaAmount</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>@item.Remarks</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 25px 20px; color: black">
+        <div>
+            <p>तयार गर्ने:............</p>
+            <p>नामः</p>
+            <p>पदः</p>
+            <p>मिति:</p>
+        </div>
+        <div>
+            <p>पेश गर्नेः......</p>
+            <p>नामः</p>
+            <p>पदः</p>
+            <p>मिति:</p>
+        </div>
+        <div>
+            <p>प्रमाणित गर्नेः......</p>
+            <p>नामः</p>
+            <p>पदः</p>
+            <p>मिति:</p>
+        </div>
+    </div>
+
+</div>

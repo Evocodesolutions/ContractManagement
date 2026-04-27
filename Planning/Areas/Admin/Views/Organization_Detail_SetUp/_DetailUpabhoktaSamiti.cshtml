@@ -1,0 +1,291 @@
+﻿@model Planning.Areas.Admin.Models.SetupViewModel.Organization_Detail_SetUpViewModel
+
+
+<fieldset>
+
+    <fieldset>
+        <legend>उपभोक्ता समिति सम्बन्धी विवरण </legend>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                संगठनको नाम
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Organization_Name_Nepali
+
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                उपभोक्ता समिति गठन गरेको मितिः
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Registration_Date
+
+            </div>
+        </div>
+        @*<div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                स्थानः
+            </label>
+            <div class="col-lg-7 col-md-7 selectContainer">
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_State_Id)
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Organization_State_Id
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_District_Id)
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Planning.Utility.CommonUtility.GetDistrictNameById(@Model.Organization_District_Id ?? 0)
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Municipality_Id) / गाउँपालिका
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Planning.Utility.CommonUtility.GetMunicipalityNameById(Model.Organization_Municipality_Id ?? 0)
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                @Html.LabelFor(model => model.Organization_Ward_Id)
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @*@Model.Organization_Ward_Id*@
+                @*    @Html.DropDownListFor(model => model.Organization_Ward_Id, Planning.Utility.CommonUtility.GetMunicipalityListNepali(), "-- छान्नुहोस --", new { @class = "form-control " })*@
+                @Planning.Utility.CommonUtility.GetWardNameById(Model.Organization_Ward_Id ?? 0)
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                गठन प्रक्रिया (सर्वसम्मत वा चुनाव, सूचना प्रवाहको विधि आदि):
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Gathan_Process
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                अध्यक्षताः
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Adhachyata
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                समिति गठन गर्दा उपस्थित लाभान्वितको संख्याः
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.PresentTotal
+            </div>
+        </div>
+        <div class="clearfix">
+
+        </div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                समिति गठन गर्दा अनुपस्थित लाभान्वितको संख्याः
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Absent_beneficiaries
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                पुरुष
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Male
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label">
+                महिला
+            </label>
+            <div class="col-lg-9 col-md-9 selectContainer">
+                @Model.Female
+            </div>
+        </div>
+
+        <div class="clearfix"></div>
+
+        <div><h4><strong>समितिका सदस्यहरुको नामावलीः</strong> </h4></div>
+        <div class="clearfix"></div>
+
+        @*<div class="box-tools col-md-12">
+            <button type="button" id="btn-AddSamiti" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; सदस्यहरु थप्नुहोस</button>
+        </div>*@
+
+        @{
+            var count = 0;
+            if (Model.SadashyaSamitiList == null)
+            {
+                count = 0;
+            }
+            else
+            {
+                count = Model.SadashyaSamitiList.Count;
+            }
+
+        }
+        @if (count == 0)
+        {
+
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <td>
+                            <strong>
+                                पदाधिकारीका नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                लिङ्ग
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                पद
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                वुवा वा पतिको नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                वाजेको नाम
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                मोबाइल नं.
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                ठेगाना
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                नागरिकता नं.
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                जारी मिती
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                जारी जिल्ला
+                            </strong>
+                        </td>
+                        <td>
+                            <strong>
+                                कैफियत
+                            </strong>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.SadashyaSamitiList)
+                    {
+                    <tr>
+                        <td>
+                            @item.Padadhikari_Name
+                        </td>
+                        <td>
+                            @Planning.Utility.CommonUtility.getgenderbyid(@item.Gender ?? 0)
+                        </td>
+                        <td>
+                            @Planning.Utility.CommonUtility.getmemberbyid(@item.Position ?? 0)
+                        </td>
+                        <td>
+                            @item.Father_Husband_Name
+                        </td>
+                        <td>
+                            @item.Grand_Father_Name
+                        </td>
+                        <td>
+                            @item.Mobile_No
+                        </td>
+                        <td>
+                            @item.Address
+                        </td>
+                        <td>
+                            @item.Citizenship_No
+                        </td>
+                        <td>
+                            @item.JariJilla
+                        </td>
+                        <td>
+                            @item.JariMiti
+                        </td>
+                        <td>
+                            @item.Remarks
+                        </td>
+
+                    </tr>
+                    }
+                </tbody>
+
+
+
+            </table>
+        }
+
+        <div id="SamitiSadashyadetail">
+        </div>
+
+
+    </fieldset>
+
+
+
+</fieldset>
+
+
+
+

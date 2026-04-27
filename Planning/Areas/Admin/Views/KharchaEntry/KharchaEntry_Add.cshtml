@@ -1,0 +1,704 @@
+﻿
+@model Planning.Areas.Admin.Models.KharchaEntryViewModel.KharchaEntryViewModel
+
+
+<fieldset>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.Fiscal_Year_Record_Id)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.TextBoxFor(model => model.FiscalYearRecord, Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle(), new { @class = "form-control", @placeholder = Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetCurrentFiscalYearTitle()) , @disabled = "disabled" })
+            @Html.ValidationMessageFor(model => model.Fiscal_Year_Record_Id, "", new { @class = "text-danger" })
+        </div>
+    </div>
+ 
+
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">स्तरीय</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.RadioButtonFor(model => model.PlanningEntryType, "O", new { @id = "oda", @class = "form-control-custom radio-custom", @checked = "true", @onclick = "getType()" })
+            <label for="oda">
+                <strong>
+                    वडा स्तररिय
+                </strong>
+               
+            </label>
+            @Html.RadioButtonFor(model => model.PlanningEntryType, "N", new { @id = "nagar", @class = "form-control-custom radio-custom", @onclick = "getType()" })
+            <label for="nagar">
+             
+                    <strong>
+                        नगरस्तररिय
+                    </strong>
+              
+            
+
+            </label>
+
+            @Html.ValidationMessageFor(model => model.PlanningEntryType, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="clearfix">
+
+    </div>
+
+    <div class="form-group" id="warddiv">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.ward)</label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.DropDownListFor(model => model.Fiscal_Year_Record_Id, Planning.Utility.CommonUtility.GetFiscalYear(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })*@
+            @Html.DropDownListFor(model => model.ward, new System.Web.Mvc.SelectList(ViewBag.wardllistDropdown, "Value", "Text"), new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ward, "", new { @class = "text-danger" })
+        </div>
+    </div>
+  
+
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+           <span><strong>
+                     @Html.LabelFor(model => model.WorkAreaId)
+               </strong>
+            </span> 
+        </div>
+
+        <div class="col-lg-7 col-md-7">
+            @*<div class="form-group">*@
+            <div class="selectContainer input-group control-group">
+                @Html.DropDownListFor(model => model.WorkAreaId, Planning.Utility.CommonUtility.GetWorkAreaListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetPlanningNameByWorkAreaId()" })
+                @Html.ValidationMessageFor(model => model.WorkAreaId, "", new { @class = "text-danger" })
+                <div class="input-group-btn">
+                    <span data-toggle="modal" data-target="#setModalWorkArea">
+                        <button type="button" class="btn btn-success" data-placement="top" title="नयाँ कार्यक्षेत्र थप्नुहोस्" data-toggle="tooltip" onclick="getNewWorkArea()"><i class="glyphicon glyphicon-plus"></i></button>
+                    </span>
+                </div>
+            </div>
+            @*</div>*@
+        </div>
+    </div>
+   
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+            <span><strong> @Html.LabelFor(model => model.Planning_Id)  </strong></span>
+        </div>
+        <div class="col-lg-7 col-md-7">
+            <div class="selectContainer input-group control-group">
+                @Html.DropDownListFor(model => model.Planning_Id, Planning.Utility.CommonUtility.GetPlanningListNepali(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" ,@OnChange = "GetKaryakramNameByPlanningId()" })
+                @Html.ValidationMessageFor(model => model.Planning_Id, "", new { @class = "text-danger" })
+                <div class="input-group-btn">
+                    <span data-toggle="modal" data-target="#setModalYojana">
+                        <button type="button" class="btn btn-success" data-placement="top" title="नयाँ योजना थप्नुहोस्" data-toggle="tooltip" onclick="getNewPlanning()"><i class="glyphicon glyphicon-plus"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-lg-3 col-md-4 control-label">
+          <span>
+            <strong>
+                @Html.LabelFor(model => model.KaryekamId)  
+            </strong>
+            </span>  
+        </div>
+        <div class="col-lg-7 col-md-7">
+            <div class="selectContainer input-group control-group">
+                @Html.DropDownListFor(model => model.KaryekamId, Planning.Utility.CommonUtility.GetKaryakramListNepali(), "-- छान्नुहोस --", new { @class = "form-control" ,@OnChange = "checkforKaryekam()" })
+                @Html.ValidationMessageFor(model => model.KaryekamId, "", new { @class = "text-danger" })
+                <div class="input-group-btn">
+                    <span data-toggle="modal" data-target="#setModalKaryakram">
+                        <button type="button" class="btn btn-success" data-placement="top" title="नयाँ कार्यक्रम थप्नुहोस्" data-toggle="tooltip" onclick="getNewKaryakram()"><i class="glyphicon glyphicon-plus"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Kharcha_Name_Nepali)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Kharcha_Name_Nepali, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Kharcha_Name_Nepali, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Kharcha_Code)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Kharcha_Code, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Kharcha_Code, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    @*<div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Amount)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.Amount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Amount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.RemainingAmount)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @Html.EditorFor(model => model.RemainingAmount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.RemainingAmount, "", new { @class = "text-danger" })
+        </div>
+    </div>*@
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.BudgetId)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+            @*@Html.EditorFor(model => model.BudgetId, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.DropDownListFor(model => model.BudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required", @OnChange = "GetSubBudgetByBudgetId()" })
+
+
+            @Html.ValidationMessageFor(model => model.BudgetId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.Chalu_Punji)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+
+            @Html.DropDownListFor(model => model.Chalu_Punji, Planning.Utility.CommonUtility.GetBudgetCategoryList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+
+
+            @*@Html.EditorFor(model => model.SubBudgetId, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.ValidationMessageFor(model => model.Chalu_Punji, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">
+            @Html.LabelFor(model => model.SubBudgetId)
+        </label>
+        <div class="col-lg-7 col-md-7 selectContainer">
+
+            @Html.DropDownListFor(model => model.SubBudgetId, Planning.Areas.Admin.Providers.BudgetEntryProvider.BudgetEntryProvider.PopulateSubBudgetList(), "-- छान्नुहोस --", new { @class = "form-control", @required = "required" })
+
+
+            @*@Html.EditorFor(model => model.SubBudgetId, new { htmlAttributes = new { @class = "form-control" } })*@
+            @Html.ValidationMessageFor(model => model.SubBudgetId, "", new { @class = "text-danger" })
+        </div>
+    </div>
+ 
+
+  
+        @* For WorkArea *@
+        <div class="modal fade" id="setModalWorkArea" role="dialog">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title text-center">नयाँ कार्यक्षेत्र थप्नुहोस्</h4>
+                        <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                    </div>
+                    <form method="post" enctype="multipart/form-data" action="?">
+                        <div class="modal-body">
+                            <div id="getworkarea"></div>
+                        </div>
+                        <div class="modal-footer text-center">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <button type="reset" class="btn btn-info">Clear</button>
+                                </div>
+                                <div class="col-md-6 text-left">
+                                    <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewWorkArea">Save</button>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+   @* For Yojana *@
+    <div class="modal fade" id="setModalYojana" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center">नयाँ योजना थप्नुहोस्</h4>
+                    <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                </div>
+                <form method="post" enctype="multipart/form-data" action="?">
+                    <div class="modal-body">
+                        <div id="getplanning"></div>
+                    </div>
+                    <div class="modal-footer text-center">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewPlanning">Save</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @* for karyekam*@ 
+    <div class="modal fade" id="setModalKaryakram" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center">नयाँ कार्यक्रम थप्नुहोस्</h4>
+                    <button type="button" class="close" data-dismiss="modal"><i class="fa fa-times" aria-hidden="true"></i></button>
+                </div>
+                <form method="post" enctype="multipart/form-data" action="?">
+                    <div class="modal-body">
+                        <div id="getkaryakram"></div>
+                    </div>
+                    <div class="modal-footer text-center">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button type="reset" class="btn btn-info">Clear</button>
+                            </div>
+                            <div class="col-md-6 text-left">
+                                <button type="submit" class="btn btn-success" data-dismiss="modal" id="AddNewKaryakram">Save</button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @*@Html.Partial("_KharchaSource")*@
+    <div id="getKharchaSource">
+    </div>
+    @if (Model.Kharcha_Entry_Id>0)
+    {
+        <div class="table">
+            <table class="table table-bordered table-hover table-striped">
+                <tr>
+                    @foreach (var item in Model.KharchaSourceList)
+                {
+
+                        @Html.Partial("_KharchaSource", item)
+                    }
+                </tr>
+            </table>
+        </div>
+    }
+
+
+    @*<div class="box-tools col-md-10">
+        <button type="button" id="btn-AddKharchaSource" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; स्रोत थप्नुहोस</button>
+    </div>*@
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            @*<input type="submit" value="सुरक्षित गर्नुहोस" />*@
+            <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("Index", "KharchaEntry")'">मुख्य मेनु</button>
+        </div>
+    </div>
+</fieldset>
+
+
+<script>
+    function getType() {
+        debugger;
+        var PlanningEntryType = "";
+        var selected = $("input[type='radio'][name='PlanningEntryType']:checked");
+        PlanningEntryType = selected.val();
+        var PlanningEntryType = PlanningEntryType;
+
+        if (PlanningEntryType == "O") {
+            $("#warddiv").show();
+            $("#ward").val("");
+        }
+        else if (PlanningEntryType == "N") {
+            $("#warddiv").hide();
+            $("#ward").val("");
+        }
+    };
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetPlanningNameByWorkAreaId() {
+        debugger;
+        var value = $('#WorkAreaId option:selected').val();
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetPlanningNameByWorkAreaId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var count = data.length;
+                if (count==0) {
+                    alert("एस कार्यक्षेत्रमा कुनै पनि योजन राखिएको छैनन् ।");
+                }
+                var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#Planning_Id").html(items);
+                 
+                  var itemforkaryakam = "<option>-- छान्नुहोस --</option>";
+                $("#KaryekamId").html(itemforkaryakam);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewWorkArea() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetWorkAreaView", "WorkAreaSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getworkarea').empty();
+                $('#getworkarea').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewPlanning() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetPlanningView", "PlanningSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getplanning').empty();
+                $('#getplanning').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#btn-AddKharchaSource').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("AddMore", "KharchaEntry")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getKharchaSource').append(result);
+            },
+            error: function () {
+            }
+        });
+    });
+</script>
+<script>
+    $('#setModalWorkArea').on('click', '#AddNewWorkArea', function () {
+        $('#setModalWorkArea').modal('hide');
+       values = {
+           'Work_Area_Name_Nepali': $('#Work_Area_Name_Nepali').val(),
+       };
+
+       $.post("@Url.Action("GetWorkAreaView", "WorkAreaSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#WorkAreaId").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+<script>
+
+    $('#setModalYojana').on('click', '#AddNewPlanning', function () {
+        $('#setModalYojana').modal('hide');
+       values = {
+           'Work_Area_ID': $('#Work_Area_ID').val(),
+           'Project_ID': $('#Project_ID').val(),
+           'Planning_Name_Nepali': $('#Planning_Name_Nepali').val(),
+           'Planning_Code': $('#Planning_Code').val(),
+
+       };
+
+       $.post("@Url.Action("GetPlanningView", "PlanningSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#Planning_Id").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    $('#SubBudgetId').on('change', function () {
+        debugger;
+        var subbudgetid = $(this).val();
+        var id = $('#BudgetId').val();
+        var budgecttype = $('#Chalu_Punji').val();
+        if (id == null || id == 0 || budgecttype == null || budgecttype==0) {
+            alert("कृपया उप बजेट चयन गर्नुहोस्")
+            return null;
+        }
+        if (subbudgetid == null || subbudgetid == 0 ) {
+           
+            return null;
+        }
+        //alert(id);
+        $("#getKharchaSource").empty();
+        $.ajax({
+            url: '@Url.Action("loadBudgetEntrySource", "KharchaEntry")',
+            type: 'GET',
+            data: {
+                id: id,
+                subbudgetid: subbudgetid,
+                budgecttype: budgecttype
+            },
+            success: function (result) {
+                $('#getKharchaSource').append(result);
+                if (result==null || result=="") {
+                    alert("बजेटको लागि कुनै पनि राशि आवंटित गरिएको छैन")
+                }
+            },
+            error: function () {
+            }
+        });
+    });
+
+    //for chalupunji
+    var $ = jQuery.noConflict();
+    $('#Chalu_Punji').on('change', function () {
+        debugger;
+        var budgecttype = $(this).val();
+        var id = $('#BudgetId').val();
+        var subbudgetid = $('#SubBudgetId').val();
+        if (id == null || id == 0 || budgecttype == null || budgecttype == 0) {
+            alert("कृपया उप बजेट चयन गर्नुहोस्")
+            return null;
+        }
+        if (subbudgetid == null || subbudgetid == "'0'") {
+
+            return null;
+        }
+        //alert(id);
+        $("#getKharchaSource").empty();
+        $.ajax({
+            url: '@Url.Action("loadBudgetEntrySource", "KharchaEntry")',
+            type: 'GET',
+            data: {
+                id: id,
+                subbudgetid: subbudgetid,
+                budgecttype: budgecttype
+            },
+            success: function (result) {
+                $('#getKharchaSource').append(result);
+                if (result == null || result == "") {
+                    alert("बजेटको लागि कुनै पनि राशि आवंटित गरिएको छैन")
+                }
+            },
+            error: function () {
+            }
+        });
+    });
+
+</script> 
+<script type="text/javascript">
+        var $ = jQuery.noConflict();
+        function GetSubBudgetByBudgetId() {
+            debugger;
+            var value = $('#BudgetId option:selected').val();
+            $("#getKharchaSource").empty();
+            if (value == null || value == 0) {
+                var item = "<option>-- छान्नुहोस --</option>";
+                $("#SubBudgetId").html(item);
+                return false;
+            }
+            $.ajax({
+                //url: "@Url.Action("PopulateSubBudgetListById", "BudgetEntry",new { @area="Admin"})",
+                url: "@Url.Action("GetSubBudgetById", "CommonAjax",new { @area="Admin"})",
+                type: 'get',
+                datatype: "json",
+                data: { id: value },
+                success: function (data) {
+                    //var items = "";
+                    var items = "<option value=\"'0'\">" + "छान्नुहोस्" + "</option>";
+                    $.each(data, function (i, item) {
+                        items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                    });
+                    $("#SubBudgetId").html(items);
+                },
+                failure: function () {
+                    alert('An error occurred.');
+                }
+            })
+        }
+</script>
+
+    <script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function GetKaryakramNameByPlanningId() {
+        debugger;
+        var value = $('#Planning_Id option:selected').val();
+        var Workarea = $('#WorkAreaId').val();
+        if (Workarea == null || Workarea == 0) {
+             var item = "<option>-- छान्नुहोस --</option>";
+            $("#Planning_Id").html(item);
+            return false;
+        }
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#KaryekamId").html(item);
+            return false;
+        }
+        $.ajax({
+            url: "@Url.Action("GetKaryakramNameByPlanningId", "CommonAjax",new { @area="Admin"})",
+            type: 'get',
+            datatype: "json",
+            data: { id: value },
+            success: function (data) {
+                //var items = "";
+                var items = "<option value>" + "छान्नुहोस्" + "</option>";
+                $.each(data, function (i, item) {
+                    items += "<option value=\"" + item.Value + "\">" + item.Text + "</option>";
+                });
+                $("#KaryekamId").html(items);
+            },
+            failure: function () {
+                alert('An error occurred.');
+            }
+        })
+    }
+</script>
+<script>
+    //$('#setModal').on('click', '#AddNewProject', function () {
+    //    $('#setModal').modal('hide');
+    $('#setModalKaryakram').on('click', '#AddNewKaryakram', function () {
+        $('#setModalKaryakram').modal('hide');
+       values = {
+           'Project_Id': $('#Project_Id').val(),
+           'Planning_Id': $('#Planning_Id').val(),
+           'Karyakram_Name_Nepali': $('#Karyakram_Name_Nepali').val(),
+           'Description': $('#Description').val(),
+       };
+
+       $.post("@Url.Action("GetKaryakramView", "KaryakramSetup")",values,function(data)
+       {
+           if (data.success == true) {
+               var dd = data.dropdown;
+               var items1 = [];
+               items1.push("<option  value=0 >" + "-छान्नुहोस्-" + "</option>"); //first item
+               for (var i = 0; i < dd.length; i++) {
+                   items1.push("<option value=" + dd[i].Value + ">" + dd[i].Text + "</option>");
+               }
+               $("#KaryekamId").html(items1.join(' '));
+               alertify.success(data.msg);
+           }
+           else if(data.success==false)
+               alertify.error(data.msg);
+       });
+   });
+
+   $(document).ready(function () {
+       $(document).keydown(function (event) {
+           if (event.keyCode == 13) {
+               event.preventDefault();
+               return false;
+           }
+       });
+   });
+</script>
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function getNewKaryakram() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetKaryakramView", "KaryakramSetup")',
+            type: 'GET',
+            data: {
+            },
+            success: function (result) {
+                $('#getkaryakram').empty();
+                $('#getkaryakram').html(result);
+            },
+            error: function () {
+            }
+        });
+    };
+</script>
+
+<script type="text/javascript">
+    var $ = jQuery.noConflict();
+    function checkforKaryekam() {
+        debugger;
+        var value = $('#Planning_Id option:selected').val();
+        var Workarea = $('#WorkAreaId').val();
+        if (Workarea == null || Workarea == 0) {
+             var item = "<option>-- छान्नुहोस --</option>";
+            $("#KaryekamId").html(item);
+            return false;
+        }
+        if (value == null || value == 0) {
+            var item = "<option>-- छान्नुहोस --</option>";
+            $("#KaryekamId").html(item);
+            return false;
+        }
+     
+    }
+</script>

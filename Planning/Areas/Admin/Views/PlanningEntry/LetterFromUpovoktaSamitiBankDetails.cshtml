@@ -1,0 +1,178 @@
+﻿@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+@{
+    ViewBag.Title = "LetterFromUpovoktaSamitiBankDetails";
+}
+
+<input type="button" class="btn btn-primary pull-right" value="प्रिन्ट गर्नुहोस" formtarget="_blank" onclick="javascript: printDiv('printdiv')" />
+
+<div class="tbl_div" style="padding:60px;" id="printdiv">
+    <style type="text/css" media="print">
+
+        @@media print {
+            tr.anusuchiHeading {
+                background-color: #333333 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading th {
+                color: #333333 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading2 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading2 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchiHeading3 {
+                background-color: #666666 !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiHeading3 th {
+                color: #666666 !important;
+                border-color: #ffffff !important;
+                color: #ffffff !important;
+                padding: 8px !important;
+            }
+        }
+
+        @@media print {
+            tr.anusuchibody {
+                background-color: #eeeeee !important;
+                -webkit-print-color-adjust: exact;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            .anusuchiBody td {
+                color: #eeeeee !important;
+                border-color: #000000 !important;
+            }
+        }
+
+        @@media print {
+            table tr.anusuchiBody {
+                background-color: #eeeeee !important;
+                border-color: #ffffff !important;
+            }
+        }
+
+        @@media print {
+        }
+    </style>
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td width="20%"><img src="~/img/gov-logo.png" style="max-height:150px; max-width:100%;" /></td>
+            <td width="60%">
+                <h2><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong></h2>
+                <h1><strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[1] </strong></h1>
+                <h4><strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] </strong></h4>
+            </td>
+            <td width="20%"></td>
+        </tr>
+    </table>
+    <table width="100%" border="0" style="text-align:center; font-size:14px !important;" cellpadding="8">
+        <tr>
+            <td style="text-align:left">
+                <strong> प. सं. :  </strong>
+            </td>
+            <td style="text-align:right">
+                <strong> @Planning.Utility.CommonUtility.getNagarpalikaName()[3] </strong>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align:left">
+                <strong> च. नं. : </strong>
+            </td>
+            <td style="text-align:right">
+                <strong>
+                    मिति : @Planning.Utility.CommonUtility.GetKhataSanchalanDate(Model.Planning_Entry_Id ?? 0)
+                    @*@DateTime.Now.ToShortDateString()*@
+                </strong>
+            </td>
+        </tr>
+    </table>
+    <div class="clearfix"></div>
+    <hr />
+    <h4> @Planning.Utility.CommonUtility.GetOrginationBankName(Convert.ToInt32(Model.Planning_Entry_Id)) </h4>
+    @*<h4> श्री नेपाल बङ्गलादेश बैंक </h4>*@
+    <h5> शाखा कार्यालय </h5>
+    <h5>@Planning.Utility.CommonUtility.getNagarpalikaName()[2] |</h5>
+    <table width="100%" border="0" style="font-size:14px !important;" cellpadding="8">
+        <tr style="text-align:center">
+            <td> <h2><strong> विषय : <u>खाता सन्चालन सम्बन्धमा</u> </strong></h2> </td>
+        </tr>
+        <tr>
+            <td>
+                <span style="margin-left:30px;"></span>
+                प्रस्तुत विषयमा यस <strong>@Planning.Utility.CommonUtility.getNagarpalikaName()[0] </strong>
+                अन्तर्गत <strong>@Planning.Utility.CommonUtility.GetWardNameById(Model.WardID)</strong>
+                @*वडा नं. २*@ मा सन्चालित
+                <strong>
+                    @if (Model.KaryakramId > 0)
+                    {
+                        <span>
+                            @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning) (@Planning.Utility.CommonUtility.GetKaryakramNameNepalibyID(Model.KaryakramId))
+                        </span>
+                    }
+                    else
+                    {
+                        @Planning.Utility.CommonUtility.GetPlanningNameNepalibyID(Model.palnning)
+                    }
+                </strong>
+                उपभोक्ता समितिका अध्यक्ष <strong>@Planning.Utility.CommonUtility.GetMemberNameByPosition(Convert.ToInt32(Model.Planning_Entry_Id), 1) </strong>
+                सचिव <strong>@Planning.Utility.CommonUtility.GetMemberNameByPosition(Convert.ToInt32(Model.Planning_Entry_Id), 3) </strong>
+                र कोसाध्यक्ष <strong>@Planning.Utility.CommonUtility.GetMemberNameByPosition(Convert.ToInt32(Model.Planning_Entry_Id), 4)</strong>को
+                सयुक्त दस्खतवाट सन्चालन हुने गरी तहाँ बैंकमा खाता सन्चालनको लागि नमुना दस्खत कार्ड यसै पत्रसाथ संलगन राखी पठाइएको छ, खाता खोलिदिनू हुन सिफारिस साथ अनुरोध गरिन्छ |
+
+            </td>
+        </tr>
+        <tr style="text-align:right;">
+            <td>
+                _______________________ <br />
+                @*खिमानन्द भुसाल*@
+            </td>
+        </tr>
+    </table>
+
+
+
+</div>
+
+
+<script language="javascript" type="text/javascript">
+    function printDiv(divID) {
+        var divElements = document.getElementById(divID).innerHTML;
+        var oldPage = document.body.innerHTML;
+        document.body.innerHTML = "<html><head><title></title></head><body>" + divElements + "</body>";
+        window.print();
+        document.body.innerHTML = oldPage;
+    }
+</script>

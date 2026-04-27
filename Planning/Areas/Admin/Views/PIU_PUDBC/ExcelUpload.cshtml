@@ -1,0 +1,161 @@
+﻿@model Planning.Areas.Admin.Models.PIU_PUDBCViewModel
+@{
+    ViewBag.Title = "ExcelUpload";
+    var i = 1;
+}
+<div class="padding-md">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="panel panel-default">
+                <h2 style="text-align: center; font-weight: 600;">एक्सेल अपलोड</h2>
+                @if (ViewBag.Message != null)
+                {
+                    <h3><span>@ViewBag.Message </span></h3>
+                }
+                <div class="divider text-left">
+                    @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>आर्थिक वर्ष</label>
+                                @Html.DropDownListFor(model => model.FiscalYearRecordId, Planning.Utility.CommonUtility.GetCurrentFiscalYear(), new { @class = "form-control", @disabled = "disabled" })
+                                @Html.ValidationMessageFor(model => model.FiscalYearRecordId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        @*<div class="col-lg-3 col-md-6">
+                                <div class="form-group">
+                                    <label>२.ब.उ.शि.नं.</label>
+                                    @Html.DropDownListFor(model => model.BudgetUpasirshakId, Planning.Utility.CommonUtility.GetBudgetUpasirshakList(), new { @class = "form-control budgetsirskak" })
+                                    @Html.ValidationMessageFor(model => model.BudgetUpasirshakId, "", new { @class = "text-danger" })
+                                </div>
+                            </div>*@
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>नया</label>
+                                @Html.RadioButtonFor(model => model.NayaOrKramgat1, "1", new { @class = "chalu", @onclick = "chaluOrPunjigat(this)" }) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <label>क्रमागत</label>
+                                @Html.RadioButtonFor(model => model.NayaOrKramgat1, "2", new { @class = "punjigat", @onclick = "chaluOrPunjigat(this)" })
+                            </div>
+                        </div>
+                        @*<div class="col-lg-3 col-md-6">
+                                <div class="form-group">
+                                    <label>अफिसको नाम</label>
+                                    @Html.DropDownListFor(model => model.OfficeId, Planning.Utility.CommonUtility.GetOfficeList(), new { @class = "form-control budgetsirskak" })
+                                    @Html.ValidationMessageFor(model => model.OfficeId, "", new { @class = "text-danger" })
+                                </div>
+                            </div>*@
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group">
+                                <label>ब.उ.शि.नं.</label>
+                                @Html.DropDownListFor(model => model.BudgetUpasirshakId, Planning.Utility.CommonUtility.GetBudgetUpasirshakList(), new { @class = "form-control budgetsirskak" })
+
+                                @Html.ValidationMessageFor(model => model.BudgetUpasirshakId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="form-group ">
+                                <label>फाइल छान्नुहोस</label>
+                                <input type="file" name="file" accept=".xlsx, .xls, .csv" />
+                            </div>
+                        </div>
+                        <input class="btn btn-success" type="submit" id="Submit" name="Submit" value="Submit" style="margin-top: 5px;" />
+                    }
+                </div>
+
+                <div>@Html.Raw(ViewBag.error) </div>
+
+                <div id="strid">
+
+                    <table class="table table-bordered table-striped table-responsive table-sort" onmouseover="AcionShow()" style="width:100%;" id="example">
+                        <thead>
+                            <tr>
+                                <th>सि.न.</th>
+                                <th>कार्यक्रम नाम</th>
+                                <th>खर्च शीर्षक</th>
+                                <th>बजेट(हजार मा)</th>
+                                <th>इकाई</th>
+                                <th>परिमाण</th>
+                                <th>श्रोत</th>
+                                @*<th>दायित्व श्रीजन रकम(हजार मा)</th>*@
+                                <th>सम्झौता रकम(हजार मा)</th>
+                                <th>सम्झौता मिति</th>
+                                <th>सम्पन्न हुनु पर्ने मिति</th>
+                                <th>प्रथम त्रैमासिक(हजार मा)</th>
+                                <th>दोस्रो त्रैमासिक(हजार मा)</th>
+                                <th>तेस्रो त्रैमासिक(हजार मा)</th>
+                                <th>चौथो त्रैमासिक(हजार मा)</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.karmgatlist.Count > 0)
+                            {
+                                foreach (var item in Model.karmgatlist)
+                                {
+                                    <tr>
+                                        <td>@i</td>
+                                        <td>@item.KaryaKaram</td>
+                                        <td>@item.KarchaSirshark</td>
+                                        <td>@item.Budget</td>
+                                        @*<td>@item.KarchaAmount</td>*@
+                                        <td>@item.ParimanId</td>
+                                        <td>@item.ParimanDetail</td>
+                                        <td>@item.SourceId</td>
+                                        @*<td>@item.DayittwaSrijanRakam</td>*@
+                                        <td>@item.SamjhautaRakam</td>
+                                        <td>@item.SamjhautaMiti</td>
+                                        <td>@item.SampannaMiti</td>
+                                        <td>@item.PrathamTrimasikAmt</td>
+                                        <td>@item.DosroTrimasikAmt</td>
+                                        <td>@item.TesroTrimasikAmt</td>
+                                        <td>@item.ChauthoTrimasikAmt</td>
+
+                                    </tr>
+                                    i++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="text/javascript">
+    function AcionHide() {
+        $('.Action1').hide();
+    }
+    function AcionShow() {
+        $('.Action1').show();
+    }
+    function ActionRemove() {
+        $('.Action1').text('')
+    }
+</script>
+@if (ViewBag.Status ==1)
+{
+    <script>
+        Swal.fire({
+            position: 'top-end',
+            icon: 'success',
+            title: 'Excel Uploaded!!',
+            showConfirmButton: false,
+            timer: 2500
+        })
+    </script>
+}
+@if (ViewBag.Status ==0)
+{
+    <script>
+        Swal.fire({
+            position: 'top-end',
+            icon: 'danger',
+            title: 'Error in Excel Uploaded!!',
+            showConfirmButton: false,
+            timer: 2500
+        })
+    </script>
+}
+

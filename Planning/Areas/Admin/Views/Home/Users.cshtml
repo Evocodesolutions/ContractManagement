@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewBag.Title = "Users";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+}
+
+
+
+<div class="container">
+    <br /><br />
+    <h2 style="text-align:center;">प्रयोगकर्ता विवरण</h2>
+    <div class="panel-heading">
+        @Html.ActionLink("नयाँ प्रयोगकर्ता दर्ता गर्नुहोस्", "NewUserRegister", null, new { @class = "btn btn-success" })
+    </div>
+    <br />
+    <br />
+    <div class="tabbable-panel">
+        <div class="tabbable-line">
+            <ul class="nav nav-tabs ">
+                <li class="active">
+                    <a href="#tab_default_1" data-toggle="tab">
+                        Admins
+                    </a>
+                </li>
+                <li>
+                    <a href="#tab_default_2" data-toggle="tab">
+                        Users
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane active" id="tab_default_1">
+                    <p>
+                        @Html.Action("PartialAdmins")
+                    </p>
+                </div>
+                <div class="tab-pane" id="tab_default_2">
+                    <p>
+                        @Html.Action("PartialUsers")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <br />
+
+</div>
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+            $(".nav-tabs a").click(function () {
+                $(this).tab('show');
+            });
+        });
+    </script>
+}

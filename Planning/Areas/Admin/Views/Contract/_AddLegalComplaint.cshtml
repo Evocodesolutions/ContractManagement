@@ -1,0 +1,37 @@
+﻿
+@model Planning.Areas.Admin.Models.ContractManagementViewModel.LegalComplaintViewModel
+@using Planning.Helpers
+@using (Html.BeginCollectionItem("LegalComplaintList"))
+{
+    @*<div class="col-md-12"><button type="button" id="btn-AddLegalCom" class="btn btn-primary btn-add pull-right"><i class="fa fa-plus"></i>&nbsp; कानुनि गुनासोहरु</button></div>*@
+
+   
+        <div class="row deletelegal">
+
+            <div class="col-lg-6 col-md-2">
+                <div class="form-group">
+                    @Html.HiddenFor(model => Model.Id)
+                    @Html.LabelFor(model => Model.Discription)
+                    @Html.TextAreaFor(model => model.Discription, new { @class = "form-control", @required = "required" })
+                </div>
+            </div>
+            <div class="btn-delete col-lg-1 col-md-3">
+                <a href='javascript:;' class="btn btn-danger btn-sm remove1">
+                    <span class='fa fa-trash-o fa-1x'></span>
+                </a>
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+       
+ 
+}
+
+<script>
+    $(".remove1").click(function () {
+        $(this).parents(".deletelegal").remove();
+    });
+</script>
+
+

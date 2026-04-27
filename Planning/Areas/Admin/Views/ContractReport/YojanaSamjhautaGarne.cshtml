@@ -1,0 +1,287 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    @@media print {
+        .paraStyle {
+            margin: 0 30px 0 90px;
+        }
+
+        .printpage {
+            width: 26cm;
+            padding: 0cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+        }
+
+        p {
+            font-size: 18px;
+        }
+    }
+</style>
+
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            table, td {
+                border: 1px solid black !important;
+                text-align: left;
+                padding: 5px !important;
+                font-size: 18px !important;
+            }
+
+            th {
+                border: 1px solid black !important;
+                text-align: center;
+                padding: 5px !important;
+                font-size: 18px !important;
+            }
+
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            @Html.Partial("_HeaderWithLogo")
+
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+                    <h3><b>टिप्पणी र आदेश</b></h3>
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>योजना सम्झौता गर्ने सम्बन्धमा ।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <div style="display:flex;justify-content: space-between;">
+                        <p style="color:red;">टिप्पणी संख्याः-</p>
+                        <p style="color:red;">मिति:- <b class="ViewPrintDate"></b></p>
+                    </div>
+                    <p>श्रीमान,</p>
+                    <p style="text-align: justify; line-height: 28px">
+                        यस गाँउपालिकाको स्वीकृत वार्षिक योजना/कार्यक्रम अनुसार <strong> @Model.ProjectName </strong> शिर्षकमा
+                        @foreach (var item in Model.YojanDetails.ShrotList)
+                        {
+                            <b>
+                                @item.Name बाट रु @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Amount.ToString())
+                                (अक्षेरुपीः- @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(item.Amount.ToString())) र
+                            </b>
+                        }
+                        @*रु <strong>
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt) (अक्षेरुपीः-  @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(Model.ContractAmt))
+                            </strong>*@
+                        विनियोजन भइ मिति  <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BolpatraDate)</b> मा बोलपत्र आह्वान गरेको थियो ।
+                    </p>
+                    <p style="text-align: justify; line-height: 28px">
+                        आह्वान भए बमोजिम प्राप्त बोलपत्रहरुको मुल्याङकन गर्न गठित मुल्याङकन समितिको
+                        समितिको मिति  <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.BolpatraDate)</b> को निर्णयले बोलपत्र स्वीकृत गर्न सिफारिस गरेको
+                        थियो । सो सिफारिस बमोजिम बोलपत्र स्वीकृत भई बोलपत्र दातालाई मिति
+                        <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate)</b> मा १५ दिनको म्याद राखेर सम्झौता गर्न पत्राचार गरेको थियो ।
+                    </p>
+                    <p style="text-align: justify; line-height: 28px">
+                        निज बोलपत्र दाताले पेश गरेको निवेदन र
+                        तोकिए बमोजिमको रू. <strong>
+                            @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt)
+                            (अक्षेरुपीः -  @Planning.Utility.NumericToText.ConvertToNepaliWord_Rupees(Model.ContractAmt))
+                        </strong> सहितको सक्कल
+                        @{
+                            var banGuarenty = Model.Bank_guarantee_List.OrderByDescending(x => x.JammaDateEng).FirstOrDefault();
+                        }
+                        <span>
+                            @banGuarenty.BankName जारी भएको @Planning.Utility.NepaliEnglishNumber.English_Nepali(banGuarenty.BGNumber) नं.
+                        </span>
+                        को कार्यसम्पादन जमानत
+                        @if (banGuarenty.PaymentType == "नगद")
+                        {
+                            <span>गाँउपालिकाको धरौटी खातामा जम्मा गरेको सक्कल भौचर</span>
+                        }
+                        पेश भएको छ ।
+                    </p>
+                    <p class="text-justify">
+                        सार्वजनिक खरिद नियमावली, २०६४ को नियम २२ मा " सार्वजनिक निकायले कुनै
+                        निर्माण कार्य गराउनको लागी अनुसूची-४ बमोजिमको सम्झौतामध्ये कुनै एक सम्झौता
+                        गर्न सक्नेछ " भनी उल्लेख भएको छ ।
+                    </p>
+                    <p class="text-justify">
+                        उक्त योजना संचालनको लागी निम्नानुसारको विवरण साथ देहायको निर्माण
+                        व्यवसायीसँग यसैसाथ संलग्न शर्तहरुको अधिनमा रही योजना सम्झौता गरी योजना
+                        निर्माण/संचालन कार्यादेश दिन मनासिब देखिएको हुँदा श्रीमान समक्ष निर्णयार्थ पेश
+                        गरेको छु ।
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <table class="table ">
+                    <tbody>
+                        <tr>
+                            <td>योजनाको नामः</td>
+                            <td>@Model.ProjectName</td>
+                        </tr>
+                        <tr>
+                            <td>ठेगानाः</td>
+                            <td>@Model.ProjectAddress</td>
+                        </tr>
+
+                        <tr>
+                            <td>ठेक्का न.</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber)</td>
+                        </tr>
+
+                        <tr>
+                            <td>बोलपत्र दाताको नामः</td>
+                            <td> @string.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList())</td>
+                        </tr>
+                        <tr>
+                            <td>ठेगानाः</td>
+                            <td>@Model.ConsultantList.Select(x => x.Address).FirstOrDefault()</td>
+                        </tr>
+                        <tr>
+                            <td>विनियोजन किसिम :- </td>
+                            <td>@string.Join(", ", Model.YojanDetails.ShrotList.Select(x => x.Name).ToList())</td>
+                        </tr>
+                        @foreach (var item in Model.YojanDetails.ShrotList)
+                        {
+                            <tr>
+                                <td>@item.Name रकम : </td>
+                                <td>रु @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Amount.ToString())</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td>लागत अनुमान रकम : </td>
+                            <td>रू.@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.EstimatedAmount) </td>
+                        </tr>
+                        <tr>
+                            <td>सम्झौता रकम : </td>
+                            <td>रू.@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt) </td>
+                        </tr>
+
+                        <tr>
+
+                            <td>PS रकम : </td>
+                            <td>रू.@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.PsAmount) </td>
+                        </tr>
+                        <tr>
+                            <td>कार्यादेश रकम :</td>
+                            <td>रू.@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractAmt) </td>
+                        </tr>
+                        @*<tr>
+                                <td>कन्टेन्जेन्सी रकम :</td>
+                                <td> </td>
+                            </tr>*@
+                        <tr>
+                            <td>योजना शुरु हुने मिति :</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectStartDate)</td>
+                        </tr>
+                        <tr>
+                            <td>योजना सम्पन्न हुने मिति :</td>
+                            <td>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ProjectEndDate)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-5 col-5">
+                <p>तयार गर्ने</p>
+                <p>नाम :  <b>@Model.Tayargarne.Name</b></p>
+                <p>पद : <b>@Model.Tayargarne.Post</b></p>
+            </div>
+            <div class="col-md-4 col-4">
+                <p>पेश गर्ने</p>
+                <p>नाम :  <b>@Model.PeshGarne.Name</b></p>
+                <p>पद : <b>@Model.PeshGarne.Post</b></p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p>सदर गर्ने</p>
+                <p>नाम :  <b>@Model.SwikritGarne.Name</b></p>
+                <p>पद : <b>@Model.SwikritGarne.Post</b></p>
+            </div>
+        </div>
+    </div>
+</div>

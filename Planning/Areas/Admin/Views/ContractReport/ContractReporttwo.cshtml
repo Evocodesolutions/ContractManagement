@@ -1,0 +1,130 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 0 auto;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    @@media print {
+        .paraStyle {
+            margin: 0 30px 0 90px;
+        }
+
+        .printpage {
+            width: 26cm;
+            padding: 0cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            border-radius: 5px;
+            background: #fff;
+            box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+        }
+
+        p {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+            }
+        </style>
+        <div class="row">
+            @Html.Partial("_HeaderWithLogo")
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                                @Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.FiscalYearName)
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                च.न.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                                
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            मिति:-
+                        </span>
+                        <span style=" display: inline-block; padding: 5px">
+                            <b class="ViewPrintDate"></b>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="text-align: center; font-size: 16px; font: bold; padding-top: 30px">
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>आवश्यक जाँचबुझ गरी प्रतिवेदन पेश गर्ने बारे ।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p>श्री पत्रमा उल्लेखित पदाधिकारी ज्यूहरु</p>
+                    <p style="text-align: justify; line-height: 28px">
+                        प्रस्तुत विषयमा यस गाँउपालिकाको निर्माणाधिन <b>@Model.ProjectName</b> 
+                        योजना ठेक्का नं. <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ThekkaNumber)</b> को योजना
+                        कार्यान्वयन गर्ने सम्बन्धमा बोलपत्र दाताबाट माग भइ आएको भेरिएसन
+                        सम्बन्धमा सार्वजनिक खरिद ऐन, २०६३ को दफा ५४, सार्वजनिक खरिद
+                        नियमावली, २०६४ को नियम ११८ तथा याङवरक गाँउपालिकाको सार्वजनिक
+                        खरिद नियमावली, २०७६ को नियम १२७ को अधिनमा रही आवश्यक जाँचबुझ
+                        गरी पछी सम्म फरक नपर्ने गरी स्पष्ट राय सहितको प्रतिवेदन र सिफारिस गर्ने गरी
+                        यस कार्यालयको मिति <b>@Planning.Utility.NepaliEnglishNumber.English_Nepali(Model.ContractDate)</b> को निर्णयानुसार देहाय बमोजिमको
+                        विशेषज्ञ टोली गठन गरिएकोले आवश्यक कार्यान्वयनको लागि जिम्मेवारी प्रदान
+                        गरिएको छ ।
+                    </p>
+                    <p>
+                        पुनश्चः प्रचलित कानूनको अधिनमा रही आफूलाई प्राप्त जिम्मेवारी कुशलतापुर्वक
+                        निर्वाह गर्नुहुन अनुरोध छ ।
+                    </p>
+                </div>
+            </div>
+
+
+
+            <div class="col-md-12">
+                <div style="font-size: 16px; line-height: 32px" id="BodharthViewDiv">
+                    देहाय :-
+                </div>
+                <div style="display: grid; justify-items: end; font-size: 16px; line-height: 32px; text-align: left">
+                    <span style="display: inline-block">@Model.SwikritGarne.Name</span>
+                    <span style="display: inline-block">@Model.SwikritGarne.Post</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

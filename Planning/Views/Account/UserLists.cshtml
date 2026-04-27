@@ -1,0 +1,75 @@
+﻿@model Planning.Models.LoginViewModel
+@{
+    //ViewBag.Title = "RoleLists";
+    Layout = "~/Areas/Admin/Views/Shared/_layoutForLogins.cshtml";
+
+}
+<div>
+    @Html.ActionLink("नयाँ खर्च राख्नुहोस", "createrole", new { controller = "account" }, new { @class = "btn btn-success btn_add btn-xs" })
+</div>
+<h3 style="text-align:center">
+    रोल को  सुची
+</h3>
+
+<br />
+<br />
+
+<div class="container">
+
+    <table class="table table-responsive table-hover">
+        <thead>
+            <tr>
+                <th>
+
+                    प्रयोगकर्ता
+                </th>
+                <th>
+                    रोल
+                </th>
+                <th>
+                    Action
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model.LoginViewModelList)
+            {
+            <tr>
+
+                <td>
+                    @item.Email
+
+                </td>
+                <td>
+                    @item.Role
+
+                </td>
+                <td>
+                    @*@Html.ActionLink("delete", "Delete", new { controller = "account", id = item.Userid }, new { @class = "btn btn-danger btn_add btn-xs" })*@
+                    @Html.ActionLink("परिवर्तन", "changeuserrole", new { controller = "home", id = item.Userid, area = "admin" }, new { @class = "btn btn-default btn_add btn-xs" })
+
+
+                </td>
+                <td>
+                       @using (Html.BeginForm("DeleteConfirmed", "Account", new { area = "" }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", item.Userid)
+
+                                                                        
+                    @*@Html.TextBox("id", new { @Value = item.Userid })*@
+                                             
+                   <input type="submit" class="btn btn-default" value="हटाउनुहोस्" />
+                      
+                   
+                    }
+                </td>
+
+            </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

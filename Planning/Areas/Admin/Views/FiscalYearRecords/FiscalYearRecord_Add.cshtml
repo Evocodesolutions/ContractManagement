@@ -1,0 +1,103 @@
+﻿
+@model Planning.Areas.Admin.Models.SetupViewModel.FiscalYearRecordsSetupViewModel
+
+<script src="~/Scripts/jquery.maskedinput.js"></script>
+<script src="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.js"></script>
+<link href="~/nepali.datepicker.v2.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/nepali.datepicker.v2.2/nepali.datepicker.v2.2.min.css" rel="stylesheet" />
+<fieldset>
+    <div class="row">
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Title)
+                @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @required = "requierd", @placeholder = "उदाहरण(075/076)" })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.StartFrom)
+                @*@Html.TextBox("Neplaistartdate",null ,new { @class = "form-control", @placeholder = "____/__/__", @required = "requierd" })
+                @Html.TextBox("Neplaistartdateasdas", null, new { @class = "form-control", @placeholder = "____/__/__", @required = "requierd" })*@
+                @Html.TextBoxFor(model => model.NepaliStartFrom, new { @class = "form-control", @placeholder = "____/__/__", @required = "requierd" })
+                @Html.ValidationMessageFor(model => model.NepaliStartFrom, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.EndOn)
+              @*  @Html.TextBox("NepaliEnddate",null ,new { @class = "form-control", @placeholder = "____/__/__", @required = "requierd" })*@
+
+
+                @Html.TextBoxFor(model => model.NepaliEndOn, new { @class = "form-control", @placeholder = "____/__/__", @required = "requierd" })
+                @Html.ValidationMessageFor(model => model.NepaliEndOn)
+            </div>
+        </div>
+        @*<div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PreviousFiscalYearRecordId)
+                @Html.DropDownListFor(model => model.PreviousFiscalYearRecordId, Planning.Utility.CommonUtility.GetFiscalYear(), "---छान्नुहोस---", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PreviousFiscalYearRecordId)
+            </div>
+        </div>*@
+        <div class="col-lg-4 col-md-6">
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <div class="radio">
+                    @Html.CheckBoxFor(model => model.isActive, new { @class = "" })
+                    @Html.LabelFor(model => model.isActive)
+                    @Html.ValidationMessageFor(model => model.isActive)
+                </div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+        <p>&nbsp;</p>
+        <div class="form-group">
+            <label class="col-lg-3  col-md-4 control-label"></label>
+            <div class="col-lg-7 col-md-7">
+                <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+                @Html.ActionLink("मुख्य मेनु", "Index", null, new { @class = "btn btn-info" })
+            </div>
+        </div>
+    </div>
+</fieldset>
+
+
+<script type="text/javascript">
+    jQuery(focusin, function ($) {
+        $("#NepaliEndOn").mask("9999/99/99");
+        $("#NepaliStartFrom").mask("9999/99/99");
+    });
+</script>
+
+<script>
+
+    $('#NepaliStartFrom').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+    $('#NepaliEndOn').nepaliDatePicker({
+
+        npdMonth: true,
+        npdYear: true,
+        npdYearCount: 10
+    });
+</script>
+@*<script>
+    $('#Neplaistartdate').change(() => {
+        alert("sad");
+        var date = this.val();
+      var vali=  isValidDate(date);
+        function isValidDate(dateString) {
+            var regEx = /^\d{4}-\d{2}-\d{2}$/;
+            return dateString.match(regEx) != null;
+        }
+        if (vali==true) {
+            var newformatedate = date.replace("/", "-")
+            $('#NepaliStartFrom').val(newformatedate);
+        }
+       
+    })
+</script>*@

@@ -1,0 +1,248 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+@{
+    ViewBag.Title = "AgrimPeshKhiJamanatFukuwa";
+}
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1cm;
+        margin: 1cm auto;
+        border: 1px #d3d3d3 solid;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+</style>
+<div class="row">
+    <div class="col-md-10 col-10">
+
+    </div>
+    <div class="col-md-2 col-2">
+        <button onclick="javascript:Print('contentToPrint')" formtarget="_blank">Print</button>
+    </div>
+</div>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            <div class="col-md-12 col-12" style="display: flex; justify-content: space-evenly">
+                <div>
+                    <img src="/img/gov-logo.png"
+                         alt="gov_logo"
+                         width="100"
+                         height="100" />
+                </div>
+                <div style="text-align: center; padding-top: 35px">
+                    <h2 style="font-size: 28px; color: red; "><b>याङवरक गाउँपालिका</b></h2>
+                    <h1 style="font-size: 35px; color: red; "><b>गाउँ कार्यपालिकाको कार्यालय</b></h1>
+                </div>
+                <div>
+                    <img src="~/img/FB_IMG_1591922305732.jpg"
+                         alt="Logo"
+                         width="100"
+                         height="100" />
+                </div>
+            </div>
+            <div class="col-md-12 col-12" style="border-bottom: 2px solid black">
+                <p style="font-size: 18px;  text-align: right"><b style="color: red !important;">थर्पु, पाँचथर</b></p>
+                <p class="text-right" style="font-size: 18px;"><b style="color: red!important;">प्रदेश न. १, नेपाल</b></p>
+            </div>
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; font-size: 18px">
+                    <div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                प.सं.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                             
+                            </span>
+                        </div>
+                        <div>
+                            <span style="display: inline-block; color: red">
+                                च.न.
+                            </span>
+                            <span style=" display: inline-block; padding: 5px">
+                              
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 10px">
+                        <span style="display: inline-block; color: red">
+                            @{ var date = DateTime.Now;
+                                var currentEnglishDate = date.ToShortDateString();
+                                var currentNepaliDate = @Planning.Utility.CommonUtility.getNepaliDate(currentEnglishDate);
+                            }
+                            <p style="letter-spacing:1px; line-height:24px; font-weight:500; font-size:16px;"><strong>मितिः @Planning.Utility.NepaliEnglishNumber.English_Nepali(currentNepaliDate)</strong></p>
+
+                        </span>
+                        <span style=" display: inline-block; padding: 5px">
+                    
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+
+                <div style="text-align: center; font-size: 16px; padding-top: 30px">
+                    <h3><b>टिप्पणी र आदेश</b></h3>
+                    <span style="display: inline-block; color: red">विषय:-</span>
+                    <span style="display: inline-block; text-decoration: underline"><b>अग्रीम पेश्की जमानत फुकुवा गर्ने सम्बन्धमा।</b></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style="padding-top: 20px; font-size: 16px; line-height: 30px">
+                    <p>श्रीमान‚</p>
+                    <p style="text-align: justify; line-height: 28px">
+                        हिमतारा पूर्वाधार विकास कम्पनी प्रा.लि., सुनसरीको मिति
+                        २०७९।१२।२७ को पत्रानुसार आ.ब. २०७८।०७९ देखी निर्माणाधिन थर्पु
+                        नमुना मा.वि. को एकाडेमिक ब्लक निर्माण योजनाको दोश्रो पेश्की बापतको
+                        अग्रीम जमानत फुकुवाको लागि निवेदन पेश भएको छ ।
+                    </p>
+                    <br />
+                    <p style="text-align: justify; line-height: 28px">
+                        सो सम्बन्धमा योजनाको विड डकुमेन्टको GCC 57 मा निर्माण
+                        व्यवसायीलाई अग्रीम पेश्की जमानत पेश गरेको खन्डमा पेश्की दिन सकिने र
+                        सो पेश्की जमानतको म्याद पेश्की फर्छौट भइन्जेल सम्म कायम हुने उल्लेख
+                        भएको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        उक्त बोलपत्र दाताले मिति २०७९/०३/२३ मा कृषि विकास बैंक लिमिटेड,
+                        दमक शाखा बाट APG008/0009/4729/22 न. को रू.
+                        ३८,९१,०००.०० बराबरको दोश्रो अग्रीम जमानत पेश गरेको थियो ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        सो पेश भएको अग्रीम जमानत बराबरको रकम रू. ३८,९१,०००.०० मिति
+                        २०७९/०८/०९ मा जारी भएको प्रथम रनिङ बिलमा फर्छौट भइसकेको छ ।
+                    </p>
+                    <br />
+                    <p class="text-align">
+                        यसर्थ, निज हिमतारा पूर्वाधार विकास कम्पनी प्रा.लि. ले पेश गरेको निवेदन,
+                        विड डकुमेन्टको GCC 57 र प्रथम रनिङ बिलमा फर्छौट भएको पेश्की
+                        रकमको आधारमा कृषि विकास बैंक लिमिटेड, दमक शाखा बाट
+                        APG008/0009/4729/22 न. को अग्रीम पेश्की जमानत फुकुवा गर्न
+                        मनासिव देखिएको हुदा निर्णयार्थ श्रीमान समक्ष पेश गर्दछु ।
+                    </p>
+                    <br />
+        
+
+                </div>
+            </div>
+
+
+            <br />
+            <br />
+            <div class="col-md-5 col-5">
+                <p><b><u>पेश गर्ने:</u></b></p>
+                <p>मोबिर पुन</p>
+                <p>प्राविधिक</p>
+            </div>
+            <div class="col-md-4 col-4">
+                <p><b><u>सिफारिस गर्ने</u></b></p>
+                <p>शरद दाहाल</p>
+                <p>इन्जिनियर</p>
+            </div>
+            <div class="col-md-3 col-3">
+                <p><b><u>सदर गर्ने:</u></b></p>
+                <p>सुमन लिङ्देन</p>
+                <p>प्रमुख प्रशासकीय अधिकृत</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+            function Print(divele) {
+                debugger;
+                var elementHTML = document.getElementById(divele).innerHTML;
+                var oldPage = document.body.innerHTML;
+                document.body.innerHTML =
+                    "<html><head><title></title></head><body>" +
+                    elementHTML + "</body></html>";
+                window.print();
+                document.body.innerHTML = oldPage;
+            }
+</script>
+
+

@@ -1,0 +1,501 @@
+﻿
+@model Planning.Planning.Entities.Planning_Entry
+
+@using Planning.Planning.Entities 
+
+@{
+    //Layout = null;
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+    int b = 1;
+
+    List<Planning.Planning.Entities.Karyakram_Setup> karyakramList = new List<Planning.Planning.Entities.Karyakram_Setup>();
+    using (PLANNINGEntities ent = new PLANNINGEntities())
+    {
+        karyakramList = (from k in ent.Karyakram_Setup where k.Status == true select k).ToList();
+    }
+
+}
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Softech Plaining System</title>
+</head>
+
+<body>
+
+    <div class="print_div">
+        <table width="100%" border="0" style="text-align:center;" cellpadding="8">
+            <tr>
+                <th scope="col"> अनुसूची ८ </th>
+            </tr>
+            <tr>
+                <td> (दिग्दर्शनको दफा ६ (ख) संग सम्बन्धित) </td>
+            </tr>
+            <tr>
+                <td> <strong>बार्षिक विकास कार्यक्रम स्वकृतिको फारम</strong> </td>
+            </tr>
+        </table>
+        <p></p>
+        <table width="100%" border="0" cellpadding="8">
+            <tr>
+                @{
+                    var fiscalYearRecord = Planning.Utility.NepaliEnglishNumber.English_Nepali(Planning.Utility.CommonUtility.GetFiscalYearById(Model.FiscalYearRecordId??0));
+                 }
+                <td>आ.व. @Html.DisplayFor(x => fiscalYearRecord, new { @class = "form-control" })</td>
+                @foreach (var item in Model.Project_Contract_BasicInfo)
+                {
+                <td>आयोजना शुरु हुने मिति: @Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Start_Date.Value.ToShortDateString())</td>
+                }
+               
+                    <td colspan="2"><strong>श्रोत:</strong> </td>
+                
+               
+            </tr>
+            <tr>
+                @foreach (var item in Model.Planning_Entry_Budget_Acceptance)
+                {
+                    <td>बजेट संकेत/उपसंकेत:@item.Planning_Entry_Budget_Acceptance_Id
+                </td>
+                }
+                @foreach (var item in Model.Project_Contract_BasicInfo)
+                {
+                    <td>आयोजना पुरा हुने मिति:@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.End_Date.Value.ToShortDateString()) </td>
+                }
+                
+                <td>आन्तरिक श्रोत: </td>
+                @*<td>नेपाल सरकार: </td>*@
+                @foreach (var item in Model.FiscalYearRecords.Anumanit_Aaye_Source.Where(x => x.Source_Setup.Source_Name_Nepali == "नेपाल सरकार"))
+                {
+                    <td> नेपाल सरकार:@item.Amount </td>
+                }
+            </tr>
+            <tr>
+         
+                <td>कार्यक्रम शीर्षक/आयोजनाको नाम:@Model.Project_Setup.Project_Name_Nepali</td>
+           
+               
+                @foreach (var item in Model.Planning_Entry_Budget_Acceptance)
+                {
+
+                    var amount = Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Planning_Estimated_Amount.ToString());
+                    <td>आयोजनाको कुल लागत: @amount</td>
+
+                    @*<td>आयोजनाको कुल लागत:@Planning.Utility.NepaliEnglishNumber.English_Nepali(item.Planning_Estimated_Amount.ToString()) </td>*@
+                }
+               
+                <td>ऋण: </td>
+                @foreach (var item in Model.FiscalYearRecords.Anumanit_Aaye_Source.Where(x=>x.Source_Setup.Source_Name_Nepali == "प्रदेश सरकार"))
+                {
+                    <td> प्रदेश सरकार:@item.Amount </td>
+                }
+                
+            </tr>
+            <tr>
+                <td>कार्यान्यन हुने स्थान:@Model.Municipality_Setup.Municipality_Name_Nepali </td>
+                <td>चालु आ. व. मा विनियोजित: </td>
+                <td>जनसहभागिता: </td>
+                <td> अन्तर स्थानीय तह: </td>
+            </tr>
+        </table>
+        <br />
+        <br />
+        <table width="100%" border="0" cellpadding="10">
+            <tr>
+                <td style="text-align:right;">रु. हजारमा</td>
+            </tr>
+        </table>
+        <table width="100%" border="1" cellpadding="8" cellspacing="0">
+
+            <tr>
+                <th scope="col" rowspan="3">क्र.सं.</th>
+                <th scope="col" rowspan="3">कार्यक्रम/क्रियाकलाप</th>
+                <th scope="col" rowspan="3">इकाई</th>
+                <th scope="col" rowspan="2" colspan="2">आयोजनाको कुल क्रियाकलपको</th>
+                <th scope="col" rowspan="2" colspan="2">सम्पर्णकार्य मध्ये गत आ. व. सम्मको</th>
+                <th scope="col" colspan="8">आ. व. २०............../..............को लक्ष्य</th>
+                <th scope="col" rowspan="3">खर्च शिर्षक</th>
+            </tr>
+
+            <tr>
+                <th scope="col" colspan="2">वार्षिक</th>
+                <th scope="col" colspan="2">प्रथम चौमासिक</th>
+                <th scope="col" colspan="2">दोश्रो चौमासिक</th>
+                <th scope="col" colspan="2">तेश्रो चौमासिक</th>
+            </tr>
+
+            <tr>
+                <th scope="col">परिमाण</th>
+                <th scope="col">लागत</th>
+                <th scope="col">परिमाण</th>
+                <th scope="col">खर्च</th>
+                <th scope="col">परिमाण</th>
+                <th scope="col">बजेट</th>
+                <th scope="col">परिमाण</th>
+                <th scope="col">बजेट</th>
+                <th scope="col">परिमाण</th>
+                <th scope="col">बजेट</th>
+                <th scope="col">परिमाण</th>
+                <th scope="col">बजेट</th>
+            </tr>
+
+            <tr>
+                <td style="text-align:center">१</td>
+                <td style="text-align:center">२</td>
+                <td style="text-align:center">३</td>
+                <td style="text-align:center">४</td>
+                <td style="text-align:center">५</td>
+                <td style="text-align:center">६</td>
+                <td style="text-align:center">७</td>
+                <td style="text-align:center">८</td>
+                <td style="text-align:center">९</td>
+                <td style="text-align:center">१०</td>
+                <td style="text-align:center">११</td>
+                <td style="text-align:center">१२</td>
+                <td style="text-align:center">१३</td>
+                <td style="text-align:center">१४</td>
+                <td style="text-align:center">१५</td>
+                <td style="text-align:center">१६</td>
+            </tr>
+            <tr>
+                @*<td colspan="2">पुजीगत खर्च अन्तर्गतका कार्यक्रम/क्रियाकलापहरु:@Model.Karyakram_Setup.Karyakram_Name_Nepali</td>*@
+                <td colspan="2">पुजीगत खर्च अन्तर्गतका कार्यक्रम/क्रियाकलापहरु:</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+            </tr>
+
+@using (PLANNINGEntities planent = new PLANNINGEntities())
+{
+    foreach (Planning.Planning.Entities.Karyakram_Setup k in karyakramList)
+    {
+            <tr>
+                <td></td>
+                @*<td>
+                    @using (PLANNINGEntities ent = new PLANNINGEntities())
+                    {
+                        foreach (Planning.Planning.Entities.Karyakram_Setup k in karyakramList)
+                        {
+                            @k.Karyakram_Name_Nepali 
+                        }
+                    }
+                </td>*@
+                <td>@k.Karyakram_Name_Nepali</td>
+                @*<td>&nbsp;@Model.Karyakram_Setup.Karyakram_Name_Nepali</td>*@
+                <td>&nbsp;@Model.Unit_Ikai_Setup.Unit_Ikai_Name_Nepali</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+
+                
+                @foreach (var item in Model.FiscalYearRecords.Budget_Entry.Select(x => x.Chalu_Punji))
+                {
+                    <td class="hidden">@b</td>
+                    if (item == 2)
+                    {
+                        PLANNINGEntities ent = new PLANNINGEntities();
+                        var amt = (from i in ent.Budget_Entry join j in ent.Budget_Entry_Source_Detail on i.Budget_Entry_Id equals j.Budget_Entry_Id where (i.Chalu_Punji == 2) select j.Amount).FirstOrDefault();
+                        var divAmt = (amt / 3);
+                        
+                    <td> @amt </td>
+                    <input type="text" id="hidenYearlyPunjiBudget-@b" class="hidden totalYearlyPunjiBudget" name="budget" value="@amt" />
+
+                <td>&nbsp;</td>
+                @*<td>&nbsp;@divAmt</td>*@
+                 <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyPunjiBudget-@b" class="hidden FirstQuarterPunjiBudget" name="first" value="@String.Format("{0:f2}", divAmt)" />
+                <td>&nbsp;</td>
+                <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyPunjiBudget-@b" class="hidden SecondQuarterPunjiBudget" name="second" value="@String.Format("{0:f2}", divAmt)" />
+                <td>&nbsp;</td>
+                <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyPunjiBudget-@b" class="hidden LastQuarterPunjiBudget" name="last" value="@String.Format("{0:f2}", divAmt)" />
+                <td>&nbsp;</td>
+                }
+                }
+                <td>&nbsp;</td>
+            </tr>
+            }
+            }
+
+            <tr>
+                <td>&nbsp;</td>
+                <td>पुजीगत जम्मा रु. (क)</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalYearlyPunjiAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalFirstQuarterPunjiAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalSecondQuarterPunjiAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalLastQuarterPunjiAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2">चालु खर्च अन्तर्गतका कार्यक्रम/ क्रियाकलापहरु:</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                @foreach (var item in Model.FiscalYearRecords.Budget_Entry.Select(x => x.Chalu_Punji))
+                {
+                    if (item == 1)
+                    {
+                        PLANNINGEntities ent = new PLANNINGEntities();
+                        var amt = (from i in ent.Budget_Entry join j in ent.Budget_Entry_Source_Detail on i.Budget_Entry_Id equals j.Budget_Entry_Id where (i.Chalu_Punji == 1) select j.Amount).FirstOrDefault();
+                        var divAmt = (amt / 3);
+                        <td> @amt </td>
+                        <input type="text" id="hidenYearlyChaluBudget-@b" class="hidden totalYearlyChaluBudget" name="budget" value="@amt" />
+
+                <td>&nbsp;</td>
+                <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyChaluBudget-@b" class="hidden FirstQuarterChaluBudget" name="first" value="@String.Format("{0:f2}", divAmt)" />
+                <td>&nbsp;</td>
+                <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyChaluBudget-@b" class="hidden SecondQuarterChaluBudget" name="second" value="@String.Format("{0:f2}", divAmt)" />
+                <td>&nbsp;</td>
+                <td>&nbsp;@String.Format("{0:f2}", divAmt)</td>
+                <input type="text" id="hidenQuarterlyChaluBudget-@b" class="hidden LastQuarterChaluBudget" name="last" value="@String.Format("{0:f2}", divAmt)" />
+                    }
+                }
+                <td>&nbsp;</td>
+            </tr>
+           
+           
+           
+            <tr>
+                <td>&nbsp;</td>
+                <td>चालु जम्मा रु. (ख)</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalYearlyChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalLastQuarterChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalLastQuarterChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalLastQuarterChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+            </tr>
+            <tr>
+                <td colspan="2">कुल खर्च जम्मा  रु. (क + ख)</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalYearlyPunjiChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalFirtQuarterPunjiChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalSecondQuarterPunjiChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+                @*<td>&nbsp;</td>*@
+                <td><label class="totalLastQuarterPunjiChaluAmount" name="amt"></label></td>
+                <td>&nbsp;</td>
+            </tr>
+        </table>
+        <br />
+        <br />
+        <table width="100%" border="0" cellpadding="8">
+            <tr>
+                <th scope="col" style="text-align:left"><u> पेश गर्ने निकाय: </u> </th>
+                <th scope="col" style="text-align:left"><u> सिफारिस गर्ने: </u> </th>
+                <th scope="col" style="text-align:left"><u> स्वीकृत गर्ने: <u> </u></u></th>
+            </tr>
+            <tr>
+                <td>नाम:</td>
+                <td>नाम:</td>
+                <td>नाम:</td>
+            </tr>
+            <tr>
+                <td>पद:</td>
+                <td>पद:</td>
+                <td>पद:</td>
+            </tr>
+            <tr>
+                <td>मिति:</td>
+                <td>मिति:</td>
+                <td>मिति:</td>
+            </tr>
+        </table>
+
+
+    </div>
+
+</body>
+</html>
+
+
+<script>
+    $(document).ready(function () {
+        debugger;
+        //for Punji
+        var sumPunji = 0;
+        var sumTotalPunji = 0;
+        var sumFirstPunji = 0;
+        var sumFirstTotalPunji = 0;
+        var sumSecondPunji = 0;
+        var sumSecondTotalPunji = 0;
+        var sumLastPunji = 0;
+        var sumLastTotalPunji = 0;
+
+
+        $('.totalYearlyPunjiBudget').each(function () {
+            sumPunji += parseFloat(this.value);
+        });
+        sumTotalPunji = parseFloat(sumPunji);
+        $(".totalYearlyPunjiAmount").html(sumTotalPunji);
+
+        
+        $('.FirstQuarterPunjiBudget').each(function () {
+            sumFirstPunji += parseFloat(this.value);
+        });
+        sumFirstTotalPunji = parseFloat(sumFirstPunji);
+        $(".totalFirstQuarterPunjiAmount").html(sumFirstTotalPunji);
+
+
+        $('.SecondQuarterPunjiBudget').each(function () {
+            sumSecondPunji += parseFloat(this.value);
+        });
+        sumSecondTotalPunji = parseFloat(sumSecondPunji);
+        $(".totalSecondQuarterPunjiAmount").html(sumSecondTotalPunji);
+
+
+        $('.LastQuarterPunjiBudget').each(function () {
+            sumLastPunji += parseFloat(this.value);
+        });
+        sumLastTotalPunji = parseFloat(sumLastPunji);
+        $(".totalLastQuarterPunjiAmount").html(sumLastTotalPunji);
+
+
+        //For Chalu
+        var sumChalu = 0;
+        var sumTotalChalu = 0;
+        var sumFirstChalu = 0;
+        var sumFirstTotalChalu = 0;
+        var sumSecondChalu = 0;
+        var sumSecondTotalChalu = 0;
+        var sumLastChalu = 0;
+        var sumLastTotalChalu = 0;
+
+        $('.totalYearlyChaluBudget').each(function () {
+            sumChalu += parseFloat(this.value);
+        });
+        sumTotalChalu = parseFloat(sumChalu);
+        $(".totalYearlyChaluAmount").html(sumTotalChalu);
+
+        $('.FirstQuarterChaluBudget').each(function () {
+            sumFirstChalu += parseFloat(this.value);
+        });
+        sumFirstTotalChalu = parseFloat(sumFirstChalu);
+        $(".totalFirstQuarterChaluAmount").html(sumFirstTotalChalu);
+
+
+        $('.SecondQuarterChaluBudget').each(function () {
+            sumSecondChalu += parseFloat(this.value);
+        });
+        sumSecondTotalChalu = parseFloat(sumSecondChalu);
+        $(".totalSecondQuarterChaluAmount").html(sumSecondTotalChalu);
+
+
+        $('.LastQuarterChaluBudget').each(function () {
+            sumLastChalu += parseFloat(this.value);
+        });
+        sumLastTotalChalu = parseFloat(sumLastChalu);
+        $(".totalLastQuarterChaluAmount").html(sumLastTotalChalu);
+
+
+        //Total of Chalu and Punji
+        var sumPunjiAndChaluTotalYearly = 0;
+        var sumPunjiAndChaluTotalFirstQuarter = 0;
+        var sumPunjiAndChaluTotalSecondQuarter = 0;
+        var sumPunjiAndChaluTotalLastQuarter = 0;
+
+        sumPunjiAndChaluTotalYearly = parseFloat(sumPunji + sumChalu);
+        $(".totalYearlyPunjiChaluAmount").html(sumPunjiAndChaluTotalYearly);
+
+        sumPunjiAndChaluTotalFirstQuarter = parseFloat(sumFirstPunji + sumFirstChalu);
+        $(".totalFirtQuarterPunjiChaluAmount").html(sumPunjiAndChaluTotalFirstQuarter);
+
+        sumPunjiAndChaluTotalSecondQuarter = parseFloat(sumSecondPunji + sumSecondChalu);
+        $(".totalSecondQuarterPunjiChaluAmount").html(sumPunjiAndChaluTotalSecondQuarter);
+
+        sumPunjiAndChaluTotalLastQuarter = parseFloat(sumLastPunji + sumLastChalu);
+        $(".totalLastQuarterPunjiChaluAmount").html(sumPunjiAndChaluTotalLastQuarter);
+
+    })
+</script>

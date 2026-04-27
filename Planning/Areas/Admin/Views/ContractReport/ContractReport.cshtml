@@ -1,0 +1,187 @@
+﻿@model Planning.Areas.Admin.Models.ContractManagementViewModel.ContractViewModel
+
+<style>
+    .paraStyle {
+        margin: 0 30px 0 90px;
+    }
+
+    .printpage {
+        width: 26cm;
+        min-height: 29.7cm;
+        padding: 1.5cm;
+        margin: 1cm auto;
+        border: 1px #d3d3d3 solid;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 0 5px rgb(0 0 0 / 10%);
+    }
+
+    p {
+        font-size: 18px;
+    }
+</style>
+
+<div class="card-body printpage" id="contentToPrint">
+    <div class="printcontent">
+        <style>
+            @@media print {
+                h1 b {
+                    color: red !important;
+                }
+
+                h2 b {
+                    color: red !important;
+                }
+
+                p {
+                    font-size: 18px;
+                }
+            }
+
+            @@media print {
+                .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+                    float: left;
+                }
+
+                .col-md-12 {
+                    width: 100%;
+                }
+
+                .col-md-11 {
+                    width: 91.66666667%;
+                }
+
+                .col-md-10 {
+                    width: 83.33333333%;
+                }
+
+                .col-md-9 {
+                    width: 75%;
+                }
+
+                .col-md-8 {
+                    width: 66.66666667%;
+                }
+
+                .col-md-7 {
+                    width: 58.33333333%;
+                }
+
+                .col-md-6 {
+                    width: 50%;
+                }
+
+                .col-md-5 {
+                    width: 41.66666667%;
+                }
+
+                .col-md-4 {
+                    width: 33.33333333%;
+                }
+
+                .col-md-3 {
+                    width: 25%;
+                }
+
+                .col-md-2 {
+                    width: 16.66666667%;
+                }
+
+                .col-md-1 {
+                    width: 8.33333333%;
+                }
+            }
+        </style>
+        <div class="row">
+            <div class="col-md-12 col-12">
+                <h2 style="text-align: center; color: black">Contract Agreement</h2>
+            </div>
+            <div class="col-md-12 col-12">
+                <p style="line-height: 28px; font-size: 16px; text-align: justify">
+                    THIS AGREEMENT is made on the
+                    <b>@Model.ContractDate (@Planning.Utility.CommonUtility.GetEnglishDateFromNepali(Model.ContractDate).ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture)) </b> between
+                    <b>
+                        Yangwarak Rural Municipality, Tharpu, Panchthar (hereinafter “the
+                        @Model.Employeer”),
+                    </b> of the one part, and <b>@String.Join(", ", Model.ConsultantList.Select(x => x.NameNep).ToList()) @*@Model.ConsultantName*@,</b>
+                    @Model.ConsultantList.Select(x => x.Address).FirstOrDefault() (hereinafter “the @Model.Contractor”), of the other part:
+                    WHEREAS the @Model.Employeer desires that the Works known as
+                    <b>
+                        Construction
+                        of @Model.ProjectName @Model.ThekkaNumber
+                    </b>
+                    should be executed by the @Model.Contractor, and has accepted a Quotation by
+                    the @Model.Contractor for the execution and completion of these Works and the
+                    remedying of any defects in the sum of NRs <b>@Model.ContractAmt</b>
+                    [In words:- @Planning.Utility.NumericToText.ConvertToEnglishWord(Model.ContractAmt) ] (hereinafter “the Contract Price”).
+                </p>
+            </div>
+
+            <div class="col-md-12 col-12">
+                <span class=" block font-15"><strong>@Model.Employeer</strong> and <strong>@Model.Contractor</strong> agree as follows:</span>
+                <p style="font-size: 14px; padding-top: 6px">
+                    1. In this Agreement words and expressions shall have the same
+                    meanings as are respectively assigned to them in the Contract documents
+                    referred to.
+                </p>
+                <p style="font-size: 14px; padding-top: 6px">
+                    2. The following documents shall be deemed to form and be read and construed as part of this Agreement.
+                    <span style=" display: block; line-height: 28px">
+                        <span style="padding-left: 15px; display: block">(a) the Letter of Acceptance.</span>
+                        <span style="padding-left: 15px; display: block">(b) the Letter of Bid.</span>
+                        <span style="padding-left: 15px; display: block">(c) the price Adjustment</span>
+                        <span style="padding-left: 15px; display: block">(d) the Special Conditions of Contract.</span>
+                        <span style="padding-left: 15px; display: block">(e) the General Conditions of Contract.</span>
+                        <span style="padding-left: 15px; display: block">(f) Bills of Quantities (BOQ).</span>
+                        <span style="padding-left: 15px; display: block">(g) the Specification.</span>
+                        <span style="padding-left: 15px; display: block">(h) the Drawings.</span>
+                        <span style="padding-left: 15px; display: block">(i) the Activity Schedules</span>
+                    </span>
+                </p>
+                <p style="font-size: 14px; text-align: justify">
+                    3. Considering the payments to be made by @Model.Employeer to @Model.Contractor
+                    as indicated in this Agreement, @Model.Contractor hereby covenants with the
+                    Employer to execute the Works and remedy defects therein in conformity in
+                    all respects with the provisions of the Contract.
+                </p>
+                <p style="font-size: 14px; text-align: justify">
+                    4. @Model.Employeer hereby covenants to pay @Model.Contractor in consideration of
+                    the execution and completion of the Works and the remedying of defects
+                    therein, the Contract Price or such other sum as may become payable
+                    under the provisions of the Contract at the times and in the manner
+                    prescribed by the Contract.
+                </p>
+                <p style="font-size: 14px; text-align: justify">
+                    5. @Model.Contractor should complete the work as per approved drawings,
+                    specifications, and Employer requirements within <b>@Model.ProjectEndDate</b> .
+                    IN WITNESS whereof the parties hereto have caused this Agreement to be
+                    executed in accordance with the laws of Nepal on the day, month, and year indicated above.
+                </p>
+            </div>
+            <div class="col-md-12 col-12">
+                <div style=" display: flex; justify-content: space-between; padding-top: 15px">
+                    <div style=" line-height: 20px">
+                        <p style="font-size: 14px;">@Model.ContractPerson</p>
+                        <p style="font-size: 14px;">Representative</p>
+                        <p style="font-size: 14px;"></p>
+                        <p style="font-size: 14px;">Signature</p>
+                    </div>
+                    <div style="font-size: 14px; line-height: 20px">
+                        <p style="font-size: 14px;">@Model.SifarishGarne.Name </p>
+                        <p style="font-size: 14px;">@Model.SifarishGarne.Post </p>                        
+                        <p style="font-size: 14px;">Witness:</p>
+                        <p style="font-size: 14px;">Signature</p>
+                    </div>
+                    <div style="font-size: 14px; line-height: 20px">
+                        <p style="font-size: 14px;">@Model.SwikritGarne.Name </p>
+                        <p style="font-size: 14px;">@Model.SwikritGarne.Post </p>
+                        <p style="font-size: 14px;">Signature</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

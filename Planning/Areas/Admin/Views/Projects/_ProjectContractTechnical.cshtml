@@ -1,0 +1,68 @@
+﻿
+@model Planning.Areas.Admin.Models.ProjectsSetupViewModel.ProjectsSetupViewModel
+
+@using Planning.Helpers
+
+<fieldset>
+
+    <div class="form-group hidden">
+        @Html.EditorFor(model => model.Planning_Entry_Id, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.PlanningEntryId } })
+        @Html.EditorFor(model => model.FiscalYearRecordId, new { htmlAttributes = new { @class = "form-control", @Value = ViewBag.FiscalYearRecordId } })
+    </div>
+
+    @if (Model.KaryakramList != null)
+    {
+        for (int i = 0; i < Model.KaryakramList.Count; i++)
+        {
+            <div class="form-group">
+                @Html.HiddenFor(x => x.KaryakramList[i].KaryakramId)
+                <div class="col-md-3">@Html.LabelFor(model => model.KaryakramName)@Html.EditorFor(x => x.KaryakramList[i].KaryakramName, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.Weightage)@Html.EditorFor(x => x.KaryakramList[i].Weightage, new { htmlAttributes = new { @class = "form-control" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.Quantity)@Html.EditorFor(x => x.KaryakramList[i].Quantity, new { htmlAttributes = new { @class = "form-control" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.EndDate)@Html.EditorFor(x => x.KaryakramList[i].EndDate, new { htmlAttributes = new { @class = "form-control" } })</div>
+            </div>
+        }
+    }
+
+
+    @if (Model.ProjectTechnicalKaryakramList != null)
+    {
+        for (int i = 0; i < Model.ProjectTechnicalKaryakramList.Count; i++)
+        {
+            <div class="form-group">
+                @Html.HiddenFor(x => x.ProjectTechnicalKaryakramList[i].KaryakramId)
+                @*<div class="col-md-3">@Html.LabelFor(model => model.KaryakramName)@Html.EditorFor(x => x.ProjectTechnicalKaryakramList[i].KaryakramId, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>*@
+                <div class="col-md-3">@Html.LabelFor(model => model.KaryakramName)@Html.EditorFor(x => x.ProjectTechnicalKaryakramList[i].KaryakramName, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.Weightage)@Html.EditorFor(x => x.ProjectTechnicalKaryakramList[i].Weightage, new { htmlAttributes = new { @class = "form-control" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.Quantity)@Html.EditorFor(x => x.ProjectTechnicalKaryakramList[i].Quantity, new { htmlAttributes = new { @class = "form-control" } })</div>
+                <div class="col-md-3">@Html.LabelFor(model => model.EndDate)@Html.EditorFor(x => x.ProjectTechnicalKaryakramList[i].EndDate, new { htmlAttributes = new { @class = "form-control" } })</div>
+            </div>
+        }
+    }
+
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label">@Html.LabelFor(model => model.TechnicalStatus)</label>
+        <div class="col-lg-7 col-md-7">
+            @if (Model.TechnicalStatus == true)
+            {
+                @Html.CheckBoxFor(model => model.TechnicalStatus, new { @readonly = "readonly" })
+            }
+            else
+            {
+                @Html.CheckBoxFor(model => model.TechnicalStatus, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.TechnicalStatus, "", new { @class = "text-danger" })
+            }
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <!-- Button -->
+    <div class="form-group">
+        <label class="col-lg-3  col-md-4 control-label"></label>
+        <div class="col-lg-7 col-md-7">
+            <button type="submit" class="btn btn-success">सुरक्षित गर्नुहोस </button>
+            <button type="button" class="btn btn-info" onclick="location.href='@Url.Action("Index", "PlanningEntry")'">मुख्य मेनु</button>
+        </div>
+    </div>
+
+</fieldset>
+

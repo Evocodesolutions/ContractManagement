@@ -1,0 +1,47 @@
+﻿@model Planning.Models.LoginViewModel
+@{
+    //ViewBag.Title = "RoleLists";
+    Layout = "~/Areas/Admin/Views/Shared/_layoutForLogins.cshtml";
+
+}
+<div>
+    @Html.ActionLink("नयाँ खर्च राख्नुहोस", "createrole", new {  controller = "account" }, new { @class = "btn btn-success btn_add btn-xs" })
+</div>
+<h3 style="text-align:center">
+    रोल को  सुची
+</h3>
+
+<br />
+<br />
+
+<div class="container">
+
+    <table class="table table-responsive table-hover">
+        <thead>
+            <tr>
+                <th>
+                    Role
+                </th>
+                <th>
+                    Role Base Authentication
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model.LoginViewModelList)
+            {
+                <tr>
+
+                    <td>
+                        @item.Role
+                    </td>
+                    <td>
+                        @Html.ActionLink(" Authentication", "Create", "Admin/ActionRoleRecords", new {  id = item.RoleId}, new { @class="btn btn-success fa fa-bullseye"})
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
